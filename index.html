@@ -1260,6 +1260,16 @@ body.dp-open{overflow:hidden}
 .emq-ask-b h3{margin:0 0 8px;font-size:17px;color:#0B2A3D}
 .emq-ask-t{font-size:14px;line-height:1.55;color:#22313F}.emq-ask-t small{color:#8A4B00}
 .emq-ask-f{display:flex;gap:8px;margin-top:14px}.emq-ask-f .hc-btn{flex:1}
+.pol-b{font:inherit;font-size:12.5px;font-weight:700;min-height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;white-space:nowrap;margin-left:auto}
+.pol-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}.pol-h>label,.pol-h>.hc-lab{margin:0}
+.os-lt .pol-b{margin-left:8px}
+.pol-ov{position:fixed;inset:0;z-index:420;background:rgba(10,24,36,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.pol-pop{--ink:#17212b;--muted:#5d6b78;--accent:#0E7C95;--line:#d6dee5;background:#fff;color:#17212b;border-radius:14px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.pol-pop h3{margin:0 0 4px;font-size:16px}.pol-o{color:var(--muted);font-size:13.5px;background:#f3f6f8;border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.pol-st{font-size:12.5px;color:var(--muted);margin:2px 0 8px}.pol-er{background:#fdeedd;color:#9a4a0b;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
+.pol-f{display:flex;gap:8px;margin-top:12px}.pol-f .hc-btn{flex:1}
+.pol-pop .hc-btn{background:#0E7C95;border-color:#0E7C95;color:#fff}.pol-pop .hc-btn.ghost{background:#fff;color:#0E7C95}
+.pol-set .os-chips{margin-top:6px}.pol-ex{background:#f3f6f8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-top:8px}
 .hx-ov{position:fixed;inset:0;z-index:260;background:rgba(10,24,36,.55);display:flex;align-items:center;justify-content:center;padding:12px}
 .hx-pop{background:#fff;border-radius:14px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:16px 16px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .hx-pop.wide{max-width:560px}
@@ -1802,7 +1812,7 @@ start();
     <div class="tab" data-tab="codesearch" role="button" tabindex="0" id="codesearchTab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg><span data-i18n="tabCodeSearch">에러코드</span></div>
     <div class="tab" data-tab="settings" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="tabSettings">설정</span><i class="dot"></i></div>
     <div class="tab more" data-tab="more" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span data-i18n="tabMore">더보기</span><i class="dot"></i></div>
-    <div class="sb-foot"><span id="verLabel">v91</span></div>
+    <div class="sb-foot"><span id="verLabel">v92</span></div>
   </nav>
 
   <div class="content">
@@ -2030,10 +2040,19 @@ start();
         <div id="fbMsg" class="fb-msg" style="display:none"></div>
       </section>
 
+      <section class="card wide pol-set" id="polSet">
+        <h3>문장 다듬기 (AI)</h3>
+        <div class="card-sub">설비 이력·점검 기록·외주 이력의 ✨ 다듬기 버튼에 적용됩니다. 문장 정리만 하고, 저장 전에 항상 원문과 비교해서 고릅니다.</div>
+        <div class="set-row" style="margin-top:6px"><span style="font-weight:700;font-size:13px">문체</span></div>
+        <div class="os-chips" id="polStyle"></div>
+        <div class="pol-ex" id="polEx"></div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px"><input type="checkbox" id="polMask" style="width:20px;height:20px"> 설비명·업체명은 AI로 보내지 않기 (권장)</label>
+      </section>
+
       <section class="card wide">
         <h3 data-i18n="setAppH">앱 정보</h3>
         <div class="set-row" style="align-items:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v91</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v92</span>
           <button id="updateBtn" class="update-btn" disabled title="업데이트 확인 중...">↻ 확인 중</button>
         </div>
       </section>
@@ -9220,12 +9239,12 @@ init();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js?v=v91', { updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('service-worker.js?v=v92', { updateViaCache: 'none' }).catch(() => {});
   });
 }
 
 const updateBtn = document.getElementById('updateBtn');
-const PAGE_CACHE = 'sulbi-jindan-v91';
+const PAGE_CACHE = 'sulbi-jindan-v92';
 
 function getActiveVersion(){
   return new Promise((resolve) => {
@@ -9363,7 +9382,7 @@ const curQ=()=>Math.floor(new Date().getMonth()/3)+1;
 function fmtMin(m){m=Number(m);if(!(m>0))return '-';const h=Math.floor(m/60);return h?(m%60?h+'시간 '+(m%60)+'분':h+'시간'):m+'분';}
 function toast(msg){const t=document.createElement('div');t.className='hc-toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
 const ERR={no_part_path:'부위를 선택하세요.',bad_kind:'종류가 올바르지 않습니다. (새로 추가된 종류라면 서버(Apps Script) 업데이트가 필요합니다.)',no_items:'저장할 항목이 없습니다.',has_parts:'부품 사용이 함께 기록된 이력은 여기서 취소할 수 없습니다. 사용이력 탭에서 부품을 정정하세요.',bad_date:'발생 일시가 올바르지 않습니다.',forbidden:'이 작업을 할 권한이 없습니다. 마스터에게 권한을 요청하세요.',auth:'로그인이 필요합니다.',no_user:'없는 사용자입니다.',dup_id:'이미 있는 아이디입니다.',bad_id:'아이디는 영문 2자 이상으로 입력하세요.',no_name:'이름을 입력하세요.',bad_role:'권한 값이 올바르지 않습니다. (마스터는 시트에서만 지정)',pin_len:'PIN은 숫자 4~8자리입니다.',master_locked:'마스터 계정은 앱에서 바꿀 수 없습니다.',bad_team:'목록에 없는 팀입니다.',forbidden_team:'생산기술팀만 사용할 수 있습니다.',too_many:'한 번에 31일까지 등록할 수 있습니다.',no_title:'제목을 입력하세요.',not_found:'대상을 찾지 못했습니다. 새로고침 후 다시 확인하세요.',rate:'잠시 후 다시 시도하세요.',busy:'다른 작업 중입니다. 잠시 후 다시 시도하세요.',dup_recent:'최근에 같은 내용이 이미 등록되어 있어 저장하지 않았습니다.',already_linked:'이미 이력이 연결된 할 일이라 저장하지 않았습니다.',over_stock:'재고보다 많은 수량이라 저장하지 않았습니다.',no_change:'바꿀 내용이 없습니다. (현재 사양과 같은 값입니다.)',no_changes:'바꿀 항목을 입력하세요.',no_equip:'설비 사양표에서 해당 호기를 찾지 못했습니다.',no_column:'설비 사양표에서 해당 항목(열)을 찾지 못했습니다.'};
-function errMsg(c){return ERR[c]||pumpErrMsg(c);}
+function errMsg(c){return ERR[c]||(c==='bad_worker'?'선택한 작업자를 계정 목록에서 찾지 못했습니다.':pumpErrMsg(c));}
 async function hcGet(type,extra){
   /* v75: 조회 요청은 25초 안에 끝나지 않으면 중단(저장 요청은 중복 위험이 있어 제한하지 않음) */
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
@@ -9723,7 +9742,7 @@ function itemHtml(r){
     +'<div class="hc-tags">'+(r['칠러알람']?'<span class="hc-tag r">알람 '+E(r['칠러알람'])+'</span>':'')+String(r['고장현상']||'').split(' / ').filter(Boolean).map(x=>'<span class="hc-tag w">'+E(x)+'</span>').join('')+(r['원인분류']?'<span class="hc-tag">원인 '+E(r['원인분류'])+'</span>':'')+'<span class="hc-tag k">조치 '+E(r['조치유형'])+'</span>'+(r['발견경로']?'<span class="hc-tag">'+E(r['발견경로'])+'</span>':'')+(r['점검연결']?'<span class="hc-tag">점검 '+E(r['점검연결'])+'</span>':'')+'</div>'
     +(r['원인내용']?'<p>원인: '+E(r['원인내용'])+'</p>':'')+(r['조치내용']?'<p>조치: '+E(r['조치내용'])+'</p>':'')+(r['메모']?'<p>'+E(r['메모'])+'</p>':'')
     +'<small>조치 시간 '+(m!==''&&m!=null?fmtMin(m):'-')+(parts?' · 부품 '+parts:'')+(r['작업자']?' · '+E(r['작업자']):'')+'</small>'
-    +(ed?'<div style="margin-top:10px"><label class="hc-lab" style="margin-top:0">조치 시간(분)</label><input class="hc-in" id="hcEm" type="number" min="0" max="2880" value="'+A(m)+'"><label class="hc-lab">조치 내용</label><input class="hc-in" id="hcEa" maxlength="300" value="'+A(r['조치내용'])+'"><label class="hc-lab">원인 내용</label><input class="hc-in" id="hcEc" maxlength="200" value="'+A(r['원인내용'])+'"><div class="hc-act"><button type="button" class="hc-btn sm" data-sv="'+A(r['이력ID'])+'">저장</button><button type="button" class="hc-btn ghost sm" data-ec="1">닫기</button></div></div>'
+    +(ed?'<div style="margin-top:10px"><label class="hc-lab" style="margin-top:0">작업자 <span class="hc-muted">(함께 작업했으면 여러 명 선택)</span></label><div class="hc-chips" id="hcEw">'+ewHtml()+'</div><label class="hc-lab">조치 시간(분)</label><input class="hc-in" id="hcEm" type="number" min="0" max="2880" value="'+A(m)+'"><div class="pol-h"><label class="hc-lab" for="hcEa">조치 내용</label>'+polBtn('#hcEa')+'</div><input class="hc-in" id="hcEa" maxlength="300" value="'+A(r['조치내용'])+'"><div class="pol-h"><label class="hc-lab" for="hcEc">원인 내용</label>'+polBtn('#hcEc')+'</div><input class="hc-in" id="hcEc" maxlength="200" value="'+A(r['원인내용'])+'"><div class="pol-h"><label class="hc-lab" for="hcEn">메모</label>'+polBtn('#hcEn')+'</div><input class="hc-in" id="hcEn" maxlength="300" value="'+A(r['메모'])+'"><div class="hc-act"><button type="button" class="hc-btn sm" data-sv="'+A(r['이력ID'])+'">저장</button><button type="button" class="hc-btn ghost sm" data-ec="1">닫기</button></div></div>'
       :'<div class="hc-act"><button type="button" class="hc-btn ghost sm" data-ed="'+A(r['이력ID'])+'">수정</button><button type="button" class="hc-btn bad sm" data-cx="'+A(r['이력ID'])+'">취소</button></div>')+'</div>';
 }
 function bars(map,u){u=u||'건';const ks=Object.keys(map).sort((a,b)=>map[b].n-map[a].n).slice(0,12);if(!ks.length)return '<span class="hc-muted">데이터가 없습니다.</span>';const mx=Math.max.apply(null,ks.map(k=>map[k].n));
@@ -9760,11 +9779,22 @@ function refreshHist(keepScroll){
   if(keepScroll)window.scrollTo(0,y);
   if(act&&$(act)&&/^(hcPq|hcFree|hcNewSub)$/.test(act))$(act).focus();
 }
+/* v92: 작업자 변경(계정 여러 명) */
+HC.editW=[];HC.roster=null;
+function ewInit(id){
+  const r=HC.hist.find(x=>x['이력ID']===id);HC.editW=String(r&&r['작업자']||'').split(/\s*[,，]\s*/).filter(Boolean);
+  if(!HC.roster)hcGet('team_users').then(j=>{if(j&&j.ok){HC.roster=j.rows.map(u=>u.name);const el=$('hcEw');if(el)el.innerHTML=ewHtml();}}).catch(()=>{});
+}
+function ewNames(){const l=(HC.roster||[]).slice();HC.editW.forEach(n=>{if(l.indexOf(n)<0)l.push(n);});return l;}
+function ewHtml(){const l=ewNames();if(!l.length)return '<span class="hc-muted">계정 목록을 불러오는 중입니다...</span>';
+  return l.map(n=>{const on=HC.editW.indexOf(n)>-1;return '<button type="button" class="hc-chip'+(on?' on':'')+'" data-ew="'+A(n)+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+E(n)+'</button>';}).join('');}
+function ewToggle(n){const i=HC.editW.indexOf(n);if(i>-1)HC.editW.splice(i,1);else HC.editW.push(n);const el=$('hcEw');if(el)el.innerHTML=ewHtml();}
 function histClick(ev){
   const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.ht){HC.tabH=d.ht;if(d.ht!=='new')loadHist(true);refreshHist();return;}
   if(d.h==='reload'){loadHist(true);return;}
-  if(d.ed){HC.edit=d.ed;refreshHist(true);return;}
+  if(d.ew){ewToggle(d.ew);return;}
+  if(d.ed){HC.edit=d.ed;ewInit(d.ed);refreshHist(true);return;}
   if(d.ec){HC.edit='';refreshHist(true);return;}
   if(d.sv){histSave(d.sv);return;}
   if(d.cx){histCancel(d.cx);return;}
@@ -9773,9 +9803,17 @@ function histClick(ev){
 async function histSave(id){
   if(!needWho())return;
   const p={type:'hist_update',id:id,worker:HC.worker,min:($('hcEm').value||'').trim(),actText:$('hcEa').value,causeText:$('hcEc').value};
+  const row0=HC.hist.find(x=>x['이력ID']===id);
+  if(!HC.editW.length){toast('작업자를 한 명 이상 선택하세요.');return;}
+  const wNew=HC.editW.join(', ');
+  if(wNew!==String(row0&&row0['작업자']||'')){
+    if(!(await pumpSrvOk(26))){toast('작업자를 바꾸려면 서버(Apps Script)를 v26으로 업데이트해야 합니다.');return;}
+    p.workers=HC.editW.slice();
+  }
+  if($('hcEn')&&$('hcEn').value!==String(row0&&row0['메모']||'')){p.memo=$('hcEn').value;}
   const r=await hcPost(p).catch(()=>null);
   if(!r||!r.ok){toast(r?errMsg(r.error):'저장하지 못했습니다.');return;}
-  const row=HC.hist.find(x=>x['이력ID']===id);if(row){row['조치시간(분)']=p.min===''?'':+p.min;row['조치내용']=p.actText;row['원인내용']=p.causeText;}
+  const row=row0;if(row){row['조치시간(분)']=p.min===''?'':+p.min;row['조치내용']=p.actText;row['원인내용']=p.causeText;if(p.workers)row['작업자']=wNew;if('memo' in p)row['메모']=p.memo;}
   HC.edit='';refreshHist(true);toast('수정했습니다.');
 }
 async function histCancel(id){
@@ -9858,7 +9896,7 @@ function itemCard(it,i){
   const d=it.def;let ctl='';
   if(d.mode==='judge'){
     ctl='<div class="hc-abc">'+[['A','정상'],['B','관찰'],['C','조치 필요']].map(x=>'<button type="button" class="'+x[0].toLowerCase()+(it.res===x[0]?' on':'')+'" data-ck="'+i+'|'+x[0]+'">'+x[0]+'<small>'+x[1]+'</small></button>').join('')+'</div>'
-      +(it.res==='B'||it.res==='C'?'<textarea class="hc-in" style="margin-top:8px;min-height:60px" maxlength="200" data-ckm="'+i+'" placeholder="상태 메모 (선택)">'+E(it.memo)+'</textarea>':'');
+      +(it.res==='B'||it.res==='C'?'<textarea class="hc-in" style="margin-top:8px;min-height:60px" maxlength="200" data-ckm="'+i+'" placeholder="상태 메모 (선택)">'+E(it.memo)+'</textarea><div style="text-align:right;margin-top:4px">'+polBtn("[data-ckm='"+i+"']")+'</div>':'');
   }else if(d.mode==='measure'){
     const lm=lastMeasure(HC.K.eq,d.id);
     ctl='<div class="hc-ms"><div><label for="hcv1_'+i+'">온도 (℃)</label><input class="hc-in" id="hcv1_'+i+'" type="number" step="0.1" inputmode="decimal" data-kv="'+i+'|1" value="'+A(it.v1)+'"></div><div><label for="hcv2_'+i+'">소음 (dB)</label><input class="hc-in" id="hcv2_'+i+'" type="number" step="0.1" inputmode="decimal" data-kv="'+i+'|2" value="'+A(it.v2)+'"></div></div>'
@@ -11844,6 +11882,7 @@ function hxEqCard(no){
 }
 /* ===== v79 (1): 업데이트 내용 · 표기 보정 · 부위 자동 인식 ===== */
 const CHANGELOG=[
+ {v:'v92',d:'2026-11-30',items:['설비 이력 수정에서 작업자를 바꿀 수 있습니다. 계정 목록에서 여러 명 선택 가능 (서버 v26 필요)','설비 이력·점검 기록·외주 이력의 원인/조치/메모/내용 칸에 "✨ 다듬기" 버튼 추가: 오탈자·표현만 정리하고, 원문과 비교해 "이 문장 사용 / 원문 유지"를 고릅니다 (AI 키 등록 필요)','설정에 "문장 다듬기" 추가: 문체(간결 기본 / 보통 / 정중) 선택, 설비명·업체명은 AI로 보내지 않기','설비 이력 수정에서 메모도 고칠 수 있습니다']},
  {v:'v91',d:'2026-11-25',items:['펌프 수리: "지점 고장품 받기" 추가 (2공장·경주공장에서 온 고장 펌프를 수리 대기에 등록, 재고는 수리 완료 때 +1)','펌프 수리: 수리 대기 카드마다 [수리 완료] [외주 보냄] [수리 불가] 버튼 추가, 외주 보낸 건은 업체·보낸 날 표시','펌프 수리 완료 때 수리 방식(자체/외주) 필수 선택, 외주는 업체·금액을 적으면 외주 이력에도 자동 등록','펌프 수리 이력에 수리 방식 열·필터, 자체/외주 평균 수리비 표시','부품 입출고: 수리 입고 목록과 "수리 중 N개"에서 펌프 제외(펌프는 펌프 수리 화면에서만 처리), 입고·출고에 "재고조정" 구분 추가(사유 필수)','부품 입출고·부품 조회: 최근 90일 많이 쓴 부품이 위로 (자주 쓰는 순 / 이름순 선택)','"품목에 없는 부품"은 최근 30일 안에 쓴 것만 표시','서버(Apps Script) v25 필요']},
  {v:'v90',d:'2026-11-25',items:['외주 이력 메뉴 추가(점검·이력): 위하고 결재 PDF를 불러와 업체·금액·문서번호 자동 입력, 업체별 월·연 사용 금액 집계, 엑셀 내보내기 (점검자 이상, 수정·삭제는 관리자 이상)','새 버전 첫 접속 때 이번 업데이트 내용을 그림과 함께 보여주는 안내 창 추가 ("이 버전은 다시 보지 않기" 선택 가능)']},
  {v:'v89',d:'2026-11-25',items:['할 일: 카드를 "진행 중 / 완료" 탭으로 나눠 완료한 할 일을 달별로 확인','할 일 추가 카드를 접고 펼 수 있게 함 (평소엔 접힘, 수정할 땐 자동으로 펼침)']},
@@ -11984,7 +12023,7 @@ function osNew(src){return Object.assign({id:'',mode:'new',no:'',date:todayK(),v
 function osOpenForm(f){
   OS.f=f;const ro=f.mode==='view',ed=f.mode==='edit';
   const eqIn=f.eq&&OS_EQS.indexOf(f.eq)<0;
-  const fld=(k,lab,inner,note)=>'<label class="os-l"><span class="os-lt">'+lab+(f.miss.indexOf(k)>=0?' <i class="os-miss">못 읽음 · 직접 입력</i>':(f.src==='pdf'&&f.auto&&f.auto.indexOf(k)>=0?' <i class="os-auto">자동</i>':''))+'</span>'+inner+(note||'')+'</label>';
+  const fld=(k,lab,inner,note)=>'<label class="os-l"><span class="os-lt">'+lab+(f.miss.indexOf(k)>=0?' <i class="os-miss">못 읽음 · 직접 입력</i>':(f.src==='pdf'&&f.auto&&f.auto.indexOf(k)>=0?' <i class="os-auto">자동</i>':''))+(!ro&&(k==='what'||k==='detail'||k==='note')?polBtn('.os-pop [data-osf='+k+']'):'')+'</span>'+inner+(note||'')+'</label>';
   const dis=ro?' disabled':'';
   const h='<h3>'+(ro?'외주 이력':ed?'외주 이력 수정':f.src==='pdf'?'결재 PDF에서 읽은 내용':'외주 이력 직접 입력')+'</h3>'
    +(f.src==='pdf'?'<p class="hc-hint" style="margin:0 0 8px">읽은 값을 확인하고, 설비와 구분을 고른 뒤 저장하세요. 띄어쓰기가 어색하면 고쳐 쓰세요.</p>':'')
@@ -12175,15 +12214,13 @@ document.addEventListener('change',e=>{
 });
 
 /* ===== v90: 새 버전 첫 접속 시 '이번 업데이트' 팝업 (이미지 + 설명). 매 업데이트마다 UPDATE_POP 을 새 버전 내용으로 교체한다 ===== */
-const UPDATE_POP={v:'v91',items:[
- {tag:'신규',title:'지점 고장품 받기',sub:'2공장·경주공장에서 온 고장 펌프 등록',hl:'펌프 수리 › 수리 대기·완료',img:'updates/v91-branch',alt:'펌프 수리 화면: 지점 고장품 받기 창',
-  lines:['"+ 지점 고장품 받기"를 눌러 보낸 곳(2공장·경주공장)만 고르면 수리 대기에 1대 들어갑니다.','받았을 때는 재고가 늘지 않고, 수리가 끝나는 순간 재고 +1 됩니다.','우리 라인에서 교체한 펌프는 지금처럼 [부품 사용 등록]에서 등록합니다.']},
- {tag:'신규',title:'외주 보냄 · 수리 방식',sub:'자체/외주를 구분해 수리비 비교',hl:'펌프 수리 › 수리 대기',img:'updates/v91-outsource',alt:'펌프 수리 대기 카드: 외주 보냄 표시와 수리 완료 방식 선택',
-  lines:['수리 대기 카드의 [외주 보냄]에서 업체를 고르면 "외주 · 업체 · 보낸 날"이 표시됩니다.','수리 완료 때 자체/외주를 꼭 골라야 저장됩니다.','외주는 업체와 금액을 적으면 외주 이력에도 자동으로 등록됩니다.','수리 이력에서 자체·외주 평균 수리비를 비교할 수 있습니다.']},
- {tag:'개선',title:'자주 쓰는 부품이 위로',sub:'최근 90일 많이 쓴 순',hl:'부품 입출고 · 부품 조회',img:'updates/v91-freq',alt:'부품 입출고 화면: 자주 쓰는 순 / 이름순 정렬 선택',
-  lines:['최근 90일 동안 사용·입출고가 많았던 부품이 맨 위에 나옵니다.','"이름순"으로 바꿔 볼 수도 있고, 검색할 때는 검색 결과 순서 그대로입니다.']},
- {tag:'개선',title:'입출고 정리',sub:'재고조정 · 수리 입고 · 미등록 부품',hl:'부품 입출고',img:'updates/v91-adjust',alt:'입고 창: 재고조정 구분 선택',
-  lines:['입고·출고에 "재고조정" 구분이 생겼습니다. 실사 때 수량이 다르면 사유를 적고 맞춥니다.','수리 입고 목록과 "수리 중 N개"에는 펌프가 나오지 않습니다. (펌프는 펌프 수리 화면에서만)','"품목에 없는 부품"은 최근 30일 안에 쓴 것만 보입니다.']}
+const UPDATE_POP={v:'v92',items:[
+ {tag:'신규',title:'작업자 변경',sub:'설비 이력 수정에서 작업자 바꾸기',hl:'설비 이력 › 수정',img:'updates/v92-worker',alt:'설비 이력 수정 창: 작업자 선택',
+  lines:['이력 카드의 [수정]을 누르면 맨 위에 작업자 칩이 나옵니다.','함께 작업했으면 여러 명을 눌러 선택할 수 있습니다. (계정 목록 기준)','메모도 이 창에서 고칠 수 있습니다.']},
+ {tag:'신규',title:'✨ 문장 다듬기',sub:'오탈자·표현만 정리, 고르는 건 내가',hl:'설비 이력 · 점검 기록 · 외주 이력',img:'updates/v92-polish',alt:'다듬기 비교 창: 원문과 다듬은 문장',
+  lines:['원인·조치·메모·상태 메모·외주 내용 옆 [✨ 다듬기]를 누르면 원문과 다듬은 문장이 같이 나옵니다.','[이 문장 사용]을 눌러야만 바뀌고, [원문 유지]를 누르면 그대로입니다. 다듬은 문장은 직접 고쳐도 됩니다.','없던 원인이나 숫자를 만들어 넣지 않도록 되어 있습니다.','인터넷이 안 되면 다듬기만 안 되고, 저장은 그대로 됩니다.']},
+ {tag:'신규',title:'문체 설정',sub:'간결(기본) · 보통 · 정중',hl:'설정 › 문장 다듬기',img:'updates/v92-style',alt:'설정: 문장 다듬기 문체 선택',
+  lines:['설정에서 문체를 고를 수 있습니다. 기본은 "센서 교체. 배선 확인, 이상 없음." 같은 간결체입니다.','"설비명·업체명은 AI로 보내지 않기"가 기본으로 켜져 있습니다.']}
 ]};
 const CL_SKIP='emq-cl-skip',CL2={i:0};
 const clSkipGet=()=>{try{return localStorage.getItem(CL_SKIP)||'';}catch(e){return '';}};
@@ -12330,7 +12367,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 })();
 
 /* ===== v80: 화면 코드와 서비스워커 버전이 다르면 캐시를 정리하고 한 번만 새로고침 ===== */
-const APP_VER='v91';
+const APP_VER='v92';
 (function(){
   const KEY='emq-vfix-'+APP_VER;
   function swVer(){return new Promise(res=>{try{
@@ -13595,6 +13632,76 @@ document.addEventListener('click',async e=>{
   const _sp=showPanel;
   showPanel=function(name){if(name==='xlsx'){try{setDrawer(false);}catch(e){}xOpen();return;}return _sp.apply(this,arguments);};
 })();
+/* ===== v92: AI 문장 다듬기 ===== */
+const POL_STYLES=['간결','보통','정중'];
+const POL_EX={'간결':'센서 교체. 배선 확인, 이상 없음.','보통':'센서를 교체함. 배선도 확인했고 이상 없음.','정중':'센서를 교체했습니다. 배선 상태도 확인했으며 이상은 없었습니다.'};
+const POL_ERR={no_key:'AI 키가 아직 등록되지 않았습니다. 관리자에게 문의하세요.',rate_limited:'잠시 후 다시 눌러 주세요. (요청이 너무 많습니다)',too_long:'문장이 너무 깁니다. 300자 이내로 줄여 주세요.',empty:'다듬을 문장을 먼저 입력하세요.',ai_failed:'AI 응답을 받지 못했습니다. 원문 그대로 저장은 됩니다.',bad_output:'다듬은 결과가 이상해서 쓰지 않았습니다. 원문을 그대로 쓰거나 다시 눌러 보세요.'};
+function polStyle(){try{const v=localStorage.getItem('emq-pol-style');return POL_STYLES.indexOf(v)>=0?v:'간결';}catch(e){return '간결';}}
+function polMaskOn(){try{return localStorage.getItem('emq-pol-mask')!=='0';}catch(e){return true;}}
+function polBtn(sel){return '<button type="button" class="pol-b" data-pol="'+A(sel)+'">✨ 다듬기</button>';}
+function polNames(){
+  const l=[];try{EQ.forEach(x=>l.push(x));}catch(e){}
+  try{pressNames().forEach(x=>l.push(x));}catch(e){}
+  try{(OS.rows||[]).forEach(r=>{if(r.vendor)l.push(String(r.vendor).trim());});}catch(e){}
+  const o=[];l.forEach(x=>{x=String(x||'').trim();if(x.length>=2&&o.indexOf(x)<0)o.push(x);});
+  return o.sort((a,b)=>b.length-a.length);
+}
+function polMask(t){
+  const map=[];let out=t;
+  const put=m=>{const k='⟦'+(map.length+1)+'⟧';map.push([k,m]);return k;};
+  polNames().forEach(n=>{if(out.indexOf(n)>=0)out=out.split(n).join(put(n));});
+  out=out.replace(/\b\d[Ff]-?\d+(\s*호기)?/g,m=>put(m));
+  return {text:out,map:map};
+}
+function polUnmask(t,map){let ok=true;map.forEach(x=>{if(t.indexOf(x[0])<0)ok=false;});if(!ok)return null;map.forEach(x=>{t=t.split(x[0]).join(x[1]);});return t;}
+async function polCall(text){
+  if(!(await pumpSrvOk(26)))return {ok:false,msg:'서버(Apps Script)를 v26으로 업데이트한 뒤 사용할 수 있습니다.'};
+  const mk=polMaskOn()?polMask(text):{text:text,map:[]};
+  let r;try{r=await hcPost({type:'polish_text',text:mk.text,style:polStyle()});}catch(e){return {ok:false,msg:'인터넷에 연결되지 않아 다듬기를 쓸 수 없습니다. 원문 그대로 저장은 됩니다.'};}
+  if(!r||!r.ok)return {ok:false,msg:POL_ERR[r&&r.error]||'다듬지 못했습니다. 원문 그대로 저장은 됩니다.'};
+  const back=polUnmask(r.text,mk.map);
+  if(back==null)return {ok:false,msg:'다듬은 결과에서 설비명이 빠져 쓰지 않았습니다. 다시 눌러 보세요.'};
+  return {ok:true,text:back};
+}
+let polBusy=false;
+async function polOpen(sel){
+  const el=document.querySelector(sel);if(!el||polBusy)return;
+  const orig=String(el.value||'').replace(/\s+/g,' ').trim();
+  if(!orig){toast('다듬을 문장을 먼저 입력하세요.');return;}
+  polBusy=true;
+  const ov=document.createElement('div');ov.className='pol-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="pol-pop"><h3>✨ 문장 다듬기</h3><div class="pol-st">문체: '+E(polStyle())+' (설정에서 바꿀 수 있어요)</div><div class="hc-lab" style="margin-top:6px">원문</div><div class="pol-o">'+E(orig)+'</div><div id="polBody"><p class="hc-muted" style="margin:12px 0 0">다듬는 중...</p></div><div class="pol-f"><button type="button" class="hc-btn ghost" data-pc="x">닫기</button></div></div>';
+  document.body.appendChild(ov);
+  const close=()=>{ov.remove();polBusy=false;};
+  const body=ov.querySelector('#polBody');
+  const run=async()=>{
+    body.innerHTML='<p class="hc-muted" style="margin:12px 0 0">다듬는 중...</p>';
+    const r=await polCall(orig);if(!ov.isConnected)return;
+    if(!r.ok){body.innerHTML='<div class="pol-er">'+E(r.msg)+'</div><div class="pol-f"><button type="button" class="hc-btn ghost" data-pc="again">다시 시도</button></div>';return;}
+    body.innerHTML='<div class="hc-lab">다듬은 문장 (고쳐서 쓸 수 있어요)</div><textarea class="hc-in" id="polNew" rows="3" maxlength="300">'+E(r.text)+'</textarea><div class="pol-f"><button type="button" class="hc-btn" data-pc="use">이 문장 사용</button><button type="button" class="hc-btn ghost" data-pc="keep">원문 유지</button></div><div class="pol-f" style="margin-top:6px"><button type="button" class="hc-btn ghost" data-pc="again">다시 다듬기</button></div>';
+  };
+  ov.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pc]');
+    if(!b){if(e.target===ov)close();return;}
+    const a=b.dataset.pc;
+    if(a==='x'||a==='keep')close();
+    else if(a==='again')run();
+    else if(a==='use'){const v=($('polNew').value||'').trim();if(v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));toast('다듬은 문장으로 바꿨습니다. 저장해야 반영됩니다.');}close();}
+  });
+  run();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pol]');if(b){e.preventDefault();polOpen(b.dataset.pol);}});
+function polSetDraw(){
+  const st=$('polStyle');if(!st)return;
+  st.innerHTML=POL_STYLES.map(x=>'<button type="button" data-pols="'+x+'" aria-pressed="'+(polStyle()===x)+'">'+x+(x==='간결'?' (기본)':'')+'</button>').join('');
+  const ex=$('polEx');if(ex)ex.innerHTML='<span class="hc-muted">예시</span><br>원문: 센서 교채함 배선도 확인했는데 이상없음<br>다듬은 문장: '+E(POL_EX[polStyle()]);
+  const m=$('polMask');if(m)m.checked=polMaskOn();
+}
+(function(){const st=$('polStyle'),m=$('polMask');if(!st)return;
+  st.addEventListener('click',e=>{const b=e.target.closest('[data-pols]');if(!b)return;try{localStorage.setItem('emq-pol-style',b.dataset.pols);}catch(x){}polSetDraw();});
+  m.addEventListener('change',()=>{try{localStorage.setItem('emq-pol-mask',m.checked?'1':'0');}catch(x){}});
+  polSetDraw();})();
+
 init();
 setTimeout(loadItems,0);
 })();
