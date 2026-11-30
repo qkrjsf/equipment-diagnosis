@@ -1,15 +1,11 @@
-const CACHE_NAME = 'sulbi-jindan-v92';
+const CACHE_NAME = 'sulbi-jindan-v93';
 const ASSETS = [
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './updates/v92-worker-pc.png',
-  './updates/v92-worker-mo.png',
-  './updates/v92-polish-pc.png',
-  './updates/v92-polish-mo.png',
-  './updates/v92-style-pc.png',
-  './updates/v92-style-mo.png'
+  './updates/v93-regworker-pc.png',
+  './updates/v93-regworker-mo.png'
 ];
 
 self.addEventListener('install', (event) => {
