@@ -1595,6 +1595,7 @@ function setSession(tok,user){
   }catch(e){}
   document.body.setAttribute('data-lv',EMQ.lv);document.body.setAttribute('data-team',teamOf(user));
   if(window.HC){HC.worker=user.name;}
+  setTimeout(function(){if(window.emqRosterLoad)emqRosterLoad();},200);
   document.querySelectorAll('#hcWho,.hcWho2,#fbName').forEach(i=>{i.value=user.name;});
 }
 function clearSession(){EMQ.token='';EMQ.user=null;EMQ.lv=0;try{localStorage.removeItem(LS);sessionStorage.removeItem(LS);}catch(e){}document.body.setAttribute('data-lv','0');}
@@ -1812,7 +1813,7 @@ start();
     <div class="tab" data-tab="codesearch" role="button" tabindex="0" id="codesearchTab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg><span data-i18n="tabCodeSearch">에러코드</span></div>
     <div class="tab" data-tab="settings" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="tabSettings">설정</span><i class="dot"></i></div>
     <div class="tab more" data-tab="more" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span data-i18n="tabMore">더보기</span><i class="dot"></i></div>
-    <div class="sb-foot"><span id="verLabel">v93</span></div>
+    <div class="sb-foot"><span id="verLabel">v94</span></div>
   </nav>
 
   <div class="content">
@@ -2052,7 +2053,7 @@ start();
       <section class="card wide">
         <h3 data-i18n="setAppH">앱 정보</h3>
         <div class="set-row" style="align-items:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v93</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v94</span>
           <button id="updateBtn" class="update-btn" disabled title="업데이트 확인 중...">↻ 확인 중</button>
         </div>
       </section>
@@ -9239,12 +9240,12 @@ init();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js?v=v93', { updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('service-worker.js?v=v94', { updateViaCache: 'none' }).catch(() => {});
   });
 }
 
 const updateBtn = document.getElementById('updateBtn');
-const PAGE_CACHE = 'sulbi-jindan-v93';
+const PAGE_CACHE = 'sulbi-jindan-v94';
 
 function getActiveVersion(){
   return new Promise((resolve) => {
@@ -9518,11 +9519,12 @@ function stepBody(){
       +'<span class="hc-lab">조치 시간 <b id="hcDur" style="color:var(--ink)">'+fmtMin(W.min)+'</b></span>'
       +'<div class="hc-chips">'+TCH.map(m=>'<button type="button" class="hc-chip'+(W.min===m?' on':'')+'" data-tv="'+m+'">'+fmtMin(m)+'</button>').join('')+'</div>'
       +'<div style="display:flex;gap:6px;margin-top:8px;align-items:center"><button type="button" class="hc-chip" data-tm="-10">−10분</button><input id="hcMin" class="hc-in" type="number" min="0" max="2880" inputmode="numeric" placeholder="분 직접 입력" value="'+(W.min==null?'':W.min)+'" style="max-width:150px"><button type="button" class="hc-chip" data-tm="10">+10분</button></div>'
+      +regWhoHtml()
       +'<span class="hc-lab">사용 부품 '+(open?'':'<small>(선택)</small>')+'</span>'+partsBlock()+nextBtn(!!W.act);
   }
   const row=(l,v,st)=>'<button type="button" data-go="'+st+'"><span>'+l+'</span><b>'+(v||'<small style="color:var(--muted)">미입력</small>')+'</b></button>';
   return stepHead('이대로 저장할까요?','항목을 누르면 해당 단계로 돌아가 고칠 수 있습니다.')
-    +'<div class="hc-sum">'+row('설비',E(W.eq),1)+row('부위',E(pstr(W.p)),2)+(W.alarm?row('칠러 알람',E(W.alarm),2):'')+row('고장 현상',E(W.ph.join(', ')),3)+row('조치',E(W.act+(W.actText?' · '+W.actText:'')),4)+row('조치 시간',W.min?fmtMin(W.min):'',4)
+    +'<div class="hc-sum">'+row('설비',E(W.eq),1)+row('부위',E(pstr(W.p)),2)+(W.alarm?row('칠러 알람',E(W.alarm),2):'')+row('고장 현상',E(W.ph.join(', ')),3)+row('조치',E(W.act+(W.actText?' · '+W.actText:'')),4)+row('조치 시간',W.min?fmtMin(W.min):'',4)+(rwMe()?row('작업자',E(rwList().join(', ')),4):'')
     +row('사용 부품',E(W.parts.map(p=>p.name+'×'+p.qty).join(', ')),4)+(W.link?'<div style="padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)">점검 연결: '+E(W.link)+'</div>':'')+'</div>'
     +'<details class="hc-card" '+(W.cause||W.causeText||W.memo?'open':'')+'><summary style="cursor:pointer;font-weight:600;font-size:14px">상세 입력 <small style="color:var(--muted);font-weight:400">선택</small></summary>'
     +'<span class="hc-lab">원인 분류</span><div class="hc-chips">'+CAUSE.map(x=>'<button type="button" class="hc-chip'+(W.cause===x?' on':'')+'" data-cause="'+A(x)+'">'+E(x)+'</button>').join('')+'</div>'
@@ -9530,7 +9532,7 @@ function stepBody(){
     +'<label class="hc-lab" for="hcMemo">메모</label><textarea id="hcMemo" class="hc-in" maxlength="300">'+E(W.memo)+'</textarea>'
     +'<label class="hc-lab" for="hcSrc">발견 경로</label><select id="hcSrc" class="hc-in">'+SRC.map(x=>'<option'+(W.src===x?' selected':'')+'>'+x+'</option>').join('')+'</select>'
     +'<label class="hc-lab" for="hcOcc">발생 일시</label><input id="hcOcc" class="hc-in" type="datetime-local" value="'+A(W.occ||nowLocal())+'"></details>'
-    +regWhoHtml()+(W.err?'<div class="hc-err">'+E(W.err)+'</div>':'')
+    +(rwMe()?'':whoHtml())+(W.err?'<div class="hc-err">'+E(W.err)+'</div>':'')
     +'<button type="button" class="hc-btn hc-nx" data-h="save" '+(W.saving?'disabled':'')+'>'+(W.saving?'저장 중...':'이력 저장')+'</button>';
 }
 function dutyBody(){
@@ -9543,6 +9545,7 @@ function dutyBody(){
     +'<span class="hc-lab">작업 시간 <b id="hcDur" style="color:var(--ink)">'+fmtMin(W.min)+'</b></span>'
     +'<div class="hc-chips">'+TCH.map(m=>'<button type="button" class="hc-chip'+(W.min===m?' on':'')+'" data-tv="'+m+'">'+fmtMin(m)+'</button>').join('')+'</div>'
     +'<div style="display:flex;gap:6px;margin-top:8px;align-items:center"><button type="button" class="hc-chip" data-tm="-10">−10분</button><input id="hcMin" class="hc-in" type="number" min="0" max="2880" inputmode="numeric" placeholder="분 직접 입력" value="'+(W.min==null?'':W.min)+'" style="max-width:150px"><button type="button" class="hc-chip" data-tm="10">+10분</button></div>'
+    +regWhoHtml()
     +'<label class="hc-lab" for="hcMemo">메모 <small>(선택)</small></label><textarea id="hcMemo" class="hc-in" maxlength="300">'+E(W.memo)+'</textarea>'
     +'<label class="hc-lab" for="hcOcc">작업 일시</label><input id="hcOcc" class="hc-in" type="datetime-local" value="'+A(W.occ||nowLocal())+'">'
     +(W.err?'<div class="hc-err">'+E(W.err)+'</div>':'')
@@ -9786,9 +9789,10 @@ function refreshHist(keepScroll){
 }
 /* v92: 작업자 변경(계정 여러 명) */
 HC.editW=[];HC.roster=null;
+try{const rc=JSON.parse(localStorage.getItem('emq-roster')||'null');if(Array.isArray(rc)&&rc.length)HC.roster=rc;}catch(e){}
 function rosterLoad(){
-  if(HC.roster||HC.rosterBusy)return;HC.rosterBusy=true;
-  hcGet('team_users').then(j=>{HC.rosterBusy=false;if(j&&j.ok){HC.roster=j.rows.map(u=>u.name);const a=$('hcEw');if(a)a.innerHTML=ewHtml();const b=$('hcRw');if(b)b.innerHTML=rwChips();}}).catch(()=>{HC.rosterBusy=false;});
+  if(HC.rosterDone||HC.rosterBusy)return;if(!(window.EMQ&&EMQ.token))return;HC.rosterBusy=true;
+  hcGet('team_users').then(j=>{HC.rosterBusy=false;if(j&&j.ok){HC.rosterDone=true;HC.roster=j.rows.map(u=>u.name);try{localStorage.setItem('emq-roster',JSON.stringify(HC.roster));}catch(e){}const a=$('hcEw');if(a)a.innerHTML=ewHtml();const b=$('hcRw');if(b)b.innerHTML=rwChips();}}).catch(()=>{HC.rosterBusy=false;});
 }
 function ewInit(id){
   const r=HC.hist.find(x=>x['이력ID']===id);HC.editW=String(r&&r['작업자']||'').split(/\s*[,，]\s*/).filter(Boolean);
@@ -9805,7 +9809,7 @@ function rwChips(){
 function regWhoHtml(){
   if(!rwMe())return whoHtml();
   rosterLoad();
-  return '<div class="hc-who hc-who1" style="display:block"><span class="hc-lab" style="margin-top:18px;display:block">작업자 <span class="hc-muted">(함께 작업했으면 여러 명 선택)</span></span><div class="hc-chips" id="hcRw">'+rwChips()+'</div><input id="hcWho" type="hidden" value="'+A(rwMe())+'"></div>';
+  return '<div class="hc-who hc-who1" style="display:block;margin-bottom:8px"><span class="hc-lab" style="margin-top:18px;display:block">작업자 <span class="hc-muted">(함께 작업했으면 여러 명 선택)</span></span><div class="hc-chips" id="hcRw">'+rwChips()+'</div><input id="hcWho" type="hidden" value="'+A(rwMe())+'"></div>';
 }
 function rwToggle(n){const l=rwList(),i=l.indexOf(n);if(i>-1)l.splice(i,1);else l.push(n);const el=$('hcRw');if(el)el.innerHTML=rwChips();}
 function ewNames(){const l=(HC.roster||[]).slice();HC.editW.forEach(n=>{if(l.indexOf(n)<0)l.push(n);});return l;}
@@ -11906,6 +11910,7 @@ function hxEqCard(no){
 }
 /* ===== v79 (1): 업데이트 내용 · 표기 보정 · 부위 자동 인식 ===== */
 const CHANGELOG=[
+ {v:'v94',d:'2026-12-01',items:['설비 이력 등록: 작업자 선택을 조치 시간 입력 단계로 옮김 (마지막 확인 화면에는 작업자 한 줄 요약, 누르면 고칠 수 있음), 공무 작업 등록에도 작업자 선택 추가','작업자 칩이 바로 뜨도록 계정 목록을 로그인 직후 미리 받아 저장해 둠']},
  {v:'v93',d:'2026-11-30',items:['설비 이력 등록 마지막 단계에 작업자 선택 추가: 기본은 본인, 함께 작업한 사람을 계정 목록에서 여러 명 선택 (서버 v27 필요)']},
  {v:'v92',d:'2026-11-30',items:['설비 이력 수정에서 작업자를 바꿀 수 있습니다. 계정 목록에서 여러 명 선택 가능 (서버 v26 필요)','설비 이력·점검 기록·외주 이력의 원인/조치/메모/내용 칸에 "✨ 다듬기" 버튼 추가: 오탈자·표현만 정리하고, 원문과 비교해 "이 문장 사용 / 원문 유지"를 고릅니다 (AI 키 등록 필요)','설정에 "문장 다듬기" 추가: 문체(간결 기본 / 보통 / 정중) 선택, 설비명·업체명은 AI로 보내지 않기','설비 이력 수정에서 메모도 고칠 수 있습니다']},
  {v:'v91',d:'2026-11-25',items:['펌프 수리: "지점 고장품 받기" 추가 (2공장·경주공장에서 온 고장 펌프를 수리 대기에 등록, 재고는 수리 완료 때 +1)','펌프 수리: 수리 대기 카드마다 [수리 완료] [외주 보냄] [수리 불가] 버튼 추가, 외주 보낸 건은 업체·보낸 날 표시','펌프 수리 완료 때 수리 방식(자체/외주) 필수 선택, 외주는 업체·금액을 적으면 외주 이력에도 자동 등록','펌프 수리 이력에 수리 방식 열·필터, 자체/외주 평균 수리비 표시','부품 입출고: 수리 입고 목록과 "수리 중 N개"에서 펌프 제외(펌프는 펌프 수리 화면에서만 처리), 입고·출고에 "재고조정" 구분 추가(사유 필수)','부품 입출고·부품 조회: 최근 90일 많이 쓴 부품이 위로 (자주 쓰는 순 / 이름순 선택)','"품목에 없는 부품"은 최근 30일 안에 쓴 것만 표시','서버(Apps Script) v25 필요']},
@@ -12239,9 +12244,9 @@ document.addEventListener('change',e=>{
 });
 
 /* ===== v90: 새 버전 첫 접속 시 '이번 업데이트' 팝업 (이미지 + 설명). 매 업데이트마다 UPDATE_POP 을 새 버전 내용으로 교체한다 ===== */
-const UPDATE_POP={v:'v93',items:[
- {tag:'신규',title:'이력 등록 때 작업자 선택',sub:'함께 작업한 사람을 계정에서 선택',hl:'설비 이력 › 등록 마지막 단계',img:'updates/v93-regworker',alt:'설비 이력 등록: 작업자 칩 선택',
-  lines:['이력 저장 버튼 위에 작업자 칩이 나옵니다. 기본은 로그인한 본인입니다.','함께 작업했으면 그 사람을 눌러 같이 선택하세요. 본인을 빼고 다른 사람만 골라도 됩니다.','한 명 이상은 꼭 선택해야 저장됩니다.','이력 목록에는 "박준성, 김대연"처럼 함께 표시됩니다.']}
+const UPDATE_POP={v:'v94',items:[
+ {tag:'개선',title:'작업자 선택이 조치 시간 옆으로',sub:'등록 4단계에서 바로 선택',hl:'설비 이력 › 등록 › 조치',img:'updates/v94-regworker',alt:'설비 이력 등록 4단계: 조치 시간 아래 작업자 선택',
+  lines:['작업자 선택이 조치 시간 바로 아래로 옮겨졌습니다. 기본은 로그인한 본인이고, 함께 작업한 사람을 눌러 같이 선택합니다.','마지막 확인 화면에는 "작업자 · 박준성, 김대연"으로 보이고, 누르면 다시 고칠 수 있습니다.','공무 작업을 등록할 때도 같은 칩이 나옵니다.','칩이 지연 없이 바로 뜹니다.']}
 ]};
 const CL_SKIP='emq-cl-skip',CL2={i:0};
 const clSkipGet=()=>{try{return localStorage.getItem(CL_SKIP)||'';}catch(e){return '';}};
@@ -12388,7 +12393,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 })();
 
 /* ===== v80: 화면 코드와 서비스워커 버전이 다르면 캐시를 정리하고 한 번만 새로고침 ===== */
-const APP_VER='v93';
+const APP_VER='v94';
 (function(){
   const KEY='emq-vfix-'+APP_VER;
   function swVer(){return new Promise(res=>{try{
@@ -13723,6 +13728,8 @@ function polSetDraw(){
   m.addEventListener('change',()=>{try{localStorage.setItem('emq-pol-mask',m.checked?'1':'0');}catch(x){}});
   polSetDraw();})();
 
+window.emqRosterLoad=rosterLoad;
+setTimeout(rosterLoad,300);
 init();
 setTimeout(loadItems,0);
 })();
