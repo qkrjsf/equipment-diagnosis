@@ -1311,6 +1311,24 @@ body.dp-open{overflow:hidden}
 /* 업데이트 내용 */
 .cl-link{border:0;background:none;color:#0E7C9A;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;margin-left:8px;padding:4px 2px;min-height:28px}
 .cl-link i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#D9731A;margin-left:4px;vertical-align:middle}
+.hx select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font:inherit;font-size:15px;color:var(--ink);margin-bottom:6px}
+.hx-d{border:1px solid var(--line);border-radius:12px;padding:2px 12px 12px;margin-top:12px;background:#fafcfd}
+.hx-d>summary{cursor:pointer;font-weight:600;font-size:14px;padding:10px 0;min-height:24px}
+.fbm-i{border:1px solid #d6dee5;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;color:#17212b}
+.fbm-i.ck{background:#f3f6f8;color:#5d6b78}
+.fbm-t{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:#5d6b78;margin-bottom:4px}
+.fbm-t b{color:#17212b}
+.fbm-tag{background:#E6F1F5;color:#0E7C9A;border-radius:5px;padding:0 6px;font-weight:700;font-size:11px}
+.fbm-tag.d{background:#FDECE0;color:#B45309}
+.fbm-x{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55}
+.fbm-s{font-size:12px;color:#5d6b78;margin-top:4px;overflow-wrap:anywhere}
+.fbm-a{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:6px}
+.fbm-b{min-height:36px;border-radius:9px;border:1px solid #0E7C95;background:#fff;color:#0E7C95;font:inherit;font-size:13px;font-weight:600;padding:0 14px;cursor:pointer}
+.fbm-b.p{background:#0E7C95;color:#fff}
+.fbm-n{font-size:12px;background:#D9731A;color:#fff;border-radius:20px;padding:1px 9px;margin-left:6px;vertical-align:middle;font-weight:700}
+.fbm-n:empty{display:none}
+#fbAdmin{display:none}body[data-lv="4"] #fbAdmin{display:block}
+body[data-lv="4"] .cl-link i{display:none}
 .cl-ov{position:fixed;inset:0;z-index:270;background:rgba(10,24,36,.55);display:flex;align-items:center;justify-content:center;padding:12px}
 .cl-pop{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:16px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.3);color:#0B2A3D}
 .cl-pop h3{margin:0 0 4px;font-size:17px}.cl-pop h4{margin:14px 0 4px;font-size:14px;color:#0E7C9A}.cl-pop h4 small{color:#566B7B;font-weight:400;margin-left:6px}
@@ -1596,6 +1614,7 @@ function setSession(tok,user){
   document.body.setAttribute('data-lv',EMQ.lv);document.body.setAttribute('data-team',teamOf(user));
   if(window.HC){HC.worker=user.name;}
   setTimeout(function(){if(window.emqRosterLoad)emqRosterLoad();},200);
+  setTimeout(function(){if(window.emqFbAuto)emqFbAuto();},1500);
   document.querySelectorAll('#hcWho,.hcWho2,#fbName').forEach(i=>{i.value=user.name;});
 }
 function clearSession(){EMQ.token='';EMQ.user=null;EMQ.lv=0;try{localStorage.removeItem(LS);sessionStorage.removeItem(LS);}catch(e){}document.body.setAttribute('data-lv','0');}
@@ -1607,7 +1626,7 @@ async function api(o,post){
 
 /* ---- fetch 래퍼: 시트 API 호출에 토큰 자동 첨부 ---- */
 /* ---- 저장 중 표시: 시트에 쓰는 요청이 끝날 때까지 가운데 회전 표시 + 화면 잠금(중복 클릭 방지) ---- */
-const QUIET={msds_download:1,diag_rating:1,diag_feedback:1,feedback:1};
+const QUIET={msds_download:1,diag_rating:1,diag_feedback:1,feedback:1,fb_check:1};
 const BUSY_TXT={usage:'등록 중…',repair_out:'등록 중…',hist_add:'이력 저장 중…',hist_update:'수정 중…',hist_cancel:'취소 중…',check_add:'점검 저장 중…',check_cancel:'취소 중…',chk_confirm:'확인 처리 중…',pump_invoice:'입고 처리 중…',pump_swap:'등록 중…',pump_done:'등록 중…',pump_part_adjust:'저장 중…',att_add:'저장 중…',att_cancel:'취소 중…',todo_add:'저장 중…',todo_done:'처리 중…',todo_cancel:'취소 중…',duty_set:'저장 중…',duty_swap:'저장 중…',duty_del:'삭제 중…',sched_add:'저장 중…',sched_update:'수정 중…',sched_cancel:'삭제 중…'};
 let BN=0,BE=null,BT1=null,BT2=null;
 function busy(d,type){
@@ -1792,7 +1811,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){hiddenAt=Date.now();return;}
   if(EMQ.token&&bioOn()&&hiddenAt&&Date.now()-hiddenAt>5*60000&&L.hidden){EMQ.ready=new Promise(r=>resolveReady=r);showUnlock();}
 });
-EMQ.logout=async function(){try{await api({type:'logout',token:EMQ.token});}catch(e){}clearSession();S=null;try{localStorage.removeItem(LB);}catch(e){}EMQ.ready=new Promise(r=>resolveReady=r);showLogin();};
+EMQ.logout=async function(){try{await api({type:'logout',token:EMQ.token});}catch(e){}clearSession();window.__fbShown=0;if(window.emqFbReset)emqFbReset();S=null;try{localStorage.removeItem(LB);}catch(e){}EMQ.ready=new Promise(r=>resolveReady=r);showLogin();};
 EMQ.changePin=function(){showSetPin('',false);};
 EMQ.bioAvail=bioAvail;EMQ.bioOn=bioOn;
 EMQ.bioSet=async function(on){if(on){await bioEnroll(EMQ.user);}else{try{localStorage.removeItem(LB);}catch(e){}}};
@@ -1813,7 +1832,7 @@ start();
     <div class="tab" data-tab="codesearch" role="button" tabindex="0" id="codesearchTab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg><span data-i18n="tabCodeSearch">에러코드</span></div>
     <div class="tab" data-tab="settings" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="tabSettings">설정</span><i class="dot"></i></div>
     <div class="tab more" data-tab="more" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span data-i18n="tabMore">더보기</span><i class="dot"></i></div>
-    <div class="sb-foot"><span id="verLabel">v94</span></div>
+    <div class="sb-foot"><span id="verLabel">v95</span></div>
   </nav>
 
   <div class="content">
@@ -2041,6 +2060,13 @@ start();
         <div id="fbMsg" class="fb-msg" style="display:none"></div>
       </section>
 
+      <section class="card wide" id="fbAdmin">
+        <h3>개선의견 확인 <span class="fbm-n" id="fbAdN"></span></h3>
+        <div class="card-sub">직원들이 보낸 개선의견·진단의견입니다. 마스터만 볼 수 있고, 앱을 열 때 새 의견이 있으면 알려 드립니다.</div>
+        <div class="fb-chips" id="fbAdF"></div>
+        <div id="fbAdL"></div>
+      </section>
+
       <section class="card wide pol-set" id="polSet">
         <h3>문장 다듬기 (AI)</h3>
         <div class="card-sub">설비 이력·점검 기록·외주 이력의 ✨ 다듬기 버튼에 적용됩니다. 문장 정리만 하고, 저장 전에 항상 원문과 비교해서 고릅니다.</div>
@@ -2053,7 +2079,7 @@ start();
       <section class="card wide">
         <h3 data-i18n="setAppH">앱 정보</h3>
         <div class="set-row" style="align-items:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v94</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v95</span>
           <button id="updateBtn" class="update-btn" disabled title="업데이트 확인 중...">↻ 확인 중</button>
         </div>
       </section>
@@ -9240,12 +9266,12 @@ init();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js?v=v94', { updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('service-worker.js?v=v95', { updateViaCache: 'none' }).catch(() => {});
   });
 }
 
 const updateBtn = document.getElementById('updateBtn');
-const PAGE_CACHE = 'sulbi-jindan-v94';
+const PAGE_CACHE = 'sulbi-jindan-v95';
 
 function getActiveVersion(){
   return new Promise((resolve) => {
@@ -9383,6 +9409,7 @@ const curQ=()=>Math.floor(new Date().getMonth()/3)+1;
 function fmtMin(m){m=Number(m);if(!(m>0))return '-';const h=Math.floor(m/60);return h?(m%60?h+'시간 '+(m%60)+'분':h+'시간'):m+'분';}
 function toast(msg){const t=document.createElement('div');t.className='hc-toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
 const ERR={no_part_path:'부위를 선택하세요.',bad_kind:'종류가 올바르지 않습니다. (새로 추가된 종류라면 서버(Apps Script) 업데이트가 필요합니다.)',no_items:'저장할 항목이 없습니다.',has_parts:'부품 사용이 함께 기록된 이력은 여기서 취소할 수 없습니다. 사용이력 탭에서 부품을 정정하세요.',bad_date:'발생 일시가 올바르지 않습니다.',forbidden:'이 작업을 할 권한이 없습니다. 마스터에게 권한을 요청하세요.',auth:'로그인이 필요합니다.',no_user:'없는 사용자입니다.',dup_id:'이미 있는 아이디입니다.',bad_id:'아이디는 영문 2자 이상으로 입력하세요.',no_name:'이름을 입력하세요.',bad_role:'권한 값이 올바르지 않습니다. (마스터는 시트에서만 지정)',pin_len:'PIN은 숫자 4~8자리입니다.',master_locked:'마스터 계정은 앱에서 바꿀 수 없습니다.',bad_team:'목록에 없는 팀입니다.',forbidden_team:'생산기술팀만 사용할 수 있습니다.',too_many:'한 번에 31일까지 등록할 수 있습니다.',no_title:'제목을 입력하세요.',not_found:'대상을 찾지 못했습니다. 새로고침 후 다시 확인하세요.',rate:'잠시 후 다시 시도하세요.',busy:'다른 작업 중입니다. 잠시 후 다시 시도하세요.',dup_recent:'최근에 같은 내용이 이미 등록되어 있어 저장하지 않았습니다.',already_linked:'이미 이력이 연결된 할 일이라 저장하지 않았습니다.',over_stock:'재고보다 많은 수량이라 저장하지 않았습니다.',no_change:'바꿀 내용이 없습니다. (현재 사양과 같은 값입니다.)',no_changes:'바꿀 항목을 입력하세요.',no_equip:'설비 사양표에서 해당 호기를 찾지 못했습니다.',no_column:'설비 사양표에서 해당 항목(열)을 찾지 못했습니다.'};
+ERR.bad_line='설비를 선택하세요.';ERR.no_kind='조치 유형을 선택하세요.';
 function errMsg(c){return ERR[c]||(c==='bad_worker'?'선택한 작업자를 계정 목록에서 찾지 못했습니다.':pumpErrMsg(c));}
 async function hcGet(type,extra){
   /* v75: 조회 요청은 25초 안에 끝나지 않으면 중단(저장 요청은 중복 위험이 있어 제한하지 않음) */
@@ -9750,7 +9777,7 @@ function itemHtml(r){
     +'<div class="hc-tags">'+(r['칠러알람']?'<span class="hc-tag r">알람 '+E(r['칠러알람'])+'</span>':'')+String(r['고장현상']||'').split(' / ').filter(Boolean).map(x=>'<span class="hc-tag w">'+E(x)+'</span>').join('')+(r['원인분류']?'<span class="hc-tag">원인 '+E(r['원인분류'])+'</span>':'')+'<span class="hc-tag k">조치 '+E(r['조치유형'])+'</span>'+(r['발견경로']?'<span class="hc-tag">'+E(r['발견경로'])+'</span>':'')+(r['점검연결']?'<span class="hc-tag">점검 '+E(r['점검연결'])+'</span>':'')+'</div>'
     +(r['원인내용']?'<p>원인: '+E(r['원인내용'])+'</p>':'')+(r['조치내용']?'<p>조치: '+E(r['조치내용'])+'</p>':'')+(r['메모']?'<p>'+E(r['메모'])+'</p>':'')
     +'<small>조치 시간 '+(m!==''&&m!=null?fmtMin(m):'-')+(parts?' · 부품 '+parts:'')+(r['작업자']?' · '+E(r['작업자']):'')+'</small>'
-    +(ed?'<div style="margin-top:10px"><label class="hc-lab" style="margin-top:0">작업자 <span class="hc-muted">(함께 작업했으면 여러 명 선택)</span></label><div class="hc-chips" id="hcEw">'+ewHtml()+'</div><label class="hc-lab">조치 시간(분)</label><input class="hc-in" id="hcEm" type="number" min="0" max="2880" value="'+A(m)+'"><div class="pol-h"><label class="hc-lab" for="hcEa">조치 내용</label>'+polBtn('#hcEa')+'</div><input class="hc-in" id="hcEa" maxlength="300" value="'+A(r['조치내용'])+'"><div class="pol-h"><label class="hc-lab" for="hcEc">원인 내용</label>'+polBtn('#hcEc')+'</div><input class="hc-in" id="hcEc" maxlength="200" value="'+A(r['원인내용'])+'"><div class="pol-h"><label class="hc-lab" for="hcEn">메모</label>'+polBtn('#hcEn')+'</div><input class="hc-in" id="hcEn" maxlength="300" value="'+A(r['메모'])+'"><div class="hc-act"><button type="button" class="hc-btn sm" data-sv="'+A(r['이력ID'])+'">저장</button><button type="button" class="hc-btn ghost sm" data-ec="1">닫기</button></div></div>'
+    +(ed?'<div style="margin-top:10px"><label class="hc-lab" style="margin-top:0">작업자 <span class="hc-muted">(함께 작업했으면 여러 명 선택)</span></label><div class="hc-chips" id="hcEw">'+ewHtml()+'</div><details class="hx-d hx" open><summary>일시 · 분류 수정</summary><div id="hcEx">'+exHtml()+'</div></details><label class="hc-lab">조치 시간(분)</label><input class="hc-in" id="hcEm" type="number" min="0" max="2880" value="'+A(m)+'"><div class="pol-h"><label class="hc-lab" for="hcEa">조치 내용</label>'+polBtn('#hcEa')+'</div><input class="hc-in" id="hcEa" maxlength="300" value="'+A(r['조치내용'])+'"><div class="pol-h"><label class="hc-lab" for="hcEc">원인 내용</label>'+polBtn('#hcEc')+'</div><input class="hc-in" id="hcEc" maxlength="200" value="'+A(r['원인내용'])+'"><div class="pol-h"><label class="hc-lab" for="hcEn">메모</label>'+polBtn('#hcEn')+'</div><input class="hc-in" id="hcEn" maxlength="300" value="'+A(r['메모'])+'"><div class="hc-act"><button type="button" class="hc-btn sm" data-sv="'+A(r['이력ID'])+'">저장</button><button type="button" class="hc-btn ghost sm" data-ec="1">닫기</button></div></div>'
       :'<div class="hc-act"><button type="button" class="hc-btn ghost sm" data-ed="'+A(r['이력ID'])+'">수정</button><button type="button" class="hc-btn bad sm" data-cx="'+A(r['이력ID'])+'">취소</button></div>')+'</div>';
 }
 function bars(map,u){u=u||'건';const ks=Object.keys(map).sort((a,b)=>map[b].n-map[a].n).slice(0,12);if(!ks.length)return '<span class="hc-muted">데이터가 없습니다.</span>';const mx=Math.max.apply(null,ks.map(k=>map[k].n));
@@ -9796,7 +9823,48 @@ function rosterLoad(){
 }
 function ewInit(id){
   const r=HC.hist.find(x=>x['이력ID']===id);HC.editW=String(r&&r['작업자']||'').split(/\s*[,，]\s*/).filter(Boolean);
-  rosterLoad();
+  exInit(r);rosterLoad();
+}
+/* v95: 이력 수정 - 일시·설비·부위·고장 현상·원인 분류·조치 유형·발견 경로 */
+HC.eS=null;
+function exInit(r){
+  if(!r){HC.eS=null;return;}
+  HC.eS={occ:String(r._occ||'').slice(0,16).replace(' ','T'),eq:r['설비']||'',p:[r['대분류']||'',r['중분류']||'',r['소분류']||''],alarm:r['칠러알람']||'',
+    ph:String(r['고장현상']||'').split(' / ').filter(Boolean),cause:r['원인분류']||'',act:r['조치유형']||'',src:r['발견경로']||''};
+}
+const exTr=eq=>eq?trForEq(String(eq).replace(/호기$/,'')):HC_TREE;   /* 설비 칸에 '1F-3호기'처럼 적힌 옛 기록도 같은 부위 목록을 쓴다 */
+function exOpts(list,cur,ph){const l=list.slice();if(cur&&l.indexOf(cur)<0)l.unshift(cur);return (cur?'':'<option value="">'+(ph||'선택')+'</option>')+l.map(x=>'<option'+(x===cur?' selected':'')+'>'+E(x)+'</option>').join('');}
+function exChips(list,sel,attr,multi){return list.map(x=>{const on=multi?sel.indexOf(x)>-1:sel===x;return '<button type="button" class="hc-chip'+(on?' on':'')+'" '+attr+'="'+A(x)+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+E(x)+'</button>';}).join('');}
+function exHtml(){
+  const S=HC.eS;if(!S)return '';
+  const r=HC.hist.find(x=>x['이력ID']===HC.edit);
+  const occ='<label class="hc-lab" for="hcXo">'+(r&&r['설비']===DUTY?'작업':'발생')+' 일시</label><input class="hc-in" id="hcXo" type="datetime-local" value="'+A(S.occ)+'">';
+  if(r&&r['설비']===DUTY)return occ;
+  const tr=exTr(S.eq),g1=S.p[0]&&tr[S.p[0]]?Object.keys(tr[S.p[0]]):[],g2=(S.p[0]&&S.p[1]&&tr[S.p[0]]&&Array.isArray(tr[S.p[0]][S.p[1]]))?tr[S.p[0]][S.p[1]]:[];
+  const phs=phenList().slice();S.ph.forEach(x=>{if(phs.indexOf(x)<0)phs.push(x);});
+  const eqs=eqOptHtml(S.eq,[S.eq]).replace('<option>'+E(DUTY)+'</option>','');
+  const alarms=(S.p[0]==='칠러'||S.alarm)?'<label class="hc-lab" for="hcXa">칠러 알람</label><select id="hcXa">'+exOpts(['없음'].concat(HC_ALARMS.map(a=>a.n)),S.alarm||'없음')+'</select>':'';
+  return occ+'<label class="hc-lab" for="hcXe">설비</label><select id="hcXe">'+eqs+'</select>'
+    +'<span class="hc-lab">부위 <span class="hc-muted">(대분류 › 중분류 › 소분류)</span></span><select id="hcX0" aria-label="대분류">'+exOpts(Object.keys(tr),S.p[0])+'</select>'
+    +(g1.length||S.p[1]?'<select id="hcX1" aria-label="중분류">'+exOpts(g1,S.p[1])+'</select>':'')
+    +(g2.length||S.p[2]?'<select id="hcX2" aria-label="소분류">'+exOpts(g2,S.p[2])+'</select>':'')
+    +alarms
+    +'<span class="hc-lab">고장 현상 <span class="hc-muted">(여러 개 선택)</span></span><div class="hc-chips">'+exChips(phs,S.ph,'data-exph',true)+'</div>'
+    +'<span class="hc-lab">원인 분류 <span class="hc-muted">(다시 누르면 해제)</span></span><div class="hc-chips">'+exChips(CAUSE.concat(S.cause&&CAUSE.indexOf(S.cause)<0?[S.cause]:[]),S.cause,'data-exc')+'</div>'
+    +'<span class="hc-lab">조치 유형</span><div class="hc-chips">'+exChips(ACT.concat(S.act&&ACT.indexOf(S.act)<0?[S.act]:[]),S.act,'data-exa')+'</div>'
+    +'<span class="hc-lab">발견 경로 <span class="hc-muted">(다시 누르면 해제)</span></span><div class="hc-chips">'+exChips(SRC.concat(S.src&&SRC.indexOf(S.src)<0?[S.src]:[]),S.src,'data-exs')+'</div>';
+}
+function exRefresh(){const S=HC.eS,o=$('hcXo');if(o&&S)S.occ=o.value;const el=$('hcEx');if(el)el.innerHTML=exHtml();}
+function exChange(t){
+  const S=HC.eS;if(!S)return false;const o=$('hcXo');if(o)S.occ=o.value;
+  if(t.id==='hcXo'){S.occ=t.value;return true;}
+  if(t.id==='hcXe'){S.eq=t.value;const tr=exTr(S.eq);if(!tr[S.p[0]])S.p=['','',''];}
+  else if(t.id==='hcX0'){S.p=[t.value,'',''];}
+  else if(t.id==='hcX1'){S.p[1]=t.value;S.p[2]='';}
+  else if(t.id==='hcX2'){S.p[2]=t.value;}
+  else if(t.id==='hcXa'){S.alarm=t.value==='없음'?'':t.value;}
+  else return false;
+  exRefresh();return true;
 }
 /* v93: 설비 이력 등록 - 작업자 선택 (기본: 로그인한 본인) */
 function rwMe(){return (window.EMQ&&EMQ.user&&EMQ.user.name)||'';}
@@ -9820,6 +9888,10 @@ function histClick(ev){
   const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.ht){HC.tabH=d.ht;if(d.ht!=='new')loadHist(true);refreshHist();return;}
   if(d.h==='reload'){loadHist(true);return;}
+  if(d.exph!=null){const S=HC.eS,i=S.ph.indexOf(d.exph);if(i>-1)S.ph.splice(i,1);else S.ph.push(d.exph);exRefresh();return;}
+  if(d.exc!=null){HC.eS.cause=HC.eS.cause===d.exc?'':d.exc;exRefresh();return;}
+  if(d.exa!=null){HC.eS.act=d.exa;exRefresh();return;}
+  if(d.exs!=null){HC.eS.src=HC.eS.src===d.exs?'':d.exs;exRefresh();return;}
   if(d.ew){ewToggle(d.ew);return;}
   if(d.rw){rwToggle(d.rw);return;}
   if(d.ed){HC.edit=d.ed;ewInit(d.ed);refreshHist(true);return;}
@@ -9839,9 +9911,36 @@ async function histSave(id){
     p.workers=HC.editW.slice();
   }
   if($('hcEn')&&$('hcEn').value!==String(row0&&row0['메모']||'')){p.memo=$('hcEn').value;}
+  const S=HC.eS,chg={},isDuty=!!(row0&&row0['설비']===DUTY);
+  if(S&&row0){
+    const o=$('hcXo');if(o)S.occ=o.value;
+    if(!S.occ){toast('일시를 입력하세요.');return;}
+    const oldOcc=String(row0._occ||'').slice(0,16).replace(' ','T');
+    if(S.occ!==oldOcc)chg.occ=S.occ.replace('T',' ');
+    if(!isDuty){
+      if(!S.eq){toast('설비를 선택하세요.');return;}
+      if(!S.p[0]){toast('부위(대분류)를 선택하세요.');return;}
+      if(!S.act){toast('조치 유형을 선택하세요.');return;}
+      if(S.eq!==row0['설비'])chg.eq=S.eq;
+      if(S.p[0]!==(row0['대분류']||'')||S.p[1]!==(row0['중분류']||'')||S.p[2]!==(row0['소분류']||'')){chg.p0=S.p[0];chg.p1=S.p[1];chg.p2=S.p[2];}
+      if(S.alarm!==(row0['칠러알람']||''))chg.alarm=S.alarm;
+      if(S.ph.join(' / ')!==String(row0['고장현상']||''))chg.ph=S.ph.slice();
+      if(S.cause!==(row0['원인분류']||''))chg.cause=S.cause;
+      if(S.act!==(row0['조치유형']||''))chg.act=S.act;
+      if(S.src!==(row0['발견경로']||''))chg.src=S.src;
+    }
+    if(Object.keys(chg).length){
+      if(!(await pumpSrvOk(28))){toast('일시·분류를 바꾸려면 서버(Apps Script)를 v28로 업데이트해야 합니다.');return;}
+      Object.assign(p,chg);
+    }
+  }
   const r=await hcPost(p).catch(()=>null);
   if(!r||!r.ok){toast(r?errMsg(r.error):'저장하지 못했습니다.');return;}
-  const row=row0;if(row){row['조치시간(분)']=p.min===''?'':+p.min;row['조치내용']=p.actText;row['원인내용']=p.causeText;if(p.workers)row['작업자']=wNew;if('memo' in p)row['메모']=p.memo;}
+  const row=row0;if(row){row['조치시간(분)']=p.min===''?'':+p.min;row['조치내용']=p.actText;row['원인내용']=p.causeText;if(p.workers)row['작업자']=wNew;if('memo' in p)row['메모']=p.memo;
+    if(chg.occ){row['발생일시']=chg.occ;row._occ=chg.occ;}if(chg.eq)row['설비']=chg.eq;
+    if('p0' in chg){row['대분류']=chg.p0;row['중분류']=chg.p1;row['소분류']=chg.p2;}
+    if('alarm' in chg)row['칠러알람']=chg.alarm;if(chg.ph)row['고장현상']=chg.ph.join(' / ');if('cause' in chg)row['원인분류']=chg.cause;
+    if(chg.act)row['조치유형']=chg.act;if('src' in chg)row['발견경로']=chg.src;}
   HC.edit='';refreshHist(true);toast('수정했습니다.');
 }
 async function histCancel(id){
@@ -9852,6 +9951,7 @@ async function histCancel(id){
 }
 function histChange(ev){
   const t=ev.target;
+  if(HC.edit&&/^hcX/.test(t.id||'')){exChange(t);return;}
   if(t.id==='hcFe'){HC.lf.eq=t.value;if(HC.lf.g&&!(t.value?trForEq(t.value):TREE_ALL)[HC.lf.g])HC.lf.g='';}else if(t.id==='hcFg')HC.lf.g=t.value;else if(t.id==='hcFp')HC.lf.per=t.value;else if(t.id==='hcSp')HC.sp=t.value;else return;
   refreshHist(true);
 }
@@ -11910,6 +12010,7 @@ function hxEqCard(no){
 }
 /* ===== v79 (1): 업데이트 내용 · 표기 보정 · 부위 자동 인식 ===== */
 const CHANGELOG=[
+ {v:'v95',d:'2026-12-03',items:['설비 이력 수정: 발생 일시, 설비, 부위(대·중·소분류), 고장 현상, 원인 분류, 조치 유형, 칠러 알람, 발견 경로도 고칠 수 있음 (서버 v28 필요)','설비를 바꾸거나 조치 유형을 바꾸면 그 이력에 연결된 부품 사용 기록의 설비·조치 표기도 함께 바뀜','마스터 계정: 업데이트 팝업 대신 앱을 열 때 새 개선의견을 알려 주고, 설정에서 개선의견·진단의견을 확인 처리할 수 있음']},
  {v:'v94',d:'2026-12-01',items:['설비 이력 등록: 작업자 선택을 조치 시간 입력 단계로 옮김 (마지막 확인 화면에는 작업자 한 줄 요약, 누르면 고칠 수 있음), 공무 작업 등록에도 작업자 선택 추가','작업자 칩이 바로 뜨도록 계정 목록을 로그인 직후 미리 받아 저장해 둠']},
  {v:'v93',d:'2026-11-30',items:['설비 이력 등록 마지막 단계에 작업자 선택 추가: 기본은 본인, 함께 작업한 사람을 계정 목록에서 여러 명 선택 (서버 v27 필요)']},
  {v:'v92',d:'2026-11-30',items:['설비 이력 수정에서 작업자를 바꿀 수 있습니다. 계정 목록에서 여러 명 선택 가능 (서버 v26 필요)','설비 이력·점검 기록·외주 이력의 원인/조치/메모/내용 칸에 "✨ 다듬기" 버튼 추가: 오탈자·표현만 정리하고, 원문과 비교해 "이 문장 사용 / 원문 유지"를 고릅니다 (AI 키 등록 필요)','설정에 "문장 다듬기" 추가: 문체(간결 기본 / 보통 / 정중) 선택, 설비명·업체명은 AI로 보내지 않기','설비 이력 수정에서 메모도 고칠 수 있습니다']},
@@ -12244,9 +12345,9 @@ document.addEventListener('change',e=>{
 });
 
 /* ===== v90: 새 버전 첫 접속 시 '이번 업데이트' 팝업 (이미지 + 설명). 매 업데이트마다 UPDATE_POP 을 새 버전 내용으로 교체한다 ===== */
-const UPDATE_POP={v:'v94',items:[
- {tag:'개선',title:'작업자 선택이 조치 시간 옆으로',sub:'등록 4단계에서 바로 선택',hl:'설비 이력 › 등록 › 조치',img:'updates/v94-regworker',alt:'설비 이력 등록 4단계: 조치 시간 아래 작업자 선택',
-  lines:['작업자 선택이 조치 시간 바로 아래로 옮겨졌습니다. 기본은 로그인한 본인이고, 함께 작업한 사람을 눌러 같이 선택합니다.','마지막 확인 화면에는 "작업자 · 박준성, 김대연"으로 보이고, 누르면 다시 고칠 수 있습니다.','공무 작업을 등록할 때도 같은 칩이 나옵니다.','칩이 지연 없이 바로 뜹니다.']}
+const UPDATE_POP={v:'v95',items:[
+ {tag:'개선',title:'이력 수정에서 일시·분류도 고칠 수 있어요',sub:'날짜, 설비, 부위, 현상, 원인, 조치',hl:'설비 이력 › 수정',img:'updates/v95-histedit',alt:'설비 이력 수정 화면: 일시·분류 수정 영역',
+  lines:['이력의 "수정"을 누르면 발생 일시, 설비, 부위(대·중·소분류), 고장 현상, 원인 분류, 조치 유형, 발견 경로도 고칠 수 있습니다.','잘못 고른 분류나 날짜를 이력을 취소하고 다시 쓰지 않고 바로 바로잡을 수 있습니다.','설비나 조치 유형을 바꾸면 그 이력에 연결된 부품 사용 기록의 표기도 같이 바뀝니다. 사용한 부품 수량은 여기서 바꾸지 않습니다.','칠러 이력이면 칠러 알람도 수정할 수 있습니다.']}
 ]};
 const CL_SKIP='emq-cl-skip',CL2={i:0};
 const clSkipGet=()=>{try{return localStorage.getItem(CL_SKIP)||'';}catch(e){return '';}};
@@ -12282,10 +12383,74 @@ function clPop(){
 function clAuto(){
   if(window.__clShown||UPDATE_POP.v!==clVer()||clSkipGet()===UPDATE_POP.v)return;
   if(!(window.EMQ&&EMQ.user)||document.querySelector('.cl-ov,.hx-ov,.emq-lock:not([hidden])'))return;
+  if(EMQ.role==='M')return;   /* v95: 마스터는 업데이트 팝업 대신 새 개선의견 알림을 받는다 (메뉴의 '업데이트 내용'에서는 계속 볼 수 있음) */
   window.__clShown=1;clPop();
 }
 (function(){const go=()=>setTimeout(clAuto,900);try{(window.EMQ&&EMQ.ready?EMQ.ready:Promise.resolve()).then(go);}catch(e){go();}})();
 window.emqClAuto=clAuto;
+
+/* ===== v95: 마스터 전용 개선의견 — 앱을 열 때 새 의견 알림 + 설정에서 확인 ===== */
+const FB={rows:[],ok:false,busy:false,f:'new',err:''};
+const fbMaster=()=>!!(window.EMQ&&EMQ.user&&EMQ.role==='M');
+const fbKey=o=>o.k+':'+o.r;
+const fbNew=()=>FB.rows.filter(o=>!o.chk);
+function fbItem(o){
+  const dg=o.k==='dg';
+  return '<div class="fbm-i'+(o.chk?' ck':'')+'"><div class="fbm-t"><span class="fbm-tag'+(dg?' d':'')+'">'+(dg?'진단의견':'개선의견')+'</span><b>'+E(o.cat)+'</b><span>'+E(o.name||'익명')+'</span><span>'+E(o.ts)+'</span>'+(o.dev?'<span>'+E(o.dev)+(o.ver?' '+E(o.ver):'')+'</span>':'')+'</div>'
+    +'<div class="fbm-x">'+E(o.text)+'</div>'
+    +(dg&&(o.path||o.cause)?'<div class="fbm-s">'+(o.path?'경로 '+E(o.path):'')+(o.cause?' · 원인 '+E(o.cause):'')+'</div>':'')
+    +'<div class="fbm-a">'+(o.chk?'<span class="fbm-s" style="margin:0 auto 0 0">확인 '+E(o.chk)+'</span><button type="button" class="fbm-b" data-fba="undo" data-k="'+A(fbKey(o))+'">되돌리기</button>':'<button type="button" class="fbm-b p" data-fba="ok" data-k="'+A(fbKey(o))+'">확인했음</button>')+'</div></div>';
+}
+function fbRender(){
+  const nw=fbNew().length,n=$('fbAdN');if(n)n.textContent=nw?'새 '+nw+'건':'';
+  const f=$('fbAdF');
+  if(f)f.innerHTML=['new','all'].map(k=>'<button type="button" class="fb-chip'+(FB.f===k?' active':'')+'" data-fbf="'+k+'">'+(k==='new'?'새 의견 '+nw:'전체 '+FB.rows.length)+'</button>').join('')+'<button type="button" class="fb-chip" data-fbf="reload">↻ 새로고침</button>';
+  const l=$('fbAdL');
+  if(l){const rows=FB.f==='new'?fbNew():FB.rows;
+    l.innerHTML=!FB.ok?'<div class="hc-muted">'+(FB.busy?'불러오는 중입니다...':FB.err?'불러오지 못했습니다. ('+E(FB.err)+')':'')+'</div>':rows.length?rows.map(fbItem).join(''):'<div style="font-size:13.5px;color:#5d6b78;padding:8px 0">'+(FB.f==='new'?'새 개선의견이 없습니다.':'개선의견이 없습니다.')+'</div>';}
+  const pl=$('fbPl');
+  if(pl){const nw2=fbNew();pl.innerHTML=nw2.map(fbItem).join('');const pn=$('fbPn');if(pn)pn.textContent=nw2.length+'건';if(!nw2.length)fbPopClose();}
+}
+async function fbLoad(){
+  if(!fbMaster()||FB.busy)return FB.ok;FB.busy=true;FB.err='';fbRender();
+  try{const j=await hcGet('fb_list','&all=1');if(j&&j.ok){FB.rows=j.rows||[];FB.ok=true;}else FB.err=(j&&j.error==='forbidden')?'권한 없음':(j&&j.error)||'bad_response';}
+  catch(e){FB.err='offline';}
+  FB.busy=false;fbRender();return FB.ok;
+}
+async function fbMark(keys,undo){
+  const rows=keys.map(k=>FB.rows.find(o=>fbKey(o)===k)).filter(Boolean);if(!rows.length)return;
+  const r=await hcPost({type:'fb_check',undo:!!undo,items:rows.map(o=>({k:o.k,r:o.r,ts:o.ts}))}).catch(()=>null);
+  if(!r||!r.ok){toast(r?errMsg(r.error):'처리하지 못했습니다.');return;}
+  if(r.n!==rows.length){toast('시트가 바뀌어 일부를 처리하지 못했습니다. 다시 불러옵니다.');fbLoad();return;}
+  const d=new Date(),mk=EMQ.user.name+' '+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  rows.forEach(o=>{o.chk=undo?'':mk;});fbRender();
+}
+const fbKd=e=>{if(e.key==='Escape')fbPopClose();};
+function fbPopClose(){const o=$('fbPop');if(o)o.remove();document.removeEventListener('keydown',fbKd);}
+function fbPop(){
+  if($('fbPop')||!fbNew().length)return;
+  const ov=document.createElement('div');ov.className='pol-ov';ov.id='fbPop';
+  ov.innerHTML='<div class="pol-pop" role="dialog" aria-modal="true" aria-label="새 개선의견"><h3>새 개선의견 <small id="fbPn" style="color:#5d6b78;font-weight:600"></small></h3><div id="fbPl"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap"><button type="button" class="hc-btn ghost" data-fba="later">나중에</button><button type="button" class="hc-btn" data-fba="all">모두 확인했음</button></div></div>';
+  ov.addEventListener('click',e=>{if(e.target===ov)fbPopClose();});
+  document.body.appendChild(ov);document.addEventListener('keydown',fbKd);fbRender();
+  const b=ov.querySelector('[data-fba=all]');if(b)b.focus();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-fba],[data-fbf]');if(!b)return;
+  const a=b.dataset.fba,f=b.dataset.fbf;
+  if(f){if(f==='reload')fbLoad();else{FB.f=f;fbRender();}return;}
+  if(a==='ok')fbMark([b.dataset.k]);else if(a==='undo')fbMark([b.dataset.k],true);
+  else if(a==='all')fbMark(fbNew().map(fbKey));else if(a==='later')fbPopClose();
+});
+let fbTry=0;
+async function fbAuto(){
+  if(window.__fbShown||!fbMaster())return;
+  if(document.querySelector('.cl-ov,.hx-ov,.pol-ov,.emq-ask,.emq-lock:not([hidden])')){if(++fbTry<8)setTimeout(fbAuto,1500);return;}
+  window.__fbShown=1;await fbLoad();fbPop();
+}
+window.emqFbAuto=fbAuto;
+window.emqFbReset=function(){FB.rows=[];FB.ok=false;fbPopClose();fbRender();};
+(function(){const go=()=>setTimeout(fbAuto,1200);try{(window.EMQ&&EMQ.ready?EMQ.ready:Promise.resolve()).then(go);}catch(e){go();}})();
 
 
 /* 제목 속 호기 표기를 2F-2호기 형태로 고침 */
@@ -12393,7 +12558,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 })();
 
 /* ===== v80: 화면 코드와 서비스워커 버전이 다르면 캐시를 정리하고 한 번만 새로고침 ===== */
-const APP_VER='v94';
+const APP_VER='v95';
 (function(){
   const KEY='emq-vfix-'+APP_VER;
   function swVer(){return new Promise(res=>{try{
