@@ -1,9 +1,15 @@
-const CACHE_NAME = 'sulbi-jindan-v95';
+const CACHE_NAME = 'sulbi-jindan-v96';
 const ASSETS = [
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './updates/v96-calbar-pc.png',
+  './updates/v96-calbar-mo.png',
+  './updates/v96-chip-pc.png',
+  './updates/v96-chip-mo.png',
+  './updates/v96-histpop-pc.png',
+  './updates/v96-histpop-mo.png',
   './updates/v95-histedit-pc.png',
   './updates/v95-histedit-mo.png'
 ];
