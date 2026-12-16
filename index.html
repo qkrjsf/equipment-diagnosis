@@ -1605,6 +1605,17 @@ body[data-lv="4"] .cl-link i{display:none}
 .lb small{font-size:12px}
 .dr-n{font-size:11.5px}
 #panel-todo button small{font-size:11.5px}
+
+.chat97 .ch-log{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px;max-height:340px;overflow:auto}
+.chat97 .ch-m{max-width:94%;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;word-break:break-word}
+.chat97 .ch-m.me{align-self:flex-end;background:var(--amber);color:#fff8f0}
+.chat97 .ch-m.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--border)}
+.chat97 .ch-m .ch-r{display:flex;gap:6px;justify-content:space-between;align-items:flex-start;padding:4px 0;border-top:1px solid var(--border)}
+.chat97 .ch-m .ch-r:first-of-type{border-top:0}
+.chat97 .ch-dots i{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:#8896A5;animation:chd 1s infinite}
+.chat97 .ch-dots i:nth-child(2){animation-delay:.2s}.chat97 .ch-dots i:nth-child(3){animation-delay:.4s}
+@keyframes chd{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat97 .ch-act{margin-top:8px}.chat97 #chSend:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -1861,7 +1872,7 @@ start();
     <div class="tab" data-tab="codesearch" role="button" tabindex="0" id="codesearchTab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg><span data-i18n="tabCodeSearch">에러코드</span></div>
     <div class="tab" data-tab="settings" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="tabSettings">설정</span><i class="dot"></i></div>
     <div class="tab more" data-tab="more" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span data-i18n="tabMore">더보기</span><i class="dot"></i></div>
-    <div class="sb-foot"><span id="verLabel">v96</span></div>
+    <div class="sb-foot"><span id="verLabel">v97</span></div>
   </nav>
 
   <div class="content">
@@ -1879,6 +1890,11 @@ start();
     <div id="hmFri"></div>
     <div class="hm-grid">
       <div class="hm-col">
+        <section class="card hm-sec o0 chat97" id="chatCard" aria-label="EMQ 어시스턴트"><div class="hm-sh"><h3>EMQ 어시스턴트</h3><button type="button" class="hm-more" data-x97="guide">이렇게 써요</button></div>
+          <div id="chLog" class="ch-log" aria-live="polite"></div>
+          <form id="chForm" class="ask-row" autocomplete="off"><input id="chInput" type="text" maxlength="200" placeholder="예) 1F-9 인젝션 록킹 센서 교체" aria-label="EMQ 어시스턴트 입력" enterkeyhint="send"><button type="submit" id="chSend">보내기</button></form>
+          <div class="ch-act"><button type="button" class="hm-more" data-x97="manual">이력/공무 직접 입력</button></div>
+        </section>
         <section class="card hm-sec o3"><h3>빠른 실행</h3><div id="hmQuick" class="hm-quick"></div></section>
         <section class="card hm-sec o1"><div class="hm-sh"><h3>오늘 · 내일</h3><button type="button" class="hm-more" data-hm="sched">일정 · 할 일 열기</button></div><div id="hmToday"></div></section>
         <section class="card hm-sec o6"><div class="hm-sh"><h3>이후 일정 (7일)</h3><button type="button" class="hm-more" data-hm="sched">전체 보기</button></div><div id="hmUp" class="hm-scr"></div></section>
@@ -2108,7 +2124,7 @@ start();
       <section class="card wide">
         <h3 data-i18n="setAppH">앱 정보</h3>
         <div class="set-row" style="align-items:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v96</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v97</span>
           <button id="updateBtn" class="update-btn" disabled title="업데이트 확인 중...">↻ 확인 중</button>
         </div>
       </section>
@@ -9295,12 +9311,12 @@ init();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js?v=v96', { updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('service-worker.js?v=v97', { updateViaCache: 'none' }).catch(() => {});
   });
 }
 
 const updateBtn = document.getElementById('updateBtn');
-const PAGE_CACHE = 'sulbi-jindan-v96';
+const PAGE_CACHE = 'sulbi-jindan-v97';
 
 function getActiveVersion(){
   return new Promise((resolve) => {
@@ -9388,7 +9404,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-const HC_TREE={"발포기":{"탱크":["교반기·감속기","레귤레이터","탱크 히터","탱크 본체","온도센서","안전변"],"필터":[],"배관":["심레스 파이프","고압호스","에어 호스","클램프","커플러"],"센서":["바코드 리더기","동기화센서","레벨센서","고압센서","디지털게이지","플로우메타","유압센서"],"펌프":["원료펌프(POL/MDI)","이송펌프","유압펌프"],"모터":["모터(POL)","모터(MDI)","유압모터","믹싱모터"],"전기":["마그네틱 스위치","과전류방지기","차단기","릴레이","스위치","SSR","인버터","PLC 파워서플라이"],"믹싱헤드":[],"유압":["유압유","유압 필터","유압 호스","압력스위치","유압유닛","솔레노이드 밸브","솔레노이드 블럭"]},"로봇":{"로봇 본체":["엔코더"],"제어기":[],"티치펜던트":[]},"칠러":{"칠러":["칠러 본체","냉매(가스)","라디에이터","순환펌프","본체 오일 누유","온도제어기","분배기","압축기","압력스위치","전자변","드라이어","레벨스위치","플로우스위치","컨트롤러","물탱크·볼탑","전기(EOCR·차단기)"]},"턴테이블":{"체인":["체인 장력","체인 탈거·탈락","스프로킷·체인 탈거"],"베어링":[],"모터":[],"전기":["엔코더","동기화 리밋스위치"],"온조기":["히터봉","순환펌프","릴레이·차단기·컨트롤러","수위센서","온수 수질","온수 호스(저수위 알람)"]},"금형":{"몰드":["몰드 제작불량"],"밸브":["메카니컬 밸브"],"센서":["근접센서"]}};
+const HC_TREE={"발포기":{"탱크":["교반기·감속기","레귤레이터","탱크 히터","탱크 본체","온도센서","안전변","판형열교환기"],"필터":["원료필터"],"배관":["심레스 파이프","고압호스(2SN)","에어 호스","클램프","커플러"],"센서":["바코드 리더기","동기화센서","레벨센서","고압센서","디지털게이지","플로우메타"],"펌프":["피스톤펌프(원료 메인)","이송펌프(다이아프램)","모노펌프","마그네틱 커플러","커플러 커버"],"모터":["모터(POL)","모터(MDI)","믹싱모터"],"전기":["마그네틱 스위치","과전류방지기","차단기","릴레이","스위치","SSR","인버터","PLC 파워서플라이"],"믹싱헤드":["믹싱헤드 본체","인젝션 피스톤","클리닝 피스톤","노즐콘","믹싱챔버·하우징","헤드벨트","체결부(볼트)"],"유압":["유압유","유압 필터","기아펌프(유압펌프)","유압모터","어큐뮬레이터","오일쿨러","솔레노이드 밸브","솔레노이드 블럭","압력스위치","유압센서"]},"로봇":{"로봇 본체":["엔코더"],"제어기":[],"티치펜던트":[]},"칠러":{"칠러":["칠러 본체","냉매(가스)","라디에이터","순환펌프","본체 오일 누유","온도제어기","분배기","압축기","압력스위치","전자변","드라이어","레벨스위치","플로우스위치","컨트롤러","물탱크·볼탑","전기(EOCR·차단기)"]},"턴테이블":{"체인":["체인 장력","체인 탈거·탈락","스프로킷·체인 탈거"],"베어링":[],"모터":[],"전기":["엔코더","동기화 리밋스위치"],"온조기":["히터봉","순환펌프","릴레이·차단기·컨트롤러","수위센서","온수 수질","온수 호스(저수위 알람)"]},"금형":{"몰드":["몰드 제작불량"],"밸브":["메카니컬 밸브"],"센서":["근접센서"]}};
 /* v86: 프레스 계열 부위표 - 설비가 어느 시트 탭(프레스/열성형기/금형히터/칠러)에서 왔는지로 정한다 */
 const PRESS_TABS=['프레스','열성형기','금형히터','칠러'];
 const _ELEC={"모터":[],"인버터":[],"PLC":[],"스위치":[],"릴레이":[]},_SAFE={"광전센서":[],"비상정지":[],"안전도어":[]};
@@ -9398,6 +9414,10 @@ const PRESS_TREES={
  '금형히터':{"금형 히터":{"히터":[],"센서":[],"PLC":[],"스위치":[],"커넥터":[],"퓨즈":[],"마그네틱스위치":[],"기타":[]}},
  '칠러':{"칠러":HC_TREE["칠러"]}
 };
+/* v97: 분류 개편 — 옛 소분류 이름은 새 이름으로 이어 주고, 검색에서는 옛 이름으로도 찾는다 */
+const SUB_RENAME={'원료펌프(POL/MDI)':'피스톤펌프(원료 메인)','이송펌프':'이송펌프(다이아프램)','유압펌프':'기아펌프(유압펌프)','고압호스':'고압호스(2SN)','유압 호스':'고압호스(2SN)'};
+const SUB_ALIAS={'피스톤펌프(원료 메인)':'원료펌프 A2VK 메인펌프 원료 피스톤','이송펌프(다이아프램)':'이송펌프 다이아프램 드럼','기아펌프(유압펌프)':'유압펌프 기어펌프 gear pump','고압호스(2SN)':'고압호스 유압호스 유압 호스 원료호스 2SN','판형열교환기':'열교환기 플레이트','어큐뮬레이터':'어큐 축압기','솔레노이드 밸브':'솔밸브 솔 밸브','솔레노이드 블럭':'솔블럭 솔 블럭','인젝션 피스톤':'인젝션 피스톤 인젝션','클리닝 피스톤':'클리닝 클린 피스톤','헤드벨트':'헤드밸트 벨트','노즐콘':'노즐 콘','마그네틱 커플러':'커플러 DLH 마그네틱','커플러 커버':'커버 마그네틱 커버'};
+const fixSubName=x=>SUB_RENAME[x]||x;
 const TREE_ALL=Object.assign({},HC_TREE,PRESS_TREES['프레스'],PRESS_TREES['열성형기'],PRESS_TREES['금형히터'],PRESS_TREES['칠러']);
 
 const HC_ALARMS=[{"n":"고압차단","alias":"","causes":[{"c":"냉각수 온도가 높거나 순환유량이 부족","a":"냉각수 상태 확인 요청","sub":"칠러 본체","cause":"기타","act":"점검만"},{"c":"냉매 과충전","a":"냉매량 조절","sub":"냉매(가스)","cause":"설정·조정","act":"조정·교정"},{"c":"응축기 동관 내부에 스케일 발생","a":"응축기 청소","sub":"라디에이터","cause":"이물질·오염·막힘","act":"청소"},{"c":"고압스위치 설정값이 너무 낮음","a":"설정값 조절","sub":"압력스위치","cause":"설정·조정","act":"조정·교정"}],"sub":"","prot":"고압스위치 차단, 펌프 정지, 압축기 정지","note":"고압스위치 설정 초기값 25kg/cm². 알람 해제는 고압스위치 리셋버튼"},{"n":"저압차단","alias":"","causes":[{"c":"냉매 부족","a":"냉매 누설 점검 및 주입","sub":"냉매(가스)","cause":"부품 불량·파손","act":"보충"},{"c":"펌프 순환유량 부족","a":"물배관 막힘 여부 점검","sub":"순환펌프","cause":"이물질·오염·막힘","act":"점검만"},{"c":"드라이어 막힘","a":"드라이어 교체","sub":"드라이어","cause":"이물질·오염·막힘","act":"교체"},{"c":"전자변 작동불량","a":"전자변 점검 또는 교체","sub":"전자변","cause":"부품 불량·파손","act":"점검만"},{"c":"저압스위치 설정값이 너무 높음","a":"저압스위치 설정값 조절","sub":"압력스위치","cause":"설정·조정","act":"조정·교정"}],"sub":"","prot":"저압스위치 차단, 압축기 정지","note":"저압스위치 설정 초기값 3kg/cm²"},{"n":"콤프과부하","alias":"화면: 콤프이상","causes":[{"c":"고압이 높음","a":"응축기 청소 및 고압차단 원인 제거","sub":"라디에이터","cause":"이물질·오염·막힘","act":"청소"},{"c":"삼상모터에 단상이 입력됨","a":"입력전원 체크","sub":"전기(EOCR·차단기)","cause":"기타","act":"점검만"},{"c":"EOCR 설정값이 너무 낮음","a":"설정값 확인","sub":"전기(EOCR·차단기)","cause":"설정·조정","act":"조정·교정"},{"c":"EOCR 고장","a":"EOCR 교체","sub":"전기(EOCR·차단기)","cause":"부품 불량·파손","act":"교체"}],"sub":"","prot":"압축기 정지, 펌프 정지","note":"압축기 EOCR 설정: 전류 30A, 지연시간 5초. 알람 해제는 EOCR 리셋"},{"n":"펌프과부하","alias":"화면: 순환펌프","causes":[{"c":"EOCR 전류 설정값 낮음","a":"EOCR 전류 설정값 조정","sub":"전기(EOCR·차단기)","cause":"설정·조정","act":"조정·교정"},{"c":"지연시간 짧음","a":"EOCR 지연시간 설정값 조정","sub":"전기(EOCR·차단기)","cause":"설정·조정","act":"조정·교정"},{"c":"순환유량 너무 많음 (수압이 너무 낮음)","a":"매체회수 밸브 개도율 조정","sub":"순환펌프","cause":"설정·조정","act":"조정·교정"},{"c":"과전류 발생","a":"모터 수리","sub":"순환펌프","cause":"부품 불량·파손","act":"수리"},{"c":"베어링 소손","a":"베어링 교체","sub":"순환펌프","cause":"부품 불량·파손","act":"교체"}],"sub":"","prot":"압축기 정지, 펌프 정지","note":"펌프 EOCR 설정: 전류 12A, 지연시간 5초. 알람 해제는 EOCR 리셋"},{"n":"저수위 이상","alias":"화면: 저수위(이상)","causes":[{"c":"물탱크에 물이 적음","a":"물 보충","sub":"물탱크·볼탑","cause":"기타","act":"보충"},{"c":"레벨스위치 이물질로 구속","a":"레벨스위치 세척","sub":"레벨스위치","cause":"이물질·오염·막힘","act":"청소"},{"c":"레벨스위치 이상","a":"레벨스위치 교환","sub":"레벨스위치","cause":"부품 불량·파손","act":"교체"},{"c":"보급수 밸브 잠김","a":"보급수 밸브 개방","sub":"물탱크·볼탑","cause":"작업자 조작","act":"조정·교정"}],"sub":"","prot":"압축기 정지, 펌프 정지","note":""},{"n":"FLOW 이상","alias":"화면: FLOW이상","causes":[{"c":"유량 부족","a":"밸브 잠김 및 배관 폐쇄 여부 확인","sub":"칠러 본체","cause":"이물질·오염·막힘","act":"점검만"},{"c":"플로우 스위치 고장","a":"플로우 스위치 교체","sub":"플로우스위치","cause":"부품 불량·파손","act":"교체"}],"sub":"","prot":"압축기 정지, 펌프 정지","note":""},{"n":"역상이상","alias":"","causes":[{"c":"1차전원 R,S,T상이 바뀜","a":"임의의 두 상을 서로 바꿈","sub":"전기(EOCR·차단기)","cause":"체결·조임 불량","act":"재체결"}],"sub":"","prot":"압축기 정지, 펌프 정지","note":""},{"n":"통신에러","alias":"","causes":[{"c":"모니터-메인보드 연결케이블 불량","a":"연결케이블 교체","sub":"컨트롤러","cause":"부품 불량·파손","act":"교체"},{"c":"고주파장비 등으로 인한 노이즈 발생","a":"장비 위치 변경","sub":"컨트롤러","cause":"기타","act":"조정·교정"},{"c":"컨트롤러 이상","a":"컨트롤러 교체","sub":"컨트롤러","cause":"부품 불량·파손","act":"교체"}],"sub":"","prot":"컨트롤러 조작 안됨","note":""},{"n":"저압경고","alias":"저압차단과 같은 원인","causes":[{"c":"냉매 부족","a":"냉매 누설 점검 및 주입","sub":"냉매(가스)","cause":"부품 불량·파손","act":"보충"},{"c":"펌프 순환유량 부족","a":"물배관 막힘 여부 점검","sub":"순환펌프","cause":"이물질·오염·막힘","act":"점검만"},{"c":"드라이어 막힘","a":"드라이어 교체","sub":"드라이어","cause":"이물질·오염·막힘","act":"교체"},{"c":"전자변 작동불량","a":"전자변 점검 또는 교체","sub":"전자변","cause":"부품 불량·파손","act":"점검만"},{"c":"저압스위치 설정값이 너무 높음","a":"저압스위치 설정값 조절","sub":"압력스위치","cause":"설정·조정","act":"조정·교정"}],"sub":"","prot":"저압스위치 차단, 압축기 정지","note":"저압스위치 설정 초기값 3kg/cm²"},{"n":"저수위 경고","alias":"저수위 이상과 같은 원인","causes":[{"c":"물탱크에 물이 적음","a":"물 보충","sub":"물탱크·볼탑","cause":"기타","act":"보충"},{"c":"레벨스위치 이물질로 구속","a":"레벨스위치 세척","sub":"레벨스위치","cause":"이물질·오염·막힘","act":"청소"},{"c":"레벨스위치 이상","a":"레벨스위치 교환","sub":"레벨스위치","cause":"부품 불량·파손","act":"교체"},{"c":"보급수 밸브 잠김","a":"보급수 밸브 개방","sub":"물탱크·볼탑","cause":"작업자 조작","act":"조정·교정"}],"sub":"","prot":"압축기 정지, 펌프 정지","note":""},{"n":"콤프과열","alias":"","causes":[],"sub":"압축기","prot":"","note":""},{"n":"휀 모터","alias":"","causes":[],"sub":"라디에이터","prot":"","note":""},{"n":"오일압력","alias":"","causes":[],"sub":"압축기","prot":"","note":""},{"n":"히터과열","alias":"","causes":[],"sub":"칠러 본체","prot":"","note":""},{"n":"공급펌프","alias":"","causes":[],"sub":"순환펌프","prot":"","note":""}];
@@ -9410,7 +9430,7 @@ const HC_EQTYPE={'1F-6':'저압','2F-1':'저압','1F-10':'수발포기','1F-11':
 const $=id=>document.getElementById(id);
 const E=s=>escapeHtml(String(s==null?'':s));
 const A=s=>escapeAttr(String(s==null?'':s));
-const PHEN=['누유·누수','소음·이상음','진동','과열·온도 이상','작동 불량·정지','알람·에러 발생','토출·압력 이상','막힘·고착','파손·마모·변형','접촉 불량·단선','기타'];
+const PHEN=['누유·누수','소음·이상음','진동','과열·온도 이상','작동 불량·정지','알람·에러 발생','토출·압력 이상','막힘·고착','파손·마모·변형','접촉 불량·단선','제품 품질 불량','정기 교체 점검','기타'];
 const CAUSE=['노후','간섭·충돌 손상','이물질·오염·막힘','체결·조임 불량','설정·조정','작업자 조작','부품 불량·파손','원인 불명','기타'];
 const ACT=['교체','수리','청소','조정·교정','보충','재체결','점검만','기타'];
 const SRC=['점검 중','작업 중','알람','기타'];
@@ -9513,7 +9533,7 @@ async function loadChk(force){
 
 /* ---------- 설비 이력: 등록 마법사 ---------- */
 const STEPS=['설비','부위','고장 현상','조치','확인'];
-function newW(keep){HC.W={step:1,g:'',eq:'',p:[],alarm:'',noAlarm:false,cidx:-2,ph:[],act:'',actText:'',duty:false,dk:'',min:null,cause:'',causeText:'',parts:[],src:'점검 중',link:'',todoId:'',checkId:'',checkItem:'',occ:'',memo:'',preset:false,saving:false,err:'',done:false,last:null};
+function newW(keep){HC.W={step:1,g:'',eq:'',p:[],alarm:'',noAlarm:false,cidx:-2,ph:[],act:'',actText:'',duty:false,dk:'',min:null,cause:'',causeText:'',parts:[],src:'',link:'',todoId:'',checkId:'',checkItem:'',occ:'',memo:'',preset:false,issue:'',res:'',via:'칩',t0:Date.now(),sent:'',sentNote:'',issueTouched:false,saving:false,err:'',done:false,last:null};
   if(keep){HC.W.g=keep.g;HC.W.eq=keep.eq;HC.W.step=2;if(keep.eq===DUTY){HC.W.duty=true;}}HC.pk=false;HC.csq='';HC.csList=[];}
 const gOf=eq=>EQG['1층'].indexOf(eq)>=0?'1층':EQG['2층'].indexOf(eq)>=0?'2층':eq===DUTY?DUTY:'프레스';
 function pressKind(eq){const tabs=HC.xtabs||[];for(let i=0;i<tabs.length;i++){const t=tabs[i],k=String(t.name||'').replace(/\s+/g,'');if(PRESS_TABS.indexOf(k)<0)continue;if((t.rows||[]).some(r=>String(r[0]||'').trim()===eq))return k;}return '';}
@@ -9586,7 +9606,7 @@ function stepBody(){
     +'<span class="hc-lab">원인 분류</span><div class="hc-chips">'+CAUSE.map(x=>'<button type="button" class="hc-chip'+(W.cause===x?' on':'')+'" data-cause="'+A(x)+'">'+E(x)+'</button>').join('')+'</div>'
     +'<label class="hc-lab" for="hcCauseText">원인 내용</label><input id="hcCauseText" class="hc-in" maxlength="200" value="'+A(W.causeText)+'">'
     +'<label class="hc-lab" for="hcMemo">메모</label><textarea id="hcMemo" class="hc-in" maxlength="300">'+E(W.memo)+'</textarea>'
-    +'<label class="hc-lab" for="hcSrc">발견 경로</label><select id="hcSrc" class="hc-in">'+SRC.map(x=>'<option'+(W.src===x?' selected':'')+'>'+x+'</option>').join('')+'</select>'
+    +'<label class="hc-lab" for="hcSrc">발견 경로</label><select id="hcSrc" class="hc-in"><option value=""'+(!W.src?' selected':'')+'>(미지정)</option>'+SRC.map(x=>'<option'+(W.src===x?' selected':'')+'>'+x+'</option>').join('')+'</select>'
     +'<label class="hc-lab" for="hcOcc">발생 일시</label><input id="hcOcc" class="hc-in" type="datetime-local" value="'+A(W.occ||nowLocal())+'"></details>'
     +(rwMe()?'':whoHtml())+(W.err?'<div class="hc-err">'+E(W.err)+'</div>':'')
     +'<button type="button" class="hc-btn hc-nx" data-h="save" '+(W.saving?'disabled':'')+'>'+(W.saving?'저장 중...':'이력 저장')+'</button>';
@@ -9602,6 +9622,7 @@ function dutyBody(){
     +'<div class="hc-chips">'+TCH.map(m=>'<button type="button" class="hc-chip'+(W.min===m?' on':'')+'" data-tv="'+m+'">'+fmtMin(m)+'</button>').join('')+'</div>'
     +'<div style="display:flex;gap:6px;margin-top:8px;align-items:center"><button type="button" class="hc-chip" data-tm="-10">−10분</button><input id="hcMin" class="hc-in" type="number" min="0" max="2880" inputmode="numeric" placeholder="분 직접 입력" value="'+(W.min==null?'':W.min)+'" style="max-width:150px"><button type="button" class="hc-chip" data-tm="10">+10분</button></div>'
     +regWhoHtml()
+    +'<span class="hc-lab">사용 자재 <small>(선택 · 자재 목록은 조치 내용이 아니라 여기에 적어 주세요)</small></span>'+partsBlock()
     +'<label class="hc-lab" for="hcMemo">메모 <small>(선택)</small></label><textarea id="hcMemo" class="hc-in" maxlength="300">'+E(W.memo)+'</textarea>'
     +'<label class="hc-lab" for="hcOcc">작업 일시</label><input id="hcOcc" class="hc-in" type="datetime-local" value="'+A(W.occ||nowLocal())+'">'
     +(W.err?'<div class="hc-err">'+E(W.err)+'</div>':'')
@@ -9622,7 +9643,7 @@ function csFind(q){
   const paths=[];const TR=trW();
   Object.keys(TR).forEach(a=>Object.keys(TR[a]).forEach(b=>{
     paths.push({p:[a,b,''],label:a+' › '+b,key:a+' '+b});
-    subsOf(a,b).forEach(c=>paths.push({p:[a,b,c],label:a+' › '+b+' › '+c,key:a+' '+b+' '+c,leaf:c}));
+    subsOf(a,b).forEach(c=>paths.push({p:[a,b,c],label:a+' › '+b+' › '+c,key:a+' '+b+' '+c+' '+(SUB_ALIAS[c]||''),leaf:c}));
   }));
   const rank=x=>{const n=csNorm(q),k=csNorm(x.leaf||x.p[1]);return k===n?0:k.indexOf(n)===0?1:k.indexOf(n)>0?2:3;};
   paths.filter(x=>csMatch(q,x.key)).sort((a,b)=>rank(a)-rank(b)).slice(0,7).forEach(x=>out.push({t:'path',p:x.p,label:x.label}));
@@ -9701,16 +9722,18 @@ async function saveHist(){
   if(rwMe()&&!rwSel.length){toast('작업자를 한 명 이상 선택하세요.');return;}
   const rwDiff=rwSel.length&&(rwSel.length!==1||rwSel[0]!==rwMe());
   if(rwDiff&&!(await pumpSrvOk(27))){toast('작업자를 여러 명/다른 사람으로 등록하려면 서버(Apps Script)를 v27로 업데이트해야 합니다.');return;}
-  if(W.duty){if(!W.dk){W.err='작업 종류를 선택하거나 입력하세요.';refreshHist();return;}W.p=['공무',W.dk];W.act='공무';W.ph=[];W.cause='';W.alarm='';W.src='공무';W.parts=[];}
+  if(W.duty){if(!W.dk){W.err='작업 종류를 선택하거나 입력하세요.';refreshHist();return;}W.p=['공무',W.dk];W.act='공무';W.ph=[];W.cause='';W.alarm='';W.src='공무';}
   const p=W.p;W.saving=true;W.err='';refreshHist();
-  const payload={type:'hist_add',eq:W.eq,occ:(W.occ||nowLocal()).replace('T',' '),p0:p[0]||'',p1:p[1]||'',p2:p[2]||'',alarm:W.alarm,ph:W.ph,cause:W.duty?'':(W.cause||'원인 불명'),causeText:W.causeText,act:W.act,actText:W.actText,min:W.min,
-    parts:W.parts.map(x=>({spec:x.spec,name:x.name,qty:x.qty})),worker:HC.worker,src:W.src,link:W.link,memo:W.memo,checkId:W.checkId,checkItem:W.checkItem,todoId:W.todoId||''};
+  const payload={type:'hist_add',eq:W.eq,occ:(W.occ||nowLocal()).replace('T',' '),p0:p[0]||'',p1:p[1]||'',p2:p[2]||'',alarm:W.alarm,ph:W.ph,cause:W.duty?'':(W.cause||'미입력'),causeText:W.causeText,act:W.act,actText:W.actText,min:W.min,
+    parts:W.parts.map(x=>({spec:x.spec,name:x.name,qty:x.qty})),worker:HC.worker,src:W.src,link:W.link,memo:W.memo,checkId:W.checkId,checkItem:W.checkItem,todoId:W.todoId||'',
+    issue:W.duty?'':W.issue,res:W.duty?'':W.res,via:W.via||'칩',secs:Math.min(3600,Math.round((Date.now()-(W.t0||Date.now()))/1000))};
   if(rwDiff)payload.workers=rwSel;
+  if((payload.issue||payload.res)&&!(await pumpSrvOk(29))){W.saving=false;W.err='증상 이슈·조치 결과를 저장하려면 서버(Apps Script)를 v29로 업데이트해야 합니다. 이슈·결과 선택을 해제하면 지금도 저장됩니다.';refreshHist();return;}
   try{
     const r=await hcPost(payload);
     if(!r||!r.ok){W.saving=false;W.err=errMsg(r&&r.error);refreshHist();return;}
     const row={'이력ID':r.id,'등록일시':'','발생일시':payload.occ,'설비':W.eq,'대분류':p[0]||'','중분류':p[1]||'','소분류':p[2]||'','칠러알람':W.alarm,'고장현상':W.ph.join(' / '),'원인분류':payload.cause,'원인내용':W.causeText,'조치유형':W.act,'조치내용':W.actText,'조치시간(분)':W.min==null?'':W.min,'작업자':rwSel.length?rwSel.join(', '):HC.worker,'발견경로':W.src,'점검연결':W.link,'메모':W.memo};
-    row._parts=W.parts.map(x=>({s:x.spec,n:x.name,q:x.qty}));row._occ=payload.occ;
+    row._parts=W.parts.map(x=>({s:x.spec,n:x.name,q:x.qty}));row._occ=payload.occ;row['이슈']=payload.issue||'';row['조치결과']=payload.res||'';row['입력방식']=payload.via||'';
     HC.hist.unshift(row);
     W.parts.forEach(x=>{if(x.rep){logRepairOutToSheet(x.cat,x.spec,x.qty,x.vendor);}});
     if(W.checkId){const k=HC.chk.find(c=>c['점검ID']===W.checkId&&c['항목번호']===W.checkItem);if(k)k['연결이력ID']=r.id;}
@@ -9821,7 +9844,7 @@ function statHtml(){
     +'<div class="hc-kpis"><div class="hc-kpi"><b>'+n+'</b><span>설비 이력 건수</span></div><div class="hc-kpi"><b>'+(ms.length?fmtMin(Math.round(sum/ms.length)):'-')+'</b><span>평균 조치 시간</span></div><div class="hc-kpi"><b>'+fmtMin(sum)+'</b><span>조치 시간 합계</span></div><div class="hc-kpi"><b>'+rows.filter(r=>r['점검연결']).length+'</b><span>점검에서 연결</span></div></div>'
     +dutyStatHtml(dutyR)
     +'<div class="hc-split" style="gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div><div class="hc-card"><h3>설비별</h3>'+bars(by(r=>r['설비']))+'</div><div class="hc-card"><h3>대분류별</h3>'+bars(by(r=>r['대분류']))+'</div><div class="hc-card"><h3>조치 유형별</h3>'+bars(by(r=>r['조치유형']))+'</div></div>'
-    +'<div><div class="hc-card"><h3>고장 현상별</h3>'+bars(by(r=>String(r['고장현상']||'').split(' / ')))+'</div><div class="hc-card"><h3>원인별</h3>'+bars(by(r=>r['원인분류']))+'</div>'+(Object.keys(bm).length?'<div class="hc-card"><h3>칠러 알람별</h3>'+bars(bm)+'</div>':'')+'<div class="hc-card"><h3>사용 부품 (수량)</h3>'+bars(pu,'개')+'</div></div></div>'
+    +'<div><div class="hc-card"><h3>고장 현상별</h3>'+bars(by(r=>String(r['고장현상']||'').split(' / ')))+'</div><div class="hc-card"><h3>원인별</h3>'+bars(by(r=>(r['원인분류']==='원인 불명'&&!String(r['원인내용']||'').trim())?'미입력':r['원인분류']))+'</div>'+(Object.keys(bm).length?'<div class="hc-card"><h3>칠러 알람별</h3>'+bars(bm)+'</div>':'')+'<div class="hc-card"><h3>사용 부품 (수량)</h3>'+bars(pu,'개')+'</div></div></div>'
     ;
 }
 function dutyStatHtml(L){
@@ -9829,10 +9852,10 @@ function dutyStatHtml(L){
   return '<div class="hc-card" style="margin-top:4px"><h3>공무 작업 <small class="hc-muted">설비 이력과 별도 집계 · '+L.length+'건'+(mins?' · '+fmtMin(mins):'')+'</small></h3>'+(L.length?bars(o):'<div class="hc-empty">이 기간 공무 작업 기록이 없습니다.</div>')+'</div>';
 }
 function histHtml(){
-  const T=[['new','등록'],['list','목록 ('+HC.hist.length+')'],['stat','통계']];
+  const T=[['new','등록'],['list','목록 ('+HC.hist.length+')'],['issue','증상 이슈'],['stat','통계']];
   const tabs='<div class="hc-tabs" role="tablist">'+T.map(x=>'<button type="button" role="tab" data-ht="'+x[0]+'" aria-selected="'+(HC.tabH===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
   if(!HC.W)newW();
-  return (HC.tabH==='new'&&!HC.W.done&&HC.W.step===5?'':whoHtml())+tabs+(HC.tabH==='new'?wizardHtml():HC.tabH==='list'?listHtml():statHtml());
+  return (HC.tabH==='new'&&!HC.W.done&&HC.W.step===5?'':whoHtml())+tabs+(HC.tabH==='new'?wizardHtml():HC.tabH==='list'?listHtml():HC.tabH==='issue'?issueHtml():statHtml());
 }
 function refreshHist(keepScroll){
   const el=$('hcHist');if(!el)return;
@@ -10098,7 +10121,7 @@ async function submitCheck(){
 }
 function toHist(chkId,itemId,eq,memo){
   const def=HC_ITEMS.find(i=>i.id===itemId);if(!def)return;
-  newW();const W=HC.W;W.eq=eq;W.g=gOf(eq);W.p=def.path.filter((x,k)=>k<2||x).filter(Boolean);
+  newW();const W=HC.W;W.eq=eq;W.g=gOf(eq);W.p=def.path.map((x,k)=>k===2?fixSubName(x):x).filter((x,k)=>k<2||x).filter(Boolean);
   W.src='점검 중';W.link=itemId+' '+def.name;W.checkId=chkId;W.checkItem=itemId;W.memo=memo||'';W.step=3;
   if(W.p[0]==='칠러'&&W.p.length<2)W.p=['칠러','칠러'];
   HC.tabH='new';showPanel('hist');
@@ -10624,7 +10647,7 @@ function homeStatHtml(){
   if(HC.histOk){
     const cur=cnt(m0,m1),prev=cnt(p0,m0),df=cur-prev;
     h+='<div class="hm-st1"><div><b>'+cur+'</b><span>건</span><small>이번 달 설비 이력 (공무 제외)</small></div><div class="hm-sd '+(df>0?'up':df<0?'dn':'')+'">'+(prev?'지난달 '+prev+'건 · '+(df>0?'▲ '+df:df<0?'▼ '+(-df):'변동 없음'):'지난달 기록 없음')+'</div></div>';
-    const ph={};HC.hist.forEach(r=>{if(r['설비']===DUTY)return;const d=pdt(r._occ);if(!d||d<d30)return;String(r['고장현상']||'').split(' / ').forEach(x=>{x=x.trim();if(x&&x!=='기타')ph[x]=(ph[x]||0)+1;});});
+    const ph={};HC.hist.forEach(r=>{if(r['설비']===DUTY)return;const d=pdt(r._occ);if(!d||d<d30)return;String(r['고장현상']||'').split(' / ').forEach(x=>{x=x.trim();if(x&&x!=='기타'&&x!=='정기 교체 점검')ph[x]=(ph[x]||0)+1;});});
     const top=Object.keys(ph).map(k=>[k,ph[k]]).sort((a,b)=>b[1]-a[1]).slice(0,3),mx=top.length?top[0][1]:1;
     h+='<div class="hm-sh2">고장 현상 상위 <small>최근 30일</small></div>'+(top.length?top.map(x=>'<div class="hm-bar"><span class="n">'+E(x[0])+'</span><i style="--w:'+Math.round(x[1]/mx*100)+'%"></i><b>'+x[1]+'</b></div>').join(''):'<div class="empty-note">최근 30일 고장 기록이 없습니다</div>');
   }
@@ -12071,6 +12094,7 @@ function hxEqCard(no){
 }
 /* ===== v79 (1): 업데이트 내용 · 표기 보정 · 부위 자동 인식 ===== */
 const CHANGELOG=[
+ {v:'v97',d:'2026-12-16',items:['설비 이력 등록 첫 화면에 "문장으로 채우기" 추가: 예) "1F-9 인젝션 록킹 센서 교체"를 쓰고 [채우기]를 누르면 설비·부위·현상·조치가 채워지고 확인 화면으로 이동 (공무는 "공무"로 시작, 칩 입력은 그대로 사용 가능)','증상 이슈: 같은 호기의 같은 증상을 묶어 시도한 조치와 결과(해소/임시 복구/미해결)를 순서대로 보는 "증상 이슈" 탭 추가, 마지막 확인 화면에서 이슈 선택·조치 결과 기록, 등록 중 "이전 조치와 결과" 표시, 묶음 후보 [묶기]/[분리] (서버 v29 필요)','통계: 호기별 고장 간격(간이 MTBF = 관측기간 ÷ 고장 횟수, 정기 교체 점검 제외, 제품 품질 불량 별도)','부위 분류 개편: 믹싱헤드·유압·배관·펌프·탱크 소분류 정리, 고압호스(2SN) 통합, 옛 이름 검색 지원(기존 이력은 그대로)','원인을 고르지 않으면 "미입력"으로 저장, 고장 현상에 "정기 교체 점검"·"제품 품질 불량" 추가, 발견 경로 기본값 "(미지정)"','공무 작업에 사용 자재 칸 추가','홈 화면 맨 위에 EMQ 어시스턴트 추가: 문장을 쓰면 이력 등록 화면이 채워지고, "1F-9 인젝션 록킹 어떻게 했어?"처럼 물으면 등록된 이력에서 지난 조치와 결과를 찾아 보여 줌 (AI 아님, 시트 이력 기준)','업데이트 안내에 "읽고 확인했습니다" 체크 후 닫기 (이렇게 써요 안내문)']},
  {v:'v96',d:'2026-12-09',items:['달력: 며칠에 걸친 일정(예: 7~11일)을 하루씩 따로 보여 주지 않고 막대 하나로 이어서 표시 (월·주 보기, 주가 바뀌면 ◀ ▶ 표시, 막대를 누르면 오른쪽에 전체 제목)','다가오는 일정: 연속된 여러 날 일정은 기간 한 줄로 묶어 표시 (예: 12/7(월)~12/11(금))','폰 홈 "오늘 · 내일": 긴 일정·할 일 제목이 카드 밖으로 넘쳐 화면이 옆으로 밀리던 문제 수정 (한 줄로 …, 누르면 전체 제목)','설비 이력 수정: 수정을 누르면 가운데 팝업 창으로 열림 (항목이 많아도 창 안에서 스크롤, 저장·닫기 버튼은 아래에 고정). 목록의 짧은 스크롤 상자 안에서 수정하던 불편 해소']},
  {v:'v95',d:'2026-12-03',items:['설비 이력 수정: 발생 일시, 설비, 부위(대·중·소분류), 고장 현상, 원인 분류, 조치 유형, 칠러 알람, 발견 경로도 고칠 수 있음 (서버 v28 필요)','설비를 바꾸거나 조치 유형을 바꾸면 그 이력에 연결된 부품 사용 기록의 설비·조치 표기도 함께 바뀜','마스터 계정: 업데이트 팝업 대신 앱을 열 때 새 개선의견을 알려 주고, 설정에서 개선의견·진단의견을 확인 처리할 수 있음']},
  {v:'v94',d:'2026-12-01',items:['설비 이력 등록: 작업자 선택을 조치 시간 입력 단계로 옮김 (마지막 확인 화면에는 작업자 한 줄 요약, 누르면 고칠 수 있음), 공무 작업 등록에도 작업자 선택 추가','작업자 칩이 바로 뜨도록 계정 목록을 로그인 직후 미리 받아 저장해 둠']},
@@ -12407,21 +12431,25 @@ document.addEventListener('change',e=>{
 });
 
 /* ===== v90: 새 버전 첫 접속 시 '이번 업데이트' 팝업 (이미지 + 설명). 매 업데이트마다 UPDATE_POP 을 새 버전 내용으로 교체한다 ===== */
-const UPDATE_POP={v:'v96',items:[
- {tag:'개선',title:'며칠짜리 일정이 막대 하나로 이어져요',sub:'달력 월·주 보기, 다가오는 일정',hl:'일정 · 할 일 › 달력',img:'updates/v96-calbar',alt:'달력에서 여러 날 일정이 막대 하나로 이어진 화면',
-  lines:['7일부터 11일까지 같은 일정은 하루마다 하나씩 나오지 않고, 시작일부터 종료일까지 막대 하나로 이어져 보입니다. 월 보기와 주 보기 모두 같습니다.','제목이 길면 한 줄에서 …로 줄여 보여 주고, 막대를 누르면 오른쪽 상세에 전체 제목과 기간이 나옵니다. 주가 바뀌어 이어지는 막대에는 ◀ ▶ 표시가 붙습니다.','"다가오는 일정"에서도 연속된 날은 기간 한 줄로 묶여 보입니다. 예: 12/7(월)~12/11(금)','한 주에 겹치는 일정이 4개 이상이면 위쪽 3개만 막대로 보이고 나머지는 날짜 칸에 건수로 표시됩니다.']},
- {tag:'수정',title:'폰 홈 "오늘 · 내일"에서 긴 제목이 넘치지 않아요',sub:'화면이 옆으로 밀리던 문제',hl:'홈 › 오늘 · 내일',img:'updates/v96-chip',alt:'홈 오늘·내일 카드에서 긴 일정 제목이 한 줄로 줄어든 화면',
-  lines:['일정이나 할 일 제목이 길면 카드 밖으로 넘쳐서 화면 전체가 옆으로 밀리던 문제를 고쳤습니다.','긴 제목은 한 줄에서 …로 줄여 보여 주고, 제목을 누르면 전체 제목이 펼쳐집니다. 다시 누르면 접힙니다.','다가오는 일정 등 같은 모양의 제목을 쓰는 다른 화면에도 같이 적용되었습니다.']},
- {tag:'개선',title:'이력 수정이 팝업 창으로 열려요',sub:'긴 폼도 한 화면에서',hl:'설비 이력 › 수정',img:'updates/v96-histpop',alt:'설비 이력 수정 팝업 창',
-  lines:['"수정"을 누르면 화면 가운데에 수정 창이 열립니다. 항목이 많아도 창 안에서 스크롤하고, 저장·닫기 버튼은 아래에 고정되어 있습니다.','목록의 작은 스크롤 상자 안에서 수정하느라 불편하던 점이 없어집니다.','수정 중에는 뒤 화면이 어두워지고 움직이지 않습니다. 끝낼 때는 저장 또는 닫기를 누르세요.']},
- {tag:'개선',title:'이력 수정에서 일시·분류도 고칠 수 있어요',sub:'날짜, 설비, 부위, 현상, 원인, 조치',hl:'설비 이력 › 수정',img:'updates/v95-histedit',alt:'설비 이력 수정 화면: 일시·분류 수정 영역',
-  lines:['이력의 "수정"을 누르면 발생 일시, 설비, 부위(대·중·소분류), 고장 현상, 원인 분류, 조치 유형, 발견 경로도 고칠 수 있습니다.','잘못 고른 분류나 날짜를 이력을 취소하고 다시 쓰지 않고 바로 바로잡을 수 있습니다.','설비나 조치 유형을 바꾸면 그 이력에 연결된 부품 사용 기록의 표기도 같이 바뀝니다. 사용한 부품 수량은 여기서 바꾸지 않습니다.','칠러 이력이면 칠러 알람도 수정할 수 있습니다.']}
+const UPDATE_POP={v:'v97',must:true,items:[
+ {tag:'신규',title:'이력은 이렇게 써 주세요 (꼭 읽어 주세요)',sub:'팀원 안내 · 3가지 규칙',hl:'설비 이력 › 등록',img:'',alt:'',
+  lines:['① 순서는 “설비 → 증상 → 한 일”입니다. 예) 1F-9 인젝션 록킹 센서 교체','② 한 기록에는 작업 하나만 적습니다. 자재 목록은 조치 내용에 길게 쓰지 말고 “사용 부품(자재)” 칸에 넣어 주세요. 공무는 문장을 “공무”로 시작하세요.','③ 고압호스는 “고압호스(2SN)” 하나로 씁니다. 부품 이름은 품목 시트에 있는 이름대로 써 주세요.','좋은 예: “2F-3 믹싱헤드 인젝션 록킹, 인젝션 센서 교체” / 아쉬운 예: “센서 교체함”(어느 설비·무슨 증상인지 알 수 없음)','칩으로 고르는 기존 방식도 그대로 쓸 수 있습니다. 어느 쪽이든 편한 방식으로 쓰시면 됩니다.']},
+ {tag:'신규',title:'문장으로 채우기',sub:'쓰면 칸이 채워져요',hl:'설비 이력 › 등록',img:'updates/v97-sent',alt:'설비 이력 등록 첫 화면의 문장으로 채우기 칸',
+  lines:['첫 화면의 “문장으로 채우기”에 한 줄을 쓰고 [채우기]를 누르면 설비·부위·현상·조치가 채워지고 마지막 확인 화면으로 갑니다.','부위는 증상이 나타난 곳이고, 교체한 부품은 “사용 부품” 칸에 따로 담깁니다(재고 차감 없음).','설비는 1F-9 같은 호기와 프레스·칠러 이름(띄어쓰기·“프레스” 생략 가능)을, 날짜는 “어제”·“12/15”를 알아봅니다. 날짜를 안 쓰면 지금 시각으로 저장됩니다.','못 알아본 칸은 해당 단계에서 직접 고르시면 됩니다. 마지막 확인 화면에서 모든 칸을 고칠 수 있습니다.']},
+ {tag:'신규',title:'홈 EMQ 어시스턴트',sub:'쓰면 등록, 물으면 찾아줘요',hl:'홈 › EMQ 어시스턴트',img:'updates/v97-home',alt:'홈 화면 EMQ 어시스턴트가 지난 조치를 보여주는 모습',
+  lines:['홈 맨 위 입력창에 “1F-9 인젝션 록킹 센서 교체”처럼 쓰면 이력 등록 화면이 채워집니다. 프레스 설비명과 “어제”·“12/15” 날짜도 알아봅니다.','“1F-9 인젝션 록킹 어떻게 했어?”처럼 물으면 등록된 이력에서 지난 조치와 결과를 찾아 보여 줍니다. [원본]을 누르면 해당 이력으로 이동합니다.','AI 추정이 아니라 시트에 등록된 이력만 규칙으로 찾은 결과입니다. 칩으로 입력하려면 “이력/공무 직접 입력”을 누르세요.']},
+ {tag:'신규',title:'증상 이슈와 조치 결과',sub:'같은 증상의 조치를 이어서 봐요',hl:'설비 이력 › 증상 이슈',img:'updates/v97-issue',alt:'증상 이슈 화면: 시도한 조치 순서와 결과',
+  lines:['같은 호기의 같은 증상은 “증상 이슈”로 묶어 시도한 조치와 결과(해소·임시 복구·미해결)를 순서대로 봅니다. 상태는 마지막 결과로 자동 표시됩니다.','등록 중에는 “이전 조치와 결과”가 보여서 전에 어떻게 했는지 바로 참고할 수 있습니다.','아직 안 묶인 같은 증상 이력은 “묶음 후보”로 나옵니다. 확인하고 [묶기]를 누르세요. 잘못 묶었으면 [분리]로 되돌립니다.','이 기능은 서버(Apps Script) v29가 필요합니다.']},
+ {tag:'개선',title:'부위 분류가 정리됐어요',sub:'발포기 믹싱헤드·유압·배관',hl:'설비 이력 › 부위',img:'',alt:'',
+  lines:['믹싱헤드에 인젝션 피스톤·클리닝 피스톤 등 소분류가 생겼고, 유압 아래에 어큐뮬레이터·솔레노이드 밸브 등이 들어갔습니다.','고압호스는 “고압호스(2SN)” 하나로 합쳤습니다. 예전 이름(유압 호스, 유압펌프 등)으로 검색해도 찾아지고, 이미 쓴 이력은 그대로입니다.','원인을 고르지 않으면 “원인 불명”이 아니라 “미입력”으로 저장됩니다. 고장 현상에 “정기 교체 점검”, “제품 품질 불량”이 추가됐고, 발견 경로 기본값은 “(미지정)”입니다.','공무 작업에도 “사용 자재” 칸이 생겼습니다.']},
+ {tag:'신규',title:'호기별 고장 간격 (간이)',sub:'통계 맨 아래',hl:'설비 이력 › 통계',img:'updates/v97-mtbf',alt:'통계 화면의 호기별 고장 간격',
+  lines:['관측기간을 고장 횟수로 나눠 “며칠에 한 번” 고장 났는지 보여 줍니다. 정기 교체 점검은 빼고, 제품 품질 불량은 따로 셉니다.','가동시간은 반영하지 않은 간이 값입니다. 발생 일시를 입력하지 않은 건은 등록 시각을 씁니다.']}
 ]};
 const CL_SKIP='emq-cl-skip',CL2={i:0};
 const clSkipGet=()=>{try{return localStorage.getItem(CL_SKIP)||'';}catch(e){return '';}};
 function cl2Det(){
   const it=UPDATE_POP.items[CL2.i],n=UPDATE_POP.items.length,box=document.getElementById('cl2Det');if(!box)return;
-  box.innerHTML='<div class="cl2-shot"><span class="cl2-hl">'+E(it.hl)+'</span><picture><source media="(min-width:721px)" srcset="'+A(it.img)+'-pc.png"><img src="'+A(it.img)+'-mo.png" alt="'+A(it.alt)+'" decoding="async"></picture></div>'
+  box.innerHTML=(it.img?'<div class="cl2-shot"><span class="cl2-hl">'+E(it.hl)+'</span><picture><source media="(min-width:721px)" srcset="'+A(it.img)+'-pc.png"><img src="'+A(it.img)+'-mo.png" alt="'+A(it.alt)+'" decoding="async"></picture></div>':'<div class="cl2-shot" style="min-height:0;padding:8px 0"><span class="cl2-hl" style="position:static">'+E(it.hl)+'</span></div>')
    +'<h4><span class="cl2-tag '+(it.tag==='신규'?'n':'')+'">'+E(it.tag)+'</span>'+E(it.title)+'</h4><ul>'+it.lines.map(l=>'<li>'+E(l)+'</li>').join('')+'</ul>'
    +'<div class="cl2-ctl"><div class="cl2-dots" aria-hidden="true">'+UPDATE_POP.items.map((x,k)=>'<i class="'+(k===CL2.i?'on':'')+'"></i>').join('')+'</div>'
    +'<div class="cl2-nv"><button type="button" class="hc-btn ghost" data-cl2="prev"'+(CL2.i===0?' disabled':'')+'>이전</button><button type="button" class="hc-btn ghost" data-cl2="next"'+(CL2.i===n-1?' disabled':'')+'>다음</button></div></div>';
@@ -12429,16 +12457,20 @@ function cl2Det(){
 }
 function clPop(){
   CL2.i=0;try{localStorage.setItem(CL_KEY,clVer());}catch(e){}
+  const must=!!UPDATE_POP.must&&clSkipGet()!==UPDATE_POP.v;   /* 확인 전에는 체크해야 닫힘 (확인 후 다시 열면 그냥 닫힘) */
   document.querySelectorAll('.cl-link i').forEach(i=>i.remove());
   const ov=document.createElement('div');ov.className='cl-ov cl2-ov';
   ov.innerHTML='<div class="cl2" role="dialog" aria-modal="true" aria-label="업데이트 내용"><div class="cl2-h"><h3>업데이트 내용</h3><span class="cl2-v">새 버전 '+E(UPDATE_POP.v)+'</span></div>'
    +'<div class="cl2-b"><div class="cl2-list">'+UPDATE_POP.items.map((x,k)=>'<button type="button" data-cl2="go" data-k="'+k+'" aria-pressed="'+(k===0)+'"><b><span class="cl2-tag '+(x.tag==='신규'?'n':'')+'">'+E(x.tag)+'</span>'+E(x.title)+'</b><small>'+E(x.sub)+'</small></button>').join('')+'</div><div class="cl2-det" id="cl2Det"></div></div>'
-   +'<div class="cl2-f"><label><input type="checkbox" id="cl2Skip"> 이 버전은 다시 보지 않기</label><button type="button" class="hc-btn" data-cl2="x">닫기</button></div></div>';
-  const close=()=>{const c=document.getElementById('cl2Skip');if(c&&c.checked){try{localStorage.setItem(CL_SKIP,UPDATE_POP.v);}catch(e){}}ov.remove();document.removeEventListener('keydown',kd);};
+   +(must?'<div class="cl2-f"><label><input type="checkbox" id="cl2Ok"> 위 안내를 읽고 확인했습니다</label><button type="button" class="hc-btn" data-cl2="x" disabled>닫기</button></div></div>'
+     :'<div class="cl2-f"><label><input type="checkbox" id="cl2Skip"> 이 버전은 다시 보지 않기</label><button type="button" class="hc-btn" data-cl2="x">닫기</button></div></div>');
+  const okChk=()=>{const c=document.getElementById('cl2Ok');return !must||(c&&c.checked);};
+  const close=()=>{if(!okChk())return;const c=document.getElementById('cl2Skip'),o=document.getElementById('cl2Ok');if((c&&c.checked)||(o&&o.checked)){try{localStorage.setItem(CL_SKIP,UPDATE_POP.v);}catch(e){}}ov.remove();document.removeEventListener('keydown',kd);};
   const kd=e=>{if(e.key==='Escape')close();};
+  ov.addEventListener('change',e=>{if(e.target.id==='cl2Ok'){const x=ov.querySelector('[data-cl2=x]');if(x)x.disabled=!e.target.checked;}});
   ov.addEventListener('click',e=>{
     const b=e.target.closest('[data-cl2]');
-    if(!b){if(e.target===ov)close();return;}
+    if(!b){if(e.target===ov&&!must)close();return;}
     const a=b.dataset.cl2;
     if(a==='x')close();else if(a==='go'){CL2.i=Number(b.dataset.k);cl2Det();}
     else if(a==='prev'&&CL2.i>0){CL2.i--;cl2Det();}
@@ -12572,6 +12604,296 @@ stepBody=function(){
 };
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h2=repart]');if(!b||!HC.W)return;
   e.stopPropagation();HC.W.p=[];HC.W.partAuto=false;HC.W.step=2;refreshHist();},true);
+
+/* ===== v97: 증상 이슈 · 조치 결과 · 문장으로 채우기 · 간이 MTBF ===== */
+/* 증상 사전: 표준 증상 이름 ← 문장 속 여러 표현(별칭). 원문(조치내용)은 그대로 둔다. */
+const SYM_DICT=[
+  ['인젝션 록킹',/인젝션.{0,8}(록킹|락킹|록|걸림|고착|잠김|안\s?움직)|(록킹|락킹).{0,8}인젝션/],
+  ['클리닝 록킹',/클리닝.{0,8}(록킹|락킹|록|걸림|고착|잠김|안\s?움직)|(록킹|락킹).{0,8}클리닝/],
+  ['믹싱 불량',/믹싱.{0,4}불량|이중\s?경도|경도\s?불량/],
+  ['토출 압력 이상',/압력.{0,4}(저하|낮|떨어|이상)|토출.{0,4}(불량|저하|이상)/],
+  ['누유·누수',/누유|누수|오일\s?샘|물\s?샘/]
+];
+/* 증상이 나타난 위치(부위) 단어 → 부위 경로 */
+const SYM_LOC=[
+  [/인젝션/,['발포기','믹싱헤드','인젝션 피스톤']],
+  [/클리닝/,['발포기','믹싱헤드','클리닝 피스톤']],
+  [/믹싱\s?헤드|헤드(?!\s?(벨|밸))/,['발포기','믹싱헤드','']]
+];
+/* 문장 속 단어 → 고장 현상 칩 */
+const PHEN_KW=[
+  [/누유|누수|오일\s?샘|물\s?샘|새는|샘/,'누유·누수'],[/소음|이상음|굉음/,'소음·이상음'],[/진동|떨림/,'진동'],[/과열|온도\s?(높|상승|이상)|뜨거/,'과열·온도 이상'],
+  [/작동\s?불량|동작\s?불량|정지|안\s?움직|안\s?돌|멈춤|멈춘/,'작동 불량·정지'],[/알람|에러|폴트|fault|경보/i,'알람·에러 발생'],[/압력|토출/,'토출·압력 이상'],
+  [/막힘|막혀|고착|록킹|락킹|걸림|걸려|잠김|굳/,'막힘·고착'],[/파손|마모|변형|찢|깨짐|균열|부러/,'파손·마모·변형'],[/접촉\s?불량|단선|끊어|끊김/,'접촉 불량·단선'],
+  [/품질\s?불량|이중\s?경도|미성형|기포|성형\s?불량/,'제품 품질 불량'],[/정기\s?(교체|점검)|예방\s?(교체|점검)/,'정기 교체 점검']
+];
+const ACT_KW=[[/교체|바꿈|바꿨|갈았|신품/,'교체'],[/수리|용접|보수|땜/,'수리'],[/청소|세척|닦|제거/,'청소'],[/조정|교정|세팅|셋팅|튜닝/,'조정·교정'],[/보충|주입|충전|보급/,'보충'],[/재체결|조임|체결|조여/,'재체결'],[/점검|확인/,'점검만']];
+const RES_LIST=['해소','임시 복구','미해결'];
+const hx97=s=>String(s==null?'':s);
+function sugIssue(W){
+  const txt=hx97(W.actText)+' '+W.ph.join(' ')+' '+pstr(W.p);
+  for(let i=0;i<SYM_DICT.length;i++)if(SYM_DICT[i][1].test(txt))return SYM_DICT[i][0];
+  const ph=W.ph.find(x=>x!=='정기 교체 점검'&&x!=='제품 품질 불량');
+  if(!ph||W.duty)return '';
+  const loc=W.p[2]||W.p[1]||W.p[0]||'';
+  return (loc?loc+' ':'')+ph;
+}
+function issueRows(eq,name){return HC.hist.filter(r=>r['설비']===eq&&r['이슈']===name).sort((a,b)=>String(a._occ).localeCompare(String(b._occ)));}
+/* 이슈 상태는 입력하지 않고 마지막 조치 결과로 자동 계산 */
+function issueState(rows){const l=rows[rows.length-1];const r=l?l['조치결과']:'';return r==='해소'?'해소됨':r==='임시 복구'?'임시 복구':'진행 중';}
+function issuesOf(eq){
+  const m={};HC.hist.forEach(r=>{if(r['설비']===eq&&r['이슈']){m[r['이슈']]=1;}});
+  return Object.keys(m).map(n=>{const rows=issueRows(eq,n);return {n:n,c:rows.length,st:issueState(rows),last:rows.length?rows[rows.length-1]._occ:''};}).sort((a,b)=>String(b.last).localeCompare(String(a.last))).slice(0,6);
+}
+const md97=o=>{const d=pdt(o);return d?(d.getMonth()+1)+'/'+d.getDate():'';};
+function prevRows(W){
+  if(W.duty||!W.eq)return [];
+  const sug=W.issue||sugIssue(W);const loc=W.p[1]||'';
+  const hit=r=>{if(r['설비']===DUTY||String(r['조치유형'])==='점검만')return false;
+    if(sug&&r['이슈']===sug)return true;
+    if(loc&&r['중분류']===loc&&W.ph.length&&String(r['고장현상']||'').split(' / ').some(x=>W.ph.indexOf(x)>=0))return true;
+    return false;};
+  return HC.hist.filter(hit).sort((a,b)=>((b['설비']===W.eq)-(a['설비']===W.eq))||String(b._occ).localeCompare(String(a._occ))).slice(0,4);
+}
+function prevHtml(W){
+  const L=prevRows(W);if(!L.length)return '';
+  return '<div class="hc-card" style="margin-top:12px"><h3>이전 조치와 결과 <small class="hc-muted">같은 증상 · 참고용</small></h3>'+L.map(r=>
+    '<div class="hc-br" style="grid-template-columns:1fr auto;gap:6px;align-items:start"><span style="font-size:13.5px"><b>'+E(r['설비'])+'</b> '+md97(r._occ)+' · '+E(r['조치유형'])+(r['조치내용']?' — '+E(String(r['조치내용']).slice(0,60)):'')
+    +'</span><span style="white-space:nowrap"><span class="hc-tag'+(r['조치결과']==='해소'?'':' w')+'">'+E(r['조치결과']||'결과 미기록')+'</span> <button type="button" class="hc-btn ghost sm" data-x97="view" data-id="'+A(r['이력ID'])+'">원본</button></span></div>').join('')+'</div>';
+}
+function issueBoxHtml(W){
+  if(W.duty)return '';
+  const sug=sugIssue(W),L=issuesOf(W.eq);
+  const chips=['<button type="button" class="hc-chip'+(!W.issue?' on':'')+'" data-x97="iss" data-v="">연결 안 함</button>'];
+  L.forEach(x=>chips.push('<button type="button" class="hc-chip'+(W.issue===x.n?' on':'')+'" data-x97="iss" data-v="'+A(x.n)+'">'+E(x.n)+' · '+x.c+'건 · '+E(x.st)+'</button>'));
+  if(sug&&!L.some(x=>x.n===sug))chips.push('<button type="button" class="hc-chip'+(W.issue===sug?' on':'')+'" data-x97="iss" data-v="'+A(sug)+'">새로 묶기: '+E(sug)+'</button>');
+  return '<div class="hc-card" style="margin-top:12px"><h3>증상 이슈 <small class="hc-muted">선택 · 같은 증상을 이어서 보려면 묶어 주세요</small></h3><div class="hc-chips">'+chips.join('')+'</div>'
+    +'<label class="hc-lab" for="hcIssue">이슈 이름 직접 입력</label><input id="hcIssue" class="hc-in" maxlength="40" placeholder="예: 인젝션 록킹" value="'+A(W.issue&&!L.some(x=>x.n===W.issue)&&W.issue!==sug?W.issue:'')+'">'
+    +'<span class="hc-lab">조치 결과 <small class="hc-muted">'+(W.issue?'이슈를 묶었으니 기록해 두면 다음에 참고됩니다':'선택')+'</small></span><div class="hc-chips">'+RES_LIST.map(x=>'<button type="button" class="hc-chip'+(W.res===x?' on':'')+'" data-x97="res" data-v="'+A(x)+'">'+x+'</button>').join('')+'</div></div>';
+}
+/* 설비 이름 찾기: 1F-9 형식 + 프레스 계열(시트의 설비 이름, 띄어쓰기·'프레스' 생략 허용) */
+function eqFind97(text){
+  const t=String(text||'');
+  const m=t.match(/([12])\s*F?\s*[-–]\s*(\d{1,2})|([12])\s*층\s*(\d{1,2})\s*호기/i);
+  if(m){const e=m[1]?(m[1]+'F-'+m[2]):(m[3]+'F-'+m[4]);if(EQ.indexOf(e)>=0)return {eq:e,raw:m[0]};}
+  const nz=x=>String(x).replace(/\s+/g,'').toUpperCase(),T=nz(t);
+  const rx=name=>{const ch=String(name).replace(/\s+/g,'').split('').map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return new RegExp(ch.join('\\s*'),'i');};
+  let best=null;
+  pressNames().forEach(nm=>{
+    const full=nz(nm),short=full.replace(/프레스$/,'');
+    let hit='';
+    if(T.indexOf(full)>=0)hit=nm;else if(short.length>=4&&short!==full&&T.indexOf(short)>=0)hit=nm.replace(/\s*프레스$/,'');
+    if(hit&&(!best||nz(hit).length>nz(best.hit).length))best={eq:nm,hit:hit};
+  });
+  if(best){const mm=t.match(rx(best.hit));return {eq:best.eq,raw:mm?mm[0]:''};}
+  return {eq:'',raw:''};
+}
+/* 날짜 찾기: 어제·그제·M/D·M월 D일 (미래 날짜는 무시) */
+function dateOf97(text){
+  let t=' '+String(text||'')+' ',date='';
+  const now=new Date(),back=n=>{const d=new Date(now);d.setDate(d.getDate()-n);return ymd(d);};
+  let m=t.match(/엊그제|그저께|그제|어제|오늘/);
+  if(m){date=back({'엊그제':2,'그저께':2,'그제':2,'어제':1,'오늘':0}[m[0]]);t=t.replace(m[0],' ');}
+  else{const d=qiDate(t);if(d.from){date=d.from;t=' '+d.rest+' ';}}
+  if(date&&date>ymd(now))return {date:'',rest:String(text||'').replace(/\s+/g,' ').trim()};
+  return {date:date,rest:t.replace(/\s+/g,' ').trim()};
+}
+/* 문장으로 채우기 */
+function sentCard(W){
+  return '<div class="hc-card" style="margin-bottom:12px"><h3>문장으로 채우기 <small class="hc-muted">선택</small></h3>'
+    +'<div style="display:flex;gap:6px"><input id="hcSent" class="hc-in" maxlength="300" placeholder="예: 1F-9 인젝션 록킹 센서 교체" value="'+A(W.sent)+'" aria-label="문장 입력"><button type="button" class="hc-btn sm" data-x97="fill" style="flex:none">채우기</button></div>'
+    +'<div class="hc-hint" style="margin-top:6px">설비 → 증상 → 한 일 순서로 쓰면 아래 칸이 채워집니다. 공무는 “공무”로 시작하세요. 틀리게 채워지면 마지막 확인 화면에서 고칠 수 있습니다. <button type="button" class="hc-btn ghost sm" data-x97="guide" style="margin-left:4px">이렇게 써요</button></div></div>';
+}
+async function sentFill(){
+  const W0=HC.W,txt=hx97(W0.sent).replace(/\s+/g,' ').trim();if(!txt){toast('문장을 입력하세요.');return;}
+  const note=[];
+  /* 공무 */
+  if(/^공무/.test(txt)){
+    newW();const W=HC.W;W.sent=txt;W.via='문장';W.g=DUTY;W.duty=true;W.eq=DUTY;const rest=txt.replace(/^공무[\s:·-]*/,'');W.actText=rest;
+    const k=dutyKinds().find(x=>rest.indexOf(x)>=0);if(k)W.dk=k;W.step=2;W.sentNote='공무로 인식했습니다. 작업 종류와 자재를 확인해 주세요.';refreshHist();return;
+  }
+  if(!pressNames().length&&!HC.xtabsOk&&/[가-힣]/.test(txt)){try{await loadXtabs();}catch(e){}}
+  const ef=eqFind97(txt),eq=ef.eq,dt=dateOf97(ef.raw?txt.replace(ef.raw,' '):txt);
+  newW();const W=HC.W;W.sent=txt;W.via='문장';
+  if(eq){W.g=gOf(eq);W.eq=eq;W.fo=(W.g==='1층'||W.g==='2층');if(W.g==='프레스')W.pg=pressGrpOfName(eq);note.push('설비 '+eq);}
+  if(dt.date){const n=new Date(),hh=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);W.occ=dt.date+'T'+hh;note.push('날짜 '+dt.date);}
+  const body=dt.rest.trim();
+  W.actText=body||txt;
+  ACT_KW.some(a=>{if(a[0].test(body)){W.act=a[1];note.push('조치 '+a[1]);return true;}return false;});
+  PHEN_KW.forEach(a=>{if(a[0].test(body)&&W.ph.indexOf(a[1])<0&&phenList().indexOf(a[1])>=0)W.ph.push(a[1]);});
+  if(W.ph.length)note.push('현상 '+W.ph.join(', '));
+  /* 부위 = 증상이 나타난 곳. 부품(조치한 것)은 따로 사용 부품에 담는다 */
+  let loc=null;if(W.g!=='프레스')SYM_LOC.some(a=>{if(a[0].test(body)){loc=a[1];return true;}return false;});
+  const pm=eq?partGuess(body,eq):partGuess(body,'');
+  if(loc){W.p=loc[2]?[loc[0],loc[1],loc[2]]:[loc[0],loc[1],''];if(!subsOf(loc[0],loc[1]).length)W.p=[loc[0],loc[1],''];}
+  if(pm){
+    const pname=pm[2]||pm[1];
+    if(W.act==='교체'||!W.ph.length){if(!loc||pm.join('|')!==(W.p||[]).join('|')){if(!W.parts.some(x=>x.name===pname))W.parts.push({spec:'',name:pname,qty:1});note.push('조치한 부품 '+pname+' (재고 차감 없음)');}}
+    else if(!loc){W.p=[pm[0],pm[1],pm[2]||''];}
+  }
+  if(W.p[0])note.push('부위 '+pstr(W.p));
+  W.sentNote='문장에서 채운 항목: '+(note.join(' · ')||'없음')+'. 맞는지 확인하고 고쳐 주세요.';
+  /* 현재 증상으로 이슈 자동 후보: 같은 호기에 이미 있는 이름이면 미리 선택 */
+  const sg=sugIssue(W);if(sg&&issuesOf(W.eq).some(x=>x.n===sg))W.issue=sg;
+  W.step=!W.eq?1:!(W.p[0]&&(W.p[1]||!Object.keys(trW()[W.p[0]]||{}).length))?2:!W.ph.length?3:!W.act?4:5;
+  refreshHist();window.scrollTo(0,0);
+}
+const _stepBody97=stepBody;
+stepBody=function(){
+  const W=HC.W;let h=_stepBody97();
+  if(!W)return h;
+  const note=W.sentNote&&W.sent&&!W.duty&&W.step<=5?'<div class="hc-auto" style="margin-bottom:10px">'+E(W.sentNote)+'</div>':(W.sentNote&&W.duty&&W.step===2?'<div class="hc-auto" style="margin-bottom:10px">'+E(W.sentNote)+'</div>':'');
+  if(W.duty)return note+h;
+  if(W.step===1&&s1Lvl()==='top'&&!W.eq)return sentCard(W)+h;
+  if(W.step===3)return note+h+prevHtml(W);
+  if(W.step===4)return note+h+prevHtml(W);
+  if(W.step===5){
+    if(!W.issueTouched&&!W.issue){const sg=sugIssue(W);if(sg&&issuesOf(W.eq).some(x=>x.n===sg))W.issue=sg;}
+    const mark='<button type="button" class="hc-btn hc-nx" data-h="save"';
+    const i=h.indexOf(mark);
+    return note+(i>=0?h.slice(0,i)+issueBoxHtml(W)+prevHtml(W)+h.slice(i):h+issueBoxHtml(W));
+  }
+  return note+h;
+};
+/* 문장으로 채운 뒤 단계를 직접 고치면 입력 방식을 '문장+칩'으로 기록 */
+const _go97=go;
+go=function(n){const W=HC.W;if(W&&W.sent&&W.via==='문장'&&n<5)W.via='문장+칩';_go97(n);};
+document.addEventListener('click',function(e){
+  const b=e.target.closest&&e.target.closest('[data-x97]');if(!b)return;
+  if(b.dataset.x97==='guide'){e.stopPropagation();if(typeof clPop==='function')clPop();return;}
+  if(b.dataset.x97==='view'){e.stopPropagation();const r=HC.hist.find(x=>x['이력ID']===b.dataset.id);if(!r)return;HC.lf={eq:r['설비'],g:'',per:'all'};HC.tabH='list';showPanel('hist');refreshHist();window.scrollTo(0,0);return;}
+  if(!HC.W)return;
+  const W=HC.W,k=b.dataset.x97;e.stopPropagation();
+  if(k==='fill'){const i=$('hcSent');if(i)W.sent=i.value;sentFill();return;}
+  if(k==='iss'){W.issue=b.dataset.v||'';W.issueTouched=true;refreshHist(true);return;}
+  if(k==='res'){W.res=W.res===b.dataset.v?'':b.dataset.v;refreshHist(true);return;}
+  if(k==='view'){const r=HC.hist.find(x=>x['이력ID']===b.dataset.id);if(!r)return;HC.lf={eq:r['설비'],g:'',per:'all'};HC.tabH='list';refreshHist();window.scrollTo(0,0);return;}
+  if(k==='guide'){if(typeof clPop==='function')clPop();return;}
+  if(k==='unlink'){issueSet([b.dataset.id],'');return;}
+  if(k==='bind'){const c=(HC.issueCand||[])[+b.dataset.i];if(c)issueSet(c.ids,c.name);return;}
+  if(k==='goto'){HC.tabH=b.dataset.v;refreshHist();window.scrollTo(0,0);return;}
+},true);
+document.addEventListener('input',function(e){
+  const t=e.target;if(!t||!HC.W)return;
+  if(t.id==='hcSent')HC.W.sent=t.value;
+  if(t.id==='hcIssue'){HC.W.issue=t.value.trim();HC.W.issueTouched=true;}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='hcSent'&&HC.W){e.preventDefault();HC.W.sent=e.target.value;sentFill();}},true);
+/* 이슈 연결·분리 (이미 저장된 이력) */
+async function issueSet(ids,name){
+  if(!needWho())return;
+  if(!(await pumpSrvOk(29))){toast('이슈를 묶거나 분리하려면 서버(Apps Script)를 v29로 업데이트해야 합니다.');return;}
+  let n=0;
+  for(const id of ids){
+    try{const r=await hcPost({type:'hist_update',id:id,worker:HC.worker,issue:name});
+      if(r&&r.ok){const x=HC.hist.find(y=>y['이력ID']===id);if(x)x['이슈']=name;n++;}}catch(e){}
+  }
+  toast(n===ids.length?(name?'이슈로 묶었습니다.':'이슈에서 분리했습니다.'):'일부만 저장되었습니다. ('+n+'/'+ids.length+')');
+  refreshHist(true);
+}
+/* 증상 이슈 화면: 묶인 이슈의 시도 순서 + 아직 안 묶인 같은 증상 후보 */
+function issueHtml(){
+  const m={};HC.hist.forEach(r=>{if(r['이슈']&&r['설비']!==DUTY){const k=r['설비']+'\u0001'+r['이슈'];(m[k]=m[k]||[]).push(r);}});
+  const keys=Object.keys(m).sort((a,b)=>{const la=m[a].map(r=>r._occ).sort().pop(),lb=m[b].map(r=>r._occ).sort().pop();return String(lb).localeCompare(String(la));});
+  /* 후보: 이슈가 비어 있고 증상 사전에 걸리는 이력을 호기+증상으로 모은다 (2건 이상) */
+  const cand={};HC.hist.forEach(r=>{if(r['이슈']||r['설비']===DUTY)return;const t=hx97(r['조치내용'])+' '+hx97(r['고장현상'])+' '+hx97(r['메모']);
+    for(let i=0;i<SYM_DICT.length-2;i++){if(SYM_DICT[i][1].test(t)){const k=r['설비']+'\u0001'+SYM_DICT[i][0];(cand[k]=cand[k]||[]).push(r);break;}}});
+  HC.issueCand=Object.keys(cand).filter(k=>cand[k].length>=2).map(k=>({name:k.split('\u0001')[1],eq:k.split('\u0001')[0],ids:cand[k].map(r=>r['이력ID']),rows:cand[k]}));
+  const candHtml=HC.issueCand.length?'<div class="hc-card"><h3>묶음 후보 <small class="hc-muted">같은 호기·같은 증상으로 보이는 이력 · 확인 후 묶어 주세요</small></h3>'+HC.issueCand.map((c,i)=>
+    '<div class="hc-br" style="grid-template-columns:1fr auto;gap:8px;align-items:center"><span><b>'+E(c.eq)+' '+E(c.name)+'</b> · '+c.rows.length+'건 <small class="hc-muted">'+c.rows.map(r=>md97(r._occ)).join(', ')+'</small></span><button type="button" class="hc-btn sm" data-x97="bind" data-i="'+i+'">묶기</button></div>').join('')+'</div>':'';
+  const cards=keys.map(k=>{
+    const rows=m[k].sort((a,b)=>String(a._occ).localeCompare(String(b._occ))),eq=rows[0]['설비'],name=rows[0]['이슈'],st=issueState(rows);
+    const cnt={};rows.forEach(r=>{const x=r['조치결과']||'미기록';cnt[x]=(cnt[x]||0)+1;});
+    let lastOk=null;for(let i=rows.length-1;i>=0;i--){if(rows[i]['조치결과']==='해소'){lastOk=rows[i];break;}if(rows[i]['조치결과']!=='')break;}
+    const cause=lastOk?(lastOk['원인내용']||lastOk['조치내용']||lastOk['조치유형']):'';
+    return '<div class="hc-card"><h3>'+E(eq)+' '+E(name)+' <span class="hc-tag'+(st==='해소됨'?'':' w')+'">'+E(st)+'</span></h3>'
+      +'<div class="hc-muted" style="margin-bottom:6px">'+md97(rows[0]._occ)+(rows.length>1?' ~ '+md97(rows[rows.length-1]._occ):'')+' · '+rows.length+'건 · '+Object.keys(cnt).map(x=>x+' '+cnt[x]).join(' / ')+'</div>'
+      +rows.map((r,i)=>'<div class="hc-br" style="grid-template-columns:1fr auto;gap:6px;align-items:start"><span style="font-size:13.5px">'+(i+1)+'. '+md97(r._occ)+' · '+E(r['조치유형'])+(r['조치내용']?' — '+E(String(r['조치내용']).slice(0,70)):'')+' <span class="hc-tag'+(r['조치결과']==='해소'?'':' w')+'">'+E(r['조치결과']||'결과 미기록')+'</span></span><span style="white-space:nowrap"><button type="button" class="hc-btn ghost sm" data-x97="view" data-id="'+A(r['이력ID'])+'">원본</button> <button type="button" class="hc-btn ghost sm" data-x97="unlink" data-id="'+A(r['이력ID'])+'">분리</button></span></div>').join('')
+      +'<div class="hc-muted" style="margin-top:6px;font-size:12.5px">유력 원인(잠정): '+(cause?E(String(cause).slice(0,80))+' <small>— 마지막으로 해소된 조치 기준 · 확정 아님</small>':'아직 없음')+'</div></div>';}).join('');
+  return '<div class="hc-muted" style="margin-bottom:8px">같은 호기의 같은 증상을 이슈로 묶어 시도한 조치와 결과를 순서대로 봅니다. 상태는 마지막 조치 결과로 자동 표시됩니다.</div>'+candHtml+(cards||'<div class="hc-empty">아직 묶인 이슈가 없습니다. 이력 등록 마지막 화면에서 “증상 이슈”를 고르면 여기에 쌓입니다.</div>');
+}
+/* 간이 MTBF: 관측기간 ÷ 고장 횟수 (가동시간 미반영) */
+function mtbfHtml(){
+  const all=HC.hist.filter(r=>r['설비']!==DUTY&&pdt(r._occ));if(!all.length)return '';
+  const rows=all.filter(r=>inPer(r,HC.sp)),now=new Date(),per=HC.sp;
+  const first=all.map(r=>pdt(r._occ)).sort((a,b)=>a-b)[0];
+  const start=per==='30d'?new Date(now-30*864e5):per==='month'?new Date(now.getFullYear(),now.getMonth(),1):per==='year'?new Date(now.getFullYear(),0,1):first;
+  const days=Math.max(1,Math.round((now-start)/864e5));
+  const o={};rows.forEach(r=>{const ph=String(r['고장현상']||'').split(' / ').filter(Boolean);if(ph.length&&ph.every(x=>x==='정기 교체 점검'))return;
+    const e=r['설비'];o[e]=o[e]||{f:0,q:0};if(ph.length&&ph.every(x=>x==='제품 품질 불량'))o[e].q++;else o[e].f++;});
+  const ks=Object.keys(o).filter(k=>o[k].f>0).sort((a,b)=>o[b].f-o[a].f);
+  const body=ks.length?ks.map(k=>'<div class="hc-br" style="grid-template-columns:70px 1fr;gap:8px"><b>'+E(k)+'</b><span>고장 '+o[k].f+'회 · 약 '+(days/o[k].f>=10?Math.round(days/o[k].f):(Math.round(days/o[k].f*10)/10))+'일에 1번'+(o[k].q?' <small class="hc-muted">· 제품 품질 불량 '+o[k].q+'건 별도</small>':'')+'</span></div>').join(''):'<div class="hc-empty">고장 기록이 없습니다.</div>';
+  return '<div class="hc-card"><h3>호기별 고장 간격 <small class="hc-muted">간이 MTBF</small></h3><div class="hc-muted" style="margin-bottom:6px;font-size:12.5px">관측기간 '+days+'일 ('+md97(start.getFullYear()+'-'+('0'+(start.getMonth()+1)).slice(-2)+'-'+('0'+start.getDate()).slice(-2)+' 00:00')+'부터) ÷ 고장 횟수. 정기 교체 점검은 제외, 제품 품질 불량은 따로 셉니다. 가동시간은 반영하지 않은 간이 값이며, 발생일시를 입력하지 않은 건은 등록 시각을 씁니다.</div>'+body+'</div>';
+}
+const _statHtml97=statHtml;
+statHtml=function(){return _statHtml97()+mtbfHtml();};
+const _itemHtml97=itemHtml;
+itemHtml=function(r){
+  let h=_itemHtml97(r);
+  const tg=(r['이슈']?'<span class="hc-tag">이슈 '+E(r['이슈'])+'</span>':'')+(r['조치결과']?'<span class="hc-tag'+(r['조치결과']==='해소'?'':' w')+'">'+E(r['조치결과'])+'</span>':'');
+  return tg?h.replace('<small>조치 시간','<div class="hc-tags">'+tg+'</div><small>조치 시간'):h;
+};
+
+
+/* ===== v97: 홈 EMQ 어시스턴트 (규칙 기반: 시트 이력으로만 답하고 AI는 쓰지 않음) ===== */
+const CH97={msgs:[],busy:false};
+const eqOf97=t=>eqFind97(t);
+function chRender(){
+  const el=$('chLog');if(!el)return;
+  if(!CH97.msgs.length){el.innerHTML='<div class="ch-m bot">이력은 “설비 + 증상 + 한 일”로 쓰면 등록 화면이 채워집니다. 예) <b>1F-9 인젝션 록킹 센서 교체</b><br>지난 조치는 “1F-9 인젝션 록킹 어떻게 했어?”처럼 물어보세요.</div>';}
+  else el.innerHTML=CH97.msgs.map(m=>'<div class="ch-m '+m.r+'">'+m.h+'</div>').join('');
+  el.scrollTop=el.scrollHeight;
+  const sb=$('chSend');if(sb)sb.disabled=CH97.busy;const ip=$('chInput');if(ip)ip.disabled=CH97.busy;
+}
+function chPush(r,h){CH97.msgs.push({r:r,h:h});if(CH97.msgs.length>30)CH97.msgs.shift();chRender();}
+const chRow=r=>'<div class="ch-r"><span><b>'+E(r['설비'])+'</b> '+md97(r._occ)+' · '+E(r['조치유형'])+(r['조치내용']?' — '+E(String(r['조치내용']).slice(0,70)):'')+' <span class="hc-tag'+(r['조치결과']==='해소'?'':' w')+'">'+E(r['조치결과']||'결과 미기록')+'</span></span><button type="button" class="hc-btn ghost sm" data-x97="view" data-id="'+A(r['이력ID'])+'">원본</button></div>';
+async function chAnswer(text){
+  if(!HC.histOk){for(let i=0;i<20&&!HC.histOk;i++){if(!HC.histLoading)loadHist(true);await new Promise(r=>setTimeout(r,300));}}
+  if(!HC.histOk)return '이력을 불러오지 못했습니다. 연결을 확인하고 다시 물어봐 주세요.';
+  const e=eqOf97(text).eq,body=String(text).replace(eqOf97(text).raw,' ');
+  let name='',re=null,ph='',part='';
+  for(let i=0;i<SYM_DICT.length;i++)if(SYM_DICT[i][1].test(body)){name=SYM_DICT[i][0];re=SYM_DICT[i][1];break;}
+  if(!name){const pk=PHEN_KW.find(a=>a[0].test(body));if(pk)ph=pk[1];const pm=partGuess(body,e||'');if(pm)part=pm[2]||pm[1];}
+  const all=HC.hist.filter(r=>r['설비']!==DUTY);
+  const hit=r=>name?(r['이슈']===name||re.test(hx97(r['조치내용'])+' '+hx97(r['고장현상'])+' '+hx97(r['메모'])+' '+hx97(r['소분류']))):ph?String(r['고장현상']||'').split(' / ').indexOf(ph)>=0:part?(r['중분류']===part||r['소분류']===part||hx97(r['조치내용']).indexOf(part)>=0):true;
+  if(!e&&!name&&!ph&&!part)return null;
+  const label=(e?e+' ':'')+(name||ph||part||'최근 이력');
+  const rows=all.filter(r=>(!e||r['설비']===e)&&hit(r)).sort((a,b)=>String(b._occ).localeCompare(String(a._occ)));
+  const other=e?all.filter(r=>r['설비']!==e&&hit(r)&&(name||ph||part)).length:0;
+  if(!rows.length)return '<b>'+E(label)+'</b> 이력을 찾지 못했습니다 ('+all.length+'건 기준).'+(other?'<br>다른 호기에는 '+other+'건 있습니다.':'');
+  const res={};rows.forEach(r=>{const k=r['조치결과']||'미기록';res[k]=(res[k]||0)+1;});
+  return '<b>'+E(label)+'</b> · '+rows.length+'건 ('+Object.keys(res).map(k=>k+' '+res[k]).join(' / ')+')'+rows.slice(0,5).map(chRow).join('')+(rows.length>5?'<div class="hc-muted" style="font-size:12px">최근 5건만 표시 · 나머지는 이력 목록에서</div>':'')+(other?'<div class="hc-muted" style="font-size:12px;margin-top:4px">다른 호기에도 같은 증상 '+other+'건 있습니다.</div>':'')+'<div class="hc-muted" style="font-size:11.5px;margin-top:4px">등록된 이력을 규칙으로 찾은 결과입니다(AI 추정 아님).</div>';
+}
+async function chSubmit(text){
+  text=String(text||'').trim();if(!text||CH97.busy)return;
+  chPush('me',E(text));CH97.busy=true;chPush('bot','<span class="ch-dots"><i></i><i></i><i></i></span>');
+  if(!pressNames().length&&!HC.xtabsOk){try{await loadXtabs();}catch(e){}}
+  let h='';
+  try{
+    const isQ=/[?？]\s*$|어떻게|어떤\s?조치|뭐\s?(했|해|였)|무엇|언제|몇\s?(번|건)|원인이|전에|이전에|조치\s?내역|이력\s?(보여|알려)/.test(text);
+    const reg=!isQ&&(/^공무/.test(text)||eqOf97(text).eq||ACT_KW.some(a=>a[0].test(text)&&SYM_DICT.concat(PHEN_KW).some(b=>b[0].test(text))));
+    if(isQ){const a=await chAnswer(text);h=a||'어느 설비·증상인지 알 수 없습니다. 예) “1F-9 인젝션 록킹 어떻게 했어?”<br><button type="button" class="hc-btn ghost sm" data-x97="ask" data-q="'+A(text)+'">일반 질문으로 물어보기</button>';}
+    else if(reg){
+      if(!lvOk(2))h='이력 등록 권한이 없는 계정입니다.';
+      else{CH97.msgs.pop();CH97.busy=false;chPush('bot','이력 등록 화면에서 채웠습니다. 맞는지 확인해 주세요.');
+        showPanel('hist');HC.tabH='new';newW();HC.W.sent=text;sentFill();return;}
+    }
+    else h='등록하려면 설비·증상·한 일을 함께 써 주세요. 예) 1F-9 인젝션 록킹 센서 교체<br>일반 질문은 <button type="button" class="hc-btn ghost sm" data-x97="ask" data-q="'+A(text)+'">질문 상자로 보내기</button>';
+  }catch(err){h='처리 중 오류가 났습니다. 다시 시도해 주세요.';}
+  CH97.msgs.pop();CH97.busy=false;chPush('bot',h);
+}
+(function(){
+  const f=$('chForm');if(!f)return;
+  f.addEventListener('submit',e=>{e.preventDefault();const i=$('chInput');const v=i.value;i.value='';chSubmit(v);});
+  chRender();
+  document.addEventListener('click',function(e){
+    const b=e.target.closest&&e.target.closest('#chatCard [data-x97],#chLog [data-x97]');if(!b)return;
+    const k=b.dataset.x97;
+    if(k==='manual'){e.stopPropagation();showPanel('hist');HC.tabH='new';newW();refreshHist();return;}
+    if(k==='ask'){e.stopPropagation();const ai=$('askInput'),af=$('askForm');if(ai&&af){ai.value=b.dataset.q||'';af.requestSubmit?af.requestSubmit():af.dispatchEvent(new Event('submit',{cancelable:true}));const ab=document.querySelector('.ask-box');if(ab)ab.scrollIntoView({block:'center',behavior:'smooth'});}return;}
+  },true);
+})();
+
 /* ===== v80: 메뉴를 다시 열면 기본 화면 (홈으로 나갈 때·메뉴에서 새로 들어갈 때) ===== */
 (function(){
   let viaMenu=false;
@@ -12626,7 +12948,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 })();
 
 /* ===== v80: 화면 코드와 서비스워커 버전이 다르면 캐시를 정리하고 한 번만 새로고침 ===== */
-const APP_VER='v96';
+const APP_VER='v97';
 (function(){
   const KEY='emq-vfix-'+APP_VER;
   function swVer(){return new Promise(res=>{try{
