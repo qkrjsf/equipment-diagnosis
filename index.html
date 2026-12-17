@@ -1621,7 +1621,7 @@ body[data-lv="4"] .cl-link i{display:none}
 .chat97 .ch-m{font-size:14px}
 .chat97 .ask-row input{padding:12px 14px;font-size:14.5px;border-radius:10px}
 .chat97 .ask-row button{min-height:46px;border-radius:10px;padding:0 22px}
-.chat97 .ch-log>.ch-m.bot:only-child{margin:auto 0}
+.chat97 .ch-log>.ch-m.bot:only-child{margin:0}
 
 .hm-off{display:none!important}
 .chat97 .ch-quick{display:flex!important;flex-wrap:wrap;gap:6px;margin:8px 0 2px;grid-template-columns:none!important}
@@ -1636,8 +1636,8 @@ body[data-lv="4"] .cl-link i{display:none}
   .hm-grid{grid-template-columns:minmax(360px,min(38%,680px)) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;height:calc(100vh - 150px);min-height:600px;align-items:stretch!important}
   .hm-grid>.hm-sec.chat97,.hm-col>.hm-sec.chat97{grid-column:1;grid-row:1;max-height:none;overflow:hidden;display:flex!important;flex-direction:column}
   .hm-col{display:contents}
-  .hm-side{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-rows:268px;gap:14px;align-content:start;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:12px;background:var(--surface-2,rgba(15,40,70,.04));border:1px solid var(--border);border-radius:16px;scrollbar-width:thin}
-  .hm-side>.hm-sec{max-height:none!important;overflow-y:auto!important;margin:0;width:auto}
+  .hm-side{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-rows:auto;gap:14px;align-content:start;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:12px;background:var(--surface-2,rgba(15,40,70,.04));border:1px solid var(--border);border-radius:16px;scrollbar-width:thin}
+  .hm-side>.hm-sec{max-height:none!important;height:auto!important;overflow:visible!important;margin:0;width:auto}
   .hm-side>.hm-off{display:none!important}
   .chat97 .ch-log{flex:1 1 auto;min-height:0;max-height:none}
 }
@@ -1956,7 +1956,7 @@ start();
       <div class="hm-col">
         <section class="card hm-sec o0 chat97" id="chatCard" aria-label="EMQ 어시스턴트"><div class="hm-sh"><h3>EMQ 어시스턴트</h3><span class="ch-hd"><button type="button" class="hm-more" data-x97="manual">직접 입력</button><button type="button" class="hm-more" data-x97="guide">이렇게 써요</button><button type="button" class="ch-x" id="chX" aria-label="채팅 닫기">✕</button></span></div>
           <div id="chLog" class="ch-log" aria-live="polite"></div>
-          <form id="chForm" class="ask-row" autocomplete="off"><input id="chInput" type="text" maxlength="200" placeholder="이력 등록 · 질문 · 검색을 여기에" aria-label="EMQ 어시스턴트 입력" enterkeyhint="send"><button type="submit" id="chSend">보내기</button></form>
+          <form id="chForm" class="ask-row" autocomplete="off"><input id="chInput" type="text" maxlength="600" placeholder="이력 등록 · 질문 · 검색을 여기에" aria-label="EMQ 어시스턴트 입력" enterkeyhint="send"><button type="submit" id="chSend">보내기</button></form>
         </section>
         <section class="card hm-sec o3 hm-off" id="hmQuickSec"><h3>빠른 실행</h3><div id="hmQuick" class="hm-quick"></div></section>
         <section class="card hm-sec o1"><div class="hm-sh"><h3>오늘 · 내일</h3><button type="button" class="hm-more" data-hm="sched">일정 · 할 일 열기</button></div><div id="hmToday"></div></section>
@@ -9495,7 +9495,7 @@ const E=s=>escapeHtml(String(s==null?'':s));
 const A=s=>escapeAttr(String(s==null?'':s));
 const PHEN=['누유·누수','소음·이상음','진동','과열·온도 이상','작동 불량·정지','알람·에러 발생','토출·압력 이상','막힘·고착','파손·마모·변형','접촉 불량·단선','제품 품질 불량','정기 교체 점검','기타'];
 const CAUSE=['노후','간섭·충돌 손상','이물질·오염·막힘','체결·조임 불량','설정·조정','작업자 조작','부품 불량·파손','원인 불명','기타'];
-const ACT=['교체','수리','청소','조정·교정','보충','재체결','점검만','기타'];
+const ACT=['교체','수리','청소','조정·교정','보충','재체결','프로그램·설정 수정/복구','점검만','기타'];
 const SRC=['점검 중','작업 중','알람','기타'];
 const TCH=[10,30,60,120,240,480];
 const DUTY='기타(공무)';
@@ -12158,7 +12158,7 @@ function hxEqCard(no){
 }
 /* ===== v79 (1): 업데이트 내용 · 표기 보정 · 부위 자동 인식 ===== */
 const CHANGELOG=[
- {v:'v97',d:'2026-12-16',items:['설비 이력 등록 첫 화면에 "문장으로 채우기" 추가: 예) "1F-9 인젝션 록킹 센서 교체"를 쓰고 [채우기]를 누르면 설비·부위·현상·조치가 채워지고 확인 화면으로 이동 (공무는 "공무"로 시작, 칩 입력은 그대로 사용 가능)','증상 이슈: 같은 호기의 같은 증상을 묶어 시도한 조치와 결과(해소/임시 복구/미해결)를 순서대로 보는 "증상 이슈" 탭 추가, 마지막 확인 화면에서 이슈 선택·조치 결과 기록, 등록 중 "이전 조치와 결과" 표시, 묶음 후보 [묶기]/[분리] (서버 v29 필요)','통계: 호기별 고장 간격(간이 MTBF = 관측기간 ÷ 고장 횟수, 정기 교체 점검 제외, 제품 품질 불량 별도)','부위 분류 개편: 믹싱헤드·유압·배관·펌프·탱크 소분류 정리, 고압호스(2SN) 통합, 옛 이름 검색 지원(기존 이력은 그대로)','원인을 고르지 않으면 "미입력"으로 저장, 고장 현상에 "정기 교체 점검"·"제품 품질 불량" 추가, 발견 경로 기본값 "(미지정)"','공무 작업에 사용 자재 칸 추가','홈 화면 EMQ 어시스턴트 추가(PC: 왼쪽 긴 채팅 + 오른쪽 카드 상자, 폰: 오른쪽 아래 둥근 버튼으로 열림, 상단 검색창은 채팅으로 통합, 하단 3개 카드 삭제): 문장을 쓰면 이력 등록 화면이 채워지고, "1F-9 인젝션 록킹 어떻게 했어?"처럼 물으면 등록된 이력에서 지난 조치와 결과를 찾아 보여 줌 (AI 아님, 시트 이력 기준)','업데이트 안내에 "읽고 확인했습니다" 체크 후 닫기 (이렇게 써요 안내문)']},
+ {v:'v97',d:'2026-12-16',items:['설비 이력 등록 첫 화면에 "문장으로 채우기" 추가: 예) "1F-9 인젝션 록킹 센서 교체"를 쓰고 [채우기]를 누르면 설비·부위·현상·조치가 채워지고 확인 화면으로 이동 (공무는 "공무"로 시작, 칩 입력은 그대로 사용 가능)','증상 이슈: 같은 호기의 같은 증상을 묶어 시도한 조치와 결과(해소/임시 복구/미해결)를 순서대로 보는 "증상 이슈" 탭 추가, 마지막 확인 화면에서 이슈 선택·조치 결과 기록, 등록 중 "이전 조치와 결과" 표시, 묶음 후보 [묶기]/[분리] (서버 v29 필요)','통계: 호기별 고장 간격(간이 MTBF = 관측기간 ÷ 고장 횟수, 정기 교체 점검 제외, 제품 품질 불량 별도)','부위 분류 개편: 믹싱헤드·유압·배관·펌프·탱크 소분류 정리, 고압호스(2SN) 통합, 옛 이름 검색 지원(기존 이력은 그대로)','원인을 고르지 않으면 "미입력"으로 저장, 고장 현상에 "정기 교체 점검"·"제품 품질 불량" 추가, 발견 경로 기본값 "(미지정)"','공무 작업에 사용 자재 칸 추가','설비 이력 문장 입력에 “고장현상/원인/조치” 라벨 방식 추가(글자 그대로 원인·조치 내용·메모에 저장, 칩 추측 안 함), 조치 유형에 “프로그램·설정 수정/복구” 추가. 홈 화면 EMQ 어시스턴트 추가(PC: 왼쪽 긴 채팅 + 오른쪽 카드 상자, 폰: 오른쪽 아래 둥근 버튼으로 열림, 상단 검색창은 채팅으로 통합, 하단 3개 카드 삭제): 문장을 쓰면 이력 등록 화면이 채워지고, "1F-9 인젝션 록킹 어떻게 했어?"처럼 물으면 등록된 이력에서 지난 조치와 결과를 찾아 보여 줌 (AI 아님, 시트 이력 기준)','업데이트 안내에 "읽고 확인했습니다" 체크 후 닫기 (이렇게 써요 안내문)']},
  {v:'v96',d:'2026-12-09',items:['달력: 며칠에 걸친 일정(예: 7~11일)을 하루씩 따로 보여 주지 않고 막대 하나로 이어서 표시 (월·주 보기, 주가 바뀌면 ◀ ▶ 표시, 막대를 누르면 오른쪽에 전체 제목)','다가오는 일정: 연속된 여러 날 일정은 기간 한 줄로 묶어 표시 (예: 12/7(월)~12/11(금))','폰 홈 "오늘 · 내일": 긴 일정·할 일 제목이 카드 밖으로 넘쳐 화면이 옆으로 밀리던 문제 수정 (한 줄로 …, 누르면 전체 제목)','설비 이력 수정: 수정을 누르면 가운데 팝업 창으로 열림 (항목이 많아도 창 안에서 스크롤, 저장·닫기 버튼은 아래에 고정). 목록의 짧은 스크롤 상자 안에서 수정하던 불편 해소']},
  {v:'v95',d:'2026-12-03',items:['설비 이력 수정: 발생 일시, 설비, 부위(대·중·소분류), 고장 현상, 원인 분류, 조치 유형, 칠러 알람, 발견 경로도 고칠 수 있음 (서버 v28 필요)','설비를 바꾸거나 조치 유형을 바꾸면 그 이력에 연결된 부품 사용 기록의 설비·조치 표기도 함께 바뀜','마스터 계정: 업데이트 팝업 대신 앱을 열 때 새 개선의견을 알려 주고, 설정에서 개선의견·진단의견을 확인 처리할 수 있음']},
  {v:'v94',d:'2026-12-01',items:['설비 이력 등록: 작업자 선택을 조치 시간 입력 단계로 옮김 (마지막 확인 화면에는 작업자 한 줄 요약, 누르면 고칠 수 있음), 공무 작업 등록에도 작업자 선택 추가','작업자 칩이 바로 뜨도록 계정 목록을 로그인 직후 미리 받아 저장해 둠']},
@@ -12499,7 +12499,7 @@ const UPDATE_POP={v:'v97',must:true,items:[
  {tag:'신규',title:'이력은 이렇게 써 주세요 (꼭 읽어 주세요)',sub:'팀원 안내 · 3가지 규칙',hl:'설비 이력 › 등록',img:'',alt:'',
   lines:['① 순서는 “설비 → 증상 → 한 일”입니다. 예) 1F-9 인젝션 록킹 센서 교체','② 한 기록에는 작업 하나만 적습니다. 자재 목록은 조치 내용에 길게 쓰지 말고 “사용 부품(자재)” 칸에 넣어 주세요. 공무는 문장을 “공무”로 시작하세요.','③ 고압호스는 “고압호스(2SN)” 하나로 씁니다. 부품 이름은 품목 시트에 있는 이름대로 써 주세요.','좋은 예: “2F-3 믹싱헤드 인젝션 록킹, 인젝션 센서 교체” / 아쉬운 예: “센서 교체함”(어느 설비·무슨 증상인지 알 수 없음)','칩으로 고르는 기존 방식도 그대로 쓸 수 있습니다. 어느 쪽이든 편한 방식으로 쓰시면 됩니다.']},
  {tag:'신규',title:'문장으로 채우기',sub:'쓰면 칸이 채워져요',hl:'설비 이력 › 등록',img:'updates/v97-sent',alt:'설비 이력 등록 첫 화면의 문장으로 채우기 칸',
-  lines:['첫 화면의 “문장으로 채우기”에 한 줄을 쓰고 [채우기]를 누르면 설비·부위·현상·조치가 채워지고 마지막 확인 화면으로 갑니다.','부위는 증상이 나타난 곳이고, 교체한 부품은 “사용 부품” 칸에 따로 담깁니다(재고 차감 없음).','설비는 1F-9 같은 호기와 프레스·칠러 이름(띄어쓰기·“프레스” 생략 가능)을, 날짜는 “어제”·“12/15”를 알아봅니다. 날짜를 안 쓰면 지금 시각으로 저장됩니다.','못 알아본 칸은 해당 단계에서 직접 고르시면 됩니다. 마지막 확인 화면에서 모든 칸을 고칠 수 있습니다.']},
+  lines:['시범 운영 기간(약 3주)에는 “설비 고장현상: … 원인: … 조치: …”처럼 라벨을 붙여 쓰는 방식을 권장합니다. 원인은 원인 내용 칸에, 조치는 조치 내용 칸에, 고장현상과 대책은 메모에 글자 그대로 들어가고, 칩은 추측해서 고르지 않습니다. 부위와 조치 유형 칩만 직접 고르세요(맞는 게 없으면 “기타”). 비워 둔 칩은 나중에 Claude와 함께 정리합니다.','조치 유형에 “프로그램·설정 수정/복구” 칩이 추가되었습니다.','라벨 없이 “1F-9 인젝션 록킹 센서 교체”처럼 쓰면 이전처럼 첫 화면의 “문장으로 채우기”에서 설비·부위·현상·조치가 채워지고 마지막 확인 화면으로 갑니다. 설비·부위·현상·조치가 채워지고 마지막 확인 화면으로 갑니다.','부위는 증상이 나타난 곳이고, 교체한 부품은 “사용 부품” 칸에 따로 담깁니다(재고 차감 없음).','설비는 1F-9 같은 호기와 프레스·칠러 이름(띄어쓰기·“프레스” 생략 가능)을, 날짜는 “어제”·“12/15”를 알아봅니다. 날짜를 안 쓰면 지금 시각으로 저장됩니다.','못 알아본 칸은 해당 단계에서 직접 고르시면 됩니다. 마지막 확인 화면에서 모든 칸을 고칠 수 있습니다.']},
  {tag:'신규',title:'홈 EMQ 어시스턴트',sub:'쓰면 등록, 물으면 찾고, 검색도 한 곳에서',hl:'홈 › EMQ 어시스턴트',img:'updates/v97-home',alt:'홈 화면 EMQ 어시스턴트가 지난 조치를 보여주는 모습',
   lines:['PC는 홈 왼쪽에 긴 채팅창, 오른쪽에 카드 상자(칸 수는 화면 크기에 맞게 자동, 카드가 많아지면 상자 안에서 스크롤)가 있습니다. 폰은 카드는 그대로 두고 오른쪽 아래 둥근 EMQ 버튼을 누르면 채팅이 올라옵니다.','상단 검색창은 홈에서 없어지고 채팅 입력창으로 합쳐졌습니다. 에러코드·부품·MSDS 검색, 질문, 이력 등록을 모두 여기에 입력하세요.','“1F-9 인젝션 록킹 센서 교체”처럼 쓰면 이력 등록 화면이 채워집니다. 프레스 설비명과 “어제”·“12/15” 날짜도 알아봅니다.','“1F-9 인젝션 록킹 어떻게 했어?”처럼 물으면 등록된 이력에서 지난 조치와 결과를 찾아 보여 줍니다. [원본]을 누르면 해당 이력으로 이동합니다.','AI 추정이 아니라 시트에 등록된 이력만 규칙으로 찾은 결과입니다. 칩으로 입력하려면 채팅 위쪽의 “직접 입력”을 누르세요.']},
  {tag:'신규',title:'증상 이슈와 조치 결과',sub:'같은 증상의 조치를 이어서 봐요',hl:'설비 이력 › 증상 이슈',img:'updates/v97-issue',alt:'증상 이슈 화면: 시도한 조치 순서와 결과',
@@ -12691,10 +12691,11 @@ const PHEN_KW=[
   [/막힘|막혀|고착|록킹|락킹|걸림|걸려|잠김|굳/,'막힘·고착'],[/파손|마모|변형|찢|깨짐|균열|부러/,'파손·마모·변형'],[/접촉\s?불량|단선|끊어|끊김/,'접촉 불량·단선'],
   [/품질\s?불량|이중\s?경도|미성형|기포|성형\s?불량/,'제품 품질 불량'],[/정기\s?(교체|점검)|예방\s?(교체|점검)/,'정기 교체 점검']
 ];
-const ACT_KW=[[/교체|바꿈|바꿨|갈았|신품/,'교체'],[/수리|용접|보수|땜/,'수리'],[/청소|세척|닦|제거/,'청소'],[/조정|교정|세팅|셋팅|튜닝/,'조정·교정'],[/보충|주입|충전|보급/,'보충'],[/재체결|조임|체결|조여/,'재체결'],[/점검|확인/,'점검만']];
+const ACT_KW=[[/프로그램|파라미터|설정값|백업|복원/,'프로그램·설정 수정/복구'],[/교체|바꿈|바꿨|갈았|신품/,'교체'],[/수리|용접|보수|땜/,'수리'],[/청소|세척|닦|제거/,'청소'],[/조정|교정|세팅|셋팅|튜닝/,'조정·교정'],[/보충|주입|충전|보급/,'보충'],[/재체결|조임|체결|조여/,'재체결'],[/점검|확인/,'점검만']];
 const RES_LIST=['해소','임시 복구','미해결'];
 const hx97=s=>String(s==null?'':s);
 function sugIssue(W){
+  if(W.struct)return '';
   const txt=hx97(W.actText)+' '+W.ph.join(' ')+' '+pstr(W.p);
   for(let i=0;i<SYM_DICT.length;i++)if(SYM_DICT[i][1].test(txt))return SYM_DICT[i][0];
   const ph=W.ph.find(x=>x!=='정기 교체 점검'&&x!=='제품 품질 불량');
@@ -12765,8 +12766,22 @@ function dateOf97(text){
 /* 문장으로 채우기 */
 function sentCard(W){
   return '<div class="hc-card" style="margin-bottom:12px"><h3>문장으로 채우기 <small class="hc-muted">선택</small></h3>'
-    +'<div style="display:flex;gap:6px"><input id="hcSent" class="hc-in" maxlength="300" placeholder="예: 1F-9 인젝션 록킹 센서 교체" value="'+A(W.sent)+'" aria-label="문장 입력"><button type="button" class="hc-btn sm" data-x97="fill" style="flex:none">채우기</button></div>'
-    +'<div class="hc-hint" style="margin-top:6px">설비 → 증상 → 한 일 순서로 쓰면 아래 칸이 채워집니다. 공무는 “공무”로 시작하세요. 틀리게 채워지면 마지막 확인 화면에서 고칠 수 있습니다. <button type="button" class="hc-btn ghost sm" data-x97="guide" style="margin-left:4px">이렇게 써요</button></div></div>';
+    +'<div style="display:flex;gap:6px"><textarea id="hcSent" class="hc-in" rows="3" maxlength="600" placeholder="예) 1F-9 고장현상: 인젝션 록킹 / 원인: 센서 불량 / 조치: 센서 교체" aria-label="문장 입력">'+E(W.sent)+'</textarea><button type="button" class="hc-btn sm" data-x97="fill" style="flex:none">채우기</button></div>'
+    +'<div class="hc-hint" style="margin-top:6px">“고장현상: … 원인: … 조치: …”로 쓰면 글이 그대로 원인 내용·조치 내용 칸에 들어갑니다(칩은 나중에 정리). 설비 → 증상 → 한 일 순서로만 써도 됩니다. 공무는 “공무”로 시작하세요. 틀리게 채워지면 마지막 확인 화면에서 고칠 수 있습니다. <button type="button" class="hc-btn ghost sm" data-x97="guide" style="margin-left:4px">이렇게 써요</button></div></div>';
+}
+function parse97(txt,ef){
+  const re=/(고장\s*현상|현상|증상|원인|조치\s*내용|조치|대책)\s*[:：]/g,ms=[];let m;
+  while((m=re.exec(txt)))ms.push({k:m[1].replace(/\s+/g,''),i:m.index,e:re.lastIndex});
+  if(!ms.some(x=>/원인|조치|대책|고장현상|증상/.test(x.k)))return null;
+  const cl=t=>String(t||'').replace(/^[\s,，·\-:：/]+|[\s,，·\-:：/]+$/g,'').trim();
+  let head=txt.slice(0,ms[0].i);
+  if(ef&&ef.raw)head=head.replace(ef.raw,' ');
+  head=dateOf97(head).rest;
+  const o={sym:cl(head),cause:'',act:'',plan:''};
+  ms.forEach((x,j)=>{const v=cl(txt.slice(x.e,j+1<ms.length?ms[j+1].i:txt.length));
+    if(/현상|증상/.test(x.k))o.sym=(o.sym?o.sym+' ':'')+v;
+    else if(x.k==='원인')o.cause=v;else if(/^조치/.test(x.k))o.act=v;else o.plan=v;});
+  return o;
 }
 async function sentFill(){
   const W0=HC.W,txt=hx97(W0.sent).replace(/\s+/g,' ').trim();if(!txt){toast('문장을 입력하세요.');return;}
@@ -12778,7 +12793,20 @@ async function sentFill(){
   }
   if(!pressNames().length&&!HC.xtabsOk&&/[가-힣]/.test(txt)){try{await loadXtabs();}catch(e){}}
   const ef=eqFind97(txt),eq=ef.eq,dt=dateOf97(ef.raw?txt.replace(ef.raw,' '):txt);
+  const st=parse97(txt,ef);
   newW();const W=HC.W;W.sent=txt;W.via='문장';
+  if(st){
+    /* 라벨 입력(고장현상/원인/조치): 글자를 그대로 옮기기만 하고 칩·증상 후보는 추측하지 않는다 */
+    W.struct=true;
+    if(eq){W.g=gOf(eq);W.eq=eq;W.fo=(W.g==='1층'||W.g==='2층');if(W.g==='프레스')W.pg=pressGrpOfName(eq);}
+    if(dt.date){const n=new Date(),hh=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);W.occ=dt.date+'T'+hh;}
+    W.causeText=st.cause.slice(0,200);W.actText=st.act;
+    W.memo=((st.sym?'고장현상: '+st.sym:'')+(st.plan?'\n대책: '+st.plan:'')).trim().slice(0,300);
+    const got=[];if(st.sym)got.push('고장현상(메모)');if(st.cause)got.push('원인 내용');if(st.act)got.push('조치 내용');if(st.plan)got.push('대책(메모)');
+    W.sentNote='문장에서 옮겨 적은 항목: '+(got.join(' · ')||'없음')+(eq?' · 설비 '+eq:'')+'. 부위와 조치 유형 칩은 직접 골라 주세요. 맞는 게 없으면 “기타”를 고르면 됩니다. 칩은 나중에 정리됩니다.';
+    W.step=!W.eq?1:!W.p[0]?2:!W.act?4:5;
+    refreshHist();window.scrollTo(0,0);return;
+  }
   if(eq){W.g=gOf(eq);W.eq=eq;W.fo=(W.g==='1층'||W.g==='2층');if(W.g==='프레스')W.pg=pressGrpOfName(eq);note.push('설비 '+eq);}
   if(dt.date){const n=new Date(),hh=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);W.occ=dt.date+'T'+hh;note.push('날짜 '+dt.date);}
   const body=dt.rest.trim();
@@ -12821,7 +12849,7 @@ stepBody=function(){
 };
 /* 문장으로 채운 뒤 단계를 직접 고치면 입력 방식을 '문장+칩'으로 기록 */
 const _go97=go;
-go=function(n){const W=HC.W;if(W&&W.sent&&W.via==='문장'&&n<5)W.via='문장+칩';_go97(n);};
+go=function(n){const W=HC.W;if(W&&W.struct&&n===3)n=(W.step>3?2:4);if(W&&W.sent&&W.via==='문장'&&n<5)W.via='문장+칩';_go97(n);};
 document.addEventListener('click',function(e){
   const b=e.target.closest&&e.target.closest('[data-x97]');if(!b)return;
   if(b.dataset.x97==='guide'){e.stopPropagation();if(typeof clPop==='function')clPop();return;}
@@ -12842,7 +12870,7 @@ document.addEventListener('input',function(e){
   if(t.id==='hcSent')HC.W.sent=t.value;
   if(t.id==='hcIssue'){HC.W.issue=t.value.trim();HC.W.issueTouched=true;}
 },true);
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='hcSent'&&HC.W){e.preventDefault();HC.W.sent=e.target.value;sentFill();}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&e.target&&e.target.id==='hcSent'&&HC.W){e.preventDefault();HC.W.sent=e.target.value;sentFill();}},true);
 /* 이슈 연결·분리 (이미 저장된 이력) */
 async function issueSet(ids,name){
   if(!needWho())return;
@@ -12950,8 +12978,9 @@ async function chSubmit(text){
   if(!pressNames().length&&!HC.xtabsOk){try{await loadXtabs();}catch(e){}}
   let h='';
   try{
-    const isQ=/[?？]\s*$|뭐야|뭔지|알려|사양|스펙|얼마|어떻게|어떤\s?조치|뭐\s?(했|해|였)|무엇|언제|몇\s?(번|건)|원인이|전에|이전에|조치\s?내역|이력\s?(보여|알려)/.test(text);
-    const reg=!isQ&&(/^공무/.test(text)||eqOf97(text).eq||ACT_KW.some(a=>a[0].test(text)&&SYM_DICT.concat(PHEN_KW).some(b=>b[0].test(text))));
+    const stx=/(고장\s*현상|원인|조치|대책)\s*[:：]/.test(text);
+    const isQ=!stx&&/[?？]\s*$|뭐야|뭔지|알려|사양|스펙|얼마|어떻게|어떤\s?조치|뭐\s?(했|해|였)|무엇|언제|몇\s?(번|건)|원인이|전에|이전에|조치\s?내역|이력\s?(보여|알려)/.test(text);
+    const reg=!isQ&&(stx||/^공무/.test(text)||eqOf97(text).eq||ACT_KW.some(a=>a[0].test(text)&&SYM_DICT.concat(PHEN_KW).some(b=>b[0].test(text))));
     if(isQ){const a=await chAnswer(text);if(a)h=a;else{try{await askSubmit(text);h='일반 질문 답변은 아래에 표시했습니다.';}catch(e2){h='답을 찾지 못했습니다. 예) “1F-9 인젝션 록킹 어떻게 했어?”';}}}
     else if(reg){
       if(!lvOk(2))h='이력 등록 권한이 없는 계정입니다.';
@@ -13334,7 +13363,7 @@ function autoTitle(o){
   const eq=o.eq?eqD(o.eq):(o.eqx||''),leaf=actLeaf(o.part);
   return [eq,leaf,o.act].filter(Boolean).join(' ').trim();
 }
-const ACT_KEYS=[['교체',/교체|교환|바꿈/],['수리',/수리|보수/],['청소',/청소|세척|세정/],['조정·교정',/조정|교정|세팅|셋팅/],['보충',/보충|주입|충전/],['재체결',/재체결|조임|체결/],['점검만',/점검|확인|조사/]];
+const ACT_KEYS=[['프로그램·설정 수정/복구',/프로그램|파라미터|설정값/],['교체',/교체|교환|바꿈/],['수리',/수리|보수/],['청소',/청소|세척|세정/],['조정·교정',/조정|교정|세팅|셋팅/],['보충',/보충|주입|충전/],['재체결',/재체결|조임|체결/],['점검만',/점검|확인|조사/]];
 /* 입력한 제목에서 설비·작업·부위를 찾아 비어 있는 칸만 채움. 반환: {eqAmb:[후보]} */
 function k79Detect(o,title){
   const out={eqAmb:[]};
