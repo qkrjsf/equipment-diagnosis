@@ -98,7 +98,7 @@ body[data-lv="1"] [data-ed],body[data-lv="1"] [data-cx],body[data-lv="1"] [data-
   .ptabs{gap:0}
 }
 @media (min-width:1100px){
-  :root{--sbw:248px}
+  :root{--sbw:248px;--bg:var(--page);--radius:var(--pc-ctl);--m-card:var(--pc-card);--m-ctl:var(--pc-ctl);--m-btn:var(--pc-ctl);--m-tag:999px;--m-line:transparent;--m-bar:var(--page);--m-in:var(--surface)}
   body:has(#panel-home.active){background:var(--page)}
   body:has(#panel-home.active) .app{max-width:none;padding:16px 20px 32px}
 }
@@ -135,24 +135,24 @@ body.update-ready .dr-item[data-p="settings"] .udot{display:inline-block}
 .dr-scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .2s;z-index:200}
 .dr{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);background:var(--surface);z-index:210;display:flex;flex-direction:column;color:var(--ink);transform:translateX(-104%);transition:transform .22s ease,box-shadow .22s;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body.dr-open .dr-scrim{opacity:1;pointer-events:auto}
-.dr-head{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line);flex:none}
+.dr-head{display:flex;align-items:center;gap:10px;padding:18px 14px 8px 20px;flex:none}
 .dr-head b{font-size:16px;letter-spacing:.02em;display:block;line-height:1.1}
 .dr-x{margin-left:auto;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.dr-body{flex:1;overflow-y:auto;padding:8px 10px 14px}
+.dr-body{flex:1;overflow-y:auto;padding:4px 4px 24px 10px;-webkit-mask-image:linear-gradient(to top,transparent,var(--ink) 24px);mask-image:linear-gradient(to top,transparent,var(--ink) 24px)}
 .dr-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);padding:12px 10px 4px}
 .dr-label i{font-style:normal;font-size:10px;letter-spacing:0;background:var(--main-tint);color:var(--main);padding:1px 7px;border-radius:999px}
 .dr-label i.g{background:var(--main-tint);color:var(--muted)}
 .dr-item{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 10px;border:0;background:transparent;border-radius:12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
-.dr-item svg{flex:none;color:var(--muted)}
+.dr-item>svg{flex:none;color:var(--muted)}
 .dr-item .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr-item:hover{background:var(--main-tint)}
-.dr-item[aria-current="page"]{background:var(--main-tint);color:var(--main);font-weight:600}
-.dr-item[aria-current="page"] svg{color:var(--main)}
+.dr-item:hover{background:var(--fill)}
+.dr-item[aria-current="page"]{background:var(--surface);color:var(--main);font-weight:600}
+.dr-item[aria-current="page"]>svg{color:var(--main)}
 .dr-item.soon{color:var(--muted);cursor:default}
 .dr-item.soon:hover{background:transparent}
 .dr-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--main-tint);color:var(--muted)}
-.dr-foot{flex:none;border-top:1px solid var(--line);padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
-.dr-me{margin:10px 14px 4px;padding:10px 12px;border-radius:10px;background:var(--main-tint);font-size:13.5px;line-height:1.4}
+.dr-foot{flex:none;padding:8px 20px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
+.dr-me{padding:4px 10px 12px;font-size:13.5px;line-height:1.4}
 .dr-me b{display:block;font-size:15px}
 .tb-back{display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 14px 0 8px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer;flex:0 0 auto}
 .tb-back[hidden]{display:none}
@@ -164,14 +164,16 @@ body.dr-open .dr-scrim{opacity:1;pointer-events:auto}
 .dr-edit:hover{background:var(--main-tint)}
 .dr-hint{margin:2px 10px 6px;font-size:12px;color:var(--muted);line-height:1.5}
 .dr-gl{width:100%;border:0;background:transparent;font-family:inherit;cursor:pointer;text-align:left;border-radius:10px}
-.dr-gl:hover{background:var(--main-tint)}
+.dr-gl:hover{background:var(--fill)}
 .dr-gl>span{flex:1;min-width:0}
-.dr-n{font-weight:600;letter-spacing:0;color:var(--muted);background:var(--main-tint);border-radius:999px;padding:0 7px;font-size:11.5px}
+.dr-n{font-weight:600;letter-spacing:0;color:var(--muted);background:var(--fill);border-radius:999px;padding:0 7px;font-size:11.5px}
 .dr-chev{flex:none;color:var(--muted);transition:transform .15s}
 .dr-gl[aria-expanded="false"] .dr-chev{transform:rotate(-90deg)}
 .dr-star.on{color:var(--star)}
 .dr-star:hover{background:var(--main-tint)}
-.dr-favi svg{color:var(--star)}
+.dr-favi>svg,.dr-mark{color:var(--star)}
+.dr-mark{display:grid;flex:none}
+.dr-mark svg{width:13px;height:13px}
 .qi .gs-h{color:var(--main)}
 .qi-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line-2);background:var(--surface2);border-radius:10px;padding:10px 12px;margin:0 0 6px;font:inherit;cursor:pointer;color:var(--ink)}
 .qi-item:hover{background:var(--main-tint)}
@@ -195,12 +197,12 @@ body:has(#panel-home.active) .topbar{display:none}
 .dr-head small{display:block;font-size:10px;color:var(--muted);letter-spacing:.08em}
 .qi-b small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (min-width:1100px){
-  :root{--bg:var(--page);--radius:var(--pc-ctl);--m-card:var(--pc-card);--m-ctl:var(--pc-ctl);--m-btn:var(--pc-ctl);--m-tag:999px;--m-line:transparent;--m-bar:var(--page);--m-in:var(--surface)}
-  .dr{width:var(--sbw);border-right:0;z-index:50;transform:none;box-shadow:none}
+  .dr{width:var(--sbw);background:var(--page);z-index:50;transform:none;box-shadow:none}
   .content,.dr{zoom:var(--z,1)}
-  .dr-body{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+  .dr-body{overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:transparent transparent}
+  .dr-body:hover{scrollbar-color:var(--line-2) transparent}
   .dr-item{min-height:34px}
-  .dr-item,.dr-me,.dr-gl,.dr-edit,.dr-row .dr-star,.dr-n,.dr-tag{border-radius:var(--radius)}
+  .dr-item,.dr-gl,.dr-edit,.dr-row .dr-star,.dr-n,.dr-tag{border-radius:var(--radius)}
   .dr-row .dr-star{height:34px}
   .dr-label{font-size:12.5px}
   .dr-foot{font-size:12px}
@@ -596,11 +598,10 @@ button.kpi:hover,button.kpi:focus-visible{background:var(--surface2);outline:non
   .chat97 .hm-sh{align-items:baseline;margin-bottom:8px}
   .chat97 .hm-sh h3{font-size:17px}
   .chat97 .hm-more{padding:4px 0;font-size:13.5px}
-  .chat97 .ask-row{order:1}
   .chat97 .ch-log{order:2;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:420px;margin:10px 0 14px;scroll-behavior:smooth}
   .chat97 .ch-ask,.chat97 .ch-gs{order:3}
   .chat97 .ch-quick{order:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .chat97 .ask-row{gap:4px;padding:4px;border-radius:var(--m-tag,999px);background:var(--page)}
+  .chat97 .ask-row{order:1;gap:4px;padding:4px;border-radius:var(--m-tag,999px);background:var(--page)}
   .chat97 .ask-row:focus-within{box-shadow:0 0 0 2px var(--main)}
   .chat97 .ask-row input{min-height:42px;padding:0 8px 0 16px;font-size:15px;border:0;background:none;outline:0}
   .chat97 .ask-row button{min-height:42px;padding:0 20px;font-size:14px;border-radius:var(--m-tag,999px)}
@@ -786,6 +787,8 @@ button.kpi:hover,button.kpi:focus-visible{background:var(--surface2);outline:non
 .hc-btn.ghost{background:var(--surface);color:var(--main)}
 .hc-btn.sm{white-space:nowrap;min-height:34px;font-size:13px;padding:0 12px}
 .hc-btn.bad{background:var(--surface);border-color:var(--danger);color:var(--danger)}
+.hc-btn.soft{background:var(--fill);border-color:var(--fill);color:var(--ink)}
+.hc-btn.danger{background:var(--danger);border-color:var(--danger);color:var(--on-main)}
 .hc-btn[disabled]{opacity:.4;cursor:default}
 .hc-nx{width:100%;min-height:54px;margin-top:14px;font-size:16px}
 .hc-in{width:100%;border:1px solid var(--line-2);border-radius:var(--m-ctl,var(--radius));padding:10px 12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
@@ -2021,8 +2024,6 @@ label.hx-chk{align-items:center}
 .us-flt button.nd{border-color:var(--warn-fill);background:var(--warn-tint);color:var(--warn);font-weight:700}
 .hx-pop.nd-pop{max-width:420px;width:calc(100% - 24px);max-height:70vh;overflow:auto}
 .hx-col .hc-btn.ghost{background:var(--surface);color:var(--main)}
-.emq-ask-f .hc-btn.ghost{border-color:var(--fill);background:var(--fill);color:var(--ink)}
-.emq-ask-f .hc-btn.bad{background:var(--danger);color:var(--on-main)}
 .hx select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:var(--m-ctl,10px);padding:0 10px;background:var(--surface);font:inherit;font-size:15px;color:var(--ink);margin-bottom:6px}
 .hx-d{border:1px solid var(--line);border-radius:12px;padding:2px 12px 12px;margin-top:12px;background:var(--surface2)}
 .hx-d>summary{cursor:pointer;font-weight:600;font-size:14px;padding:10px 0;min-height:24px}
@@ -2341,7 +2342,7 @@ window.emqAsk=function(title,html,okLabel,noLabel,o){
     const from=document.activeElement,at=performance.now(),ov=document.createElement('div');ov.className='emq-ask';ov.setAttribute('role',o.input?'dialog':'alertdialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','emqAskH');ov.setAttribute('aria-describedby','emqAskT');
     ov.innerHTML='<div class="emq-ask-b"><h3 id="emqAskH">'+title+'</h3><div class="emq-ask-t" id="emqAskT">'+(html||'')+'</div>'
       +(o.input?'<input class="emq-ask-i" type="text" inputmode="numeric" maxlength="8" autocomplete="off" aria-labelledby="emqAskH" placeholder="'+(o.input.ph||'')+'"><div class="emq-ask-e" role="alert"></div>':'')
-      +'<div class="emq-ask-f">'+(o.one?'':'<button type="button" class="hc-btn ghost" data-a="0">'+(noLabel||(en?'Cancel':'취소'))+'</button>')+'<button type="button" class="hc-btn'+(o.bad?' bad':'')+'" data-a="1">'+(okLabel||(en?'Save anyway':'그래도 저장'))+'</button></div></div>';
+      +'<div class="emq-ask-f">'+(o.one?'':'<button type="button" class="hc-btn soft" data-a="0">'+(noLabel||(en?'Cancel':'취소'))+'</button>')+'<button type="button" class="hc-btn'+(o.bad?' danger':'')+'" data-a="1">'+(okLabel||(en?'Save anyway':'그래도 저장'))+'</button></div></div>';
     const inp=ov.querySelector('input');let end=false;
     const done=v=>{
       if(end)return;
@@ -2533,7 +2534,7 @@ start();
     <div class="tab nv" data-tab="hist" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>이력</span></div>
     <div class="tab nv main" data-tab="sched" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>일정</span></div>
     <div class="tab nv" data-tab="more" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span data-i18n="tabMore">더보기</span><i class="dot"></i></div>
-    <div class="sb-foot"><span id="verLabel">v103</span></div>
+    <div class="sb-foot"><span id="verLabel">v104</span></div>
   </nav>
 
   <div class="content">
@@ -2777,7 +2778,7 @@ start();
       <section class="card wide">
         <h3 data-i18n="setAppH">앱 정보</h3>
         <div class="set-row" style="align-items:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v103</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v104</span>
           <button id="updateBtn" class="update-btn" disabled title="업데이트 확인 중...">↻ 확인 중</button>
         </div>
       </section>
@@ -9973,12 +9974,12 @@ init();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js?v=v103', { updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('service-worker.js?v=v104', { updateViaCache: 'none' }).catch(() => {});
   });
 }
 
 const updateBtn = document.getElementById('updateBtn');
-const PAGE_CACHE = 'sulbi-jindan-v103';
+const PAGE_CACHE = 'sulbi-jindan-v104';
 
 function getActiveVersion(){
   return new Promise((resolve) => {
@@ -10909,7 +10910,7 @@ function buildDrawer(){
   if(DR.edit)fb+='<p class="dr-hint">'+PP('별을 눌러 자주 쓰는 메뉴를 고르세요. (최대 '+FAV_MAX+'개)','Tap a star to pin menus. (max '+FAV_MAX+')')+'</p>';
   if(favs.length)favs.forEach(id=>{const m=all[id];fb+='<div class="dr-row"><button type="button" class="dr-item dr-favi" data-pf="'+m.id+'">'+ic(m.i)+'<span class="t">'+m.t+'</span></button></div>';});
   else fb+='<p class="dr-hint">'+PP('아직 없습니다. 편집을 눌러 추가하세요.','None yet. Tap Edit to add.')+'</p>';
-  const row=m=>'<div class="dr-row"><button type="button" class="dr-item'+(m.soon?' soon':'')+'" '+(m.soon?'aria-disabled="true"':'data-p="'+m.id+'"')+'>'+ic(m.i)+'<span class="t">'+m.t+'</span>'+(m.soon?'<span class="dr-tag">'+PP('예정','Soon')+'</span>':'')+(m.id==='settings'?'<span class="udot"></span>':'')+'</button>'
+  const row=m=>'<div class="dr-row"><button type="button" class="dr-item'+(m.soon?' soon':'')+'" '+(m.soon?'aria-disabled="true"':'data-p="'+m.id+'"')+'>'+ic(m.i)+'<span class="t">'+m.t+'</span>'+(m.soon?'<span class="dr-tag">'+PP('예정','Soon')+'</span>':'')+(!DR.edit&&favs.indexOf(m.id)>=0?'<span class="dr-mark" role="img" aria-label="'+PP('즐겨찾기','Favorite')+'">'+drStar(true)+'</span>':'')+(m.id==='settings'?'<span class="udot"></span>':'')+'</button>'
     +(DR.edit&&!m.soon&&m.id!=='home'?'<button type="button" class="dr-star'+(favs.indexOf(m.id)>=0?' on':'')+'" data-fav="'+m.id+'" aria-pressed="'+(favs.indexOf(m.id)>=0)+'" aria-label="'+PP('즐겨찾기','Favorite')+' '+E(m.t)+'">'+drStar(favs.indexOf(m.id)>=0)+'</button>':'')+'</div>';
   def.forEach((g,k)=>{
     const its=g.items.filter(drVis);if(!its.length)return;
@@ -10929,7 +10930,7 @@ function setDrawer(open){
   if(open){DR.open=drGroupOf(curPanel);DR.edit=false;buildDrawer();markCur();const x=document.querySelector('.dr-x');if(x)x.focus();}else if(b&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.dr'))b.focus();
 }
 let curPanel='home';
-function markCur(){document.querySelectorAll('.dr-item[data-p],.dr-item[data-pf]').forEach(b=>{if((b.dataset.p||b.dataset.pf)===curPanel)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+function markCur(){document.querySelectorAll('.dr-item[data-p],.dr-item[data-pf]').forEach(b=>{if((b.dataset.p||b.dataset.pf)===curPanel&&!b.querySelector('.dr-mark'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
 
 /* ---------- 패널 연결 ---------- */
 function refreshHistInit(){const el=$('hcHist');if(!el||el.dataset.bound)return;el.dataset.bound='1';el.addEventListener('click',histClick);el.addEventListener('input',e=>{if(e.target.id==='hcWho')setWho(e.target.value);else if(HC.tabH==='new')wizInput(e);});el.addEventListener('change',e=>{if(e.target.id==='hcSrc'||e.target.id==='hcOcc')wizInput(e);else histChange(e);});}
@@ -13104,6 +13105,7 @@ function hxEqCard(no){
 }
 /* ===== v79 (1): 업데이트 내용 · 표기 보정 · 부위 자동 인식 ===== */
 const CHANGELOG=[
+ {v:'v104',d:'2026-12-31',items:['PC 왼쪽 메뉴를 본문과 이어지게 바꿈: 구분선을 없애고 고른 메뉴만 흰색으로 표시. 메뉴 항목과 순서는 그대로','메뉴 스크롤바는 마우스를 올렸을 때만 보임','즐겨찾기한 메뉴는 묶음 안에서 작은 별로 표시. 별은 지금처럼 즐겨찾기 옆 편집에서 고름']},
  {v:'v103',d:'2026-12-31',items:['PC 화면을 폰과 같은 모양으로 바꿈: 회색 바탕에 둥근 흰 카드. 배치와 정보는 그대로','폰 일정: 날짜를 누르면 달력은 그대로 있고 그날 일정이 아래에서 올라옴. 제목을 맨 위에 크게 표시','주간 점검 이행률을 이번 주·이번 달·올해 실적으로 표시. 두 달에 걸친 주는 목요일이 든 달로 셈. 1월에는 지난해 실적도 함께 표시','홈의 미점검 숫자를 주간 점검 기준으로 맞춤. 쉬는 설비(2F-4)는 빼고 세며, 주간 점검을 등록하면 자동으로 다시 넣음. 월간·연간 점검 입력은 그대로','확인창과 안내창, 입력창을 앱과 같은 모양으로 바꿈','해가 바뀌면 지난해 12월 점검 기록과 B·C 판정이 홈에서 빠지던 문제 수정','점검을 저장한 뒤 홈으로 갈 때 입력한 내용이 사라진다고 묻던 문제 수정']},
  {v:'v102',d:'2026-12-31',items:['폰 홈 화면을 새로 만듦: 확인할 것, 빠른 버튼 4개, 입력창, 오늘 할 일·일정·미점검, 최근 이력을 한 화면에. 숫자를 누르면 목록이 아래에서 올라옴','폰 화면 아래에 메뉴 5개(홈, 진단, 이력, 일정, 더보기) 추가. 왼쪽 메뉴는 "더보기"로 옮김. 글을 입력하는 동안과 점검 저장 화면에서는 숨김','폰의 다른 화면도 같은 바탕색과 카드·버튼 모양으로 맞춤. PC 모양은 그대로','EMQ 어시스턴트: 질문의 답을 규칙으로 못 찾으면 AI가 우리 이력을 근거로 답함. 근거 이력을 함께 보여 줌(서버 v32 필요)','설정을 한곳에 모음: 계정, 홈, 화면, 문장 다듬기, 정보. 내 계정 메뉴는 설정 > 계정으로 옮김','설정 > 홈에서 빠른 버튼 4개를 고를 수 있음. 메뉴의 즐겨찾기와 따로 저장됨','설정 > 화면에서 글자 크기를 보통과 크게 중에서 고름. 예전에 바꿔 둔 글자 크기와 언어는 기본값으로 돌아감','PIN을 바꾸면 다른 기기는 모두 로그아웃. "다른 기기 모두 로그아웃" 버튼 추가(서버 v32 필요)','로그인 유지: PC 24시간, 폰 90일','홈의 미점검 수가 점검 화면을 한 번도 열지 않은 기기에서 다르게 나오던 문제 수정','다시 로그인한 뒤 이전 요청이 늦게 실패하면 로그인이 풀리던 문제 수정']},
  {v:'v101',d:'2026-12-31',items:['설비 이력 등록을 눌러서 하는 방식으로 바꿈: 설비 → 부위 → 현상 → 조치 → 결과 순서로 누르고, 결과를 누르면 바로 저장. 글을 적지 않아도 등록됨','같은 설비에서 지난 고장이 또 나면 "지난 고장과 같으면"에서 한 번에 고름. 부위·현상·조치가 이전 이력대로 채워짐','고장 부위에 맞는 현상만 표시(예: PLC에는 누유가 나오지 않음). 나머지는 "다른 현상"에 있음. 펌프에 "유량 이상" 추가','저장한 뒤에 걸린 시간, 같이 작업한 사람, 원인을 눌러서 추가. 모르면 비워 두어도 됨','되돌리기 추가. 본인이 오늘 등록한 이력은 작업자도 되돌리고 고칠 수 있음(서버 v31 필요). 사용 부품이 적힌 이력은 되돌릴 수 없음','설비 여러 대를 함께 골라 등록(설비마다 이력 1건씩 저장). 2공장 1호기·3호기 추가','부위 검색 추가. 목록에 없는 부위는 바로 추가할 수 있고, 저장하면 모두의 목록에 나옴','부위 이름 정리: 고압호스·유압호스를 "고압호스(2SN)"로, 파워서플라이와 PLC를 따로 구분, 액츄에이터(자동밸브)·릴리프밸브(차징)·압력센서 등 추가. 예전 이력도 새 이름으로 이어서 보이고 시트 값은 그대로','고장이 아닌 작업은 "개선·설정 변경"과 "정기 교체·점검"으로 등록. 고장 횟수와 고장 간격 통계에 넣지 않음','고장 현상 "누유·누수"를 "누유·누수·에어 누설"로 넓힘. 예전 이력도 같은 항목으로 집계','발생 날짜는 최근 7일과 달력에서 누르고 시각은 시간표에서 누름. 시각을 모르면 비워 둠','문장으로 적기는 등록 화면 맨 아래로 옮김. 라벨 없이 평소처럼 써도 증상·원인·조치로 나눠 담음. "2F-3호기"처럼 "호기"를 붙여 써도 조치 내용에 섞이지 않음','이력 수정 화면에 "조치 결과" 추가: 재발하거나 해소되면 결과를 바꿀 수 있음','공무 작업 종류 정리와 "설비 설치·시운전" 추가, 1F-6호기 점검표를 고압으로 변경','홈 EMQ 어시스턴트: 일부 고장 문장에서 "처리 중 오류"가 나던 문제 수정. 공무 문장에 쓴 날짜가 작업일로 들어감','PC 홈 화면(1100px 이상)을 새로 정리: 핵심 숫자 4개, 최근 설비 이력, 일정과 재고를 한눈에. 왼쪽 메뉴는 묶음을 모두 펼친 채 시작하고 접은 상태를 기억함','색을 청록으로 통일하고 주황은 주의, 빨강은 위험에만 사용. 화면 맨 아래 영문 문구 삭제']},
@@ -13444,20 +13446,22 @@ document.addEventListener('change',e=>{
 });
 
 /* ===== v90: 새 버전 첫 접속 시 '이번 업데이트' 팝업 (이미지 + 설명). 매 업데이트마다 UPDATE_POP 을 새 버전 내용으로 교체한다 ===== */
-const UPDATE_POP={v:'v103',must:false,items:[
- {tag:'개선',title:'PC 화면이 깔끔해졌어요',sub:'폰과 같은 모양',hl:'모든 화면 (PC)',img:'updates/v103-pc',alt:'둥근 흰 카드로 바뀐 PC 홈 화면',
+const UPDATE_POP={v:'v104',must:false,items:[
+ {tag:'개선',title:'PC 왼쪽 메뉴가 깔끔해졌어요',sub:'고른 메뉴만 흰색으로',hl:'왼쪽 메뉴 (PC)',img:'updates/v104-menu',alt:'본문과 이어진 PC 왼쪽 메뉴',
+  lines:['구분선을 없애고, 지금 보는 메뉴만 흰색으로 표시합니다.','즐겨찾기한 메뉴에는 작은 별이 붙습니다. 별은 즐겨찾기 옆 “편집”을 눌러 고릅니다.','메뉴 항목과 순서는 그대로입니다.']},
+ {tag:'개선',title:'PC 화면이 깔끔해졌어요',sub:'폰과 같은 모양',hl:'모든 화면 (PC)',img:'updates/v104-pc',alt:'둥근 흰 카드로 바뀐 PC 홈 화면',
   lines:['PC 화면도 폰처럼 회색 바탕에 둥근 흰 카드로 바뀌었습니다.','메뉴와 숫자, 버튼 위치는 그대로입니다.']},
- {tag:'개선',title:'날짜를 누르면 일정이 바로 보여요',sub:'달력은 그대로, 일정은 아래에서',hl:'일정 (폰)',img:'updates/v103-sched',alt:'폰 달력에서 날짜를 눌러 그날 일정이 올라온 모습',
+ {tag:'개선',title:'날짜를 누르면 일정이 바로 보여요',sub:'달력은 그대로, 일정은 아래에서',hl:'일정 (폰)',img:'updates/v104-sched',alt:'폰 달력에서 날짜를 눌러 그날 일정이 올라온 모습',
   lines:['날짜를 누르면 달력은 그대로 있고 그날 일정이 아래에서 올라옵니다.','제목이 맨 위에 크게 보입니다. 여러 건이면 누른 것만 펼쳐집니다.','PC 일정은 쓰던 방식 그대로입니다.']},
- {tag:'개선',title:'주간 점검 실적을 한눈에',sub:'이번 주, 이번 달, 올해',hl:'홈 › 주간 점검 이행률',img:'updates/v103-rate',alt:'이번 주와 이번 달, 올해의 주간 점검 이행률',
+ {tag:'개선',title:'주간 점검 실적을 한눈에',sub:'이번 주, 이번 달, 올해',hl:'홈 › 주간 점검 이행률',img:'updates/v104-rate',alt:'이번 주와 이번 달, 올해의 주간 점검 이행률',
   lines:['설비마다 매주 한 번, 항목을 모두 점검하면 완료로 셉니다.','폰은 홈의 미점검 숫자를 누르면 볼 수 있습니다.','쉬는 설비는 빼고 셉니다. 주간 점검을 등록하면 다시 들어갑니다.']},
- {tag:'개선',title:'확인창도 앱 모양으로',sub:'옛날 경고창 대신',hl:'모든 화면',img:'updates/v103-dlg',alt:'앱과 같은 모양으로 바뀐 확인창',
+ {tag:'개선',title:'확인창도 앱 모양으로',sub:'옛날 경고창 대신',hl:'모든 화면',img:'updates/v104-dlg',alt:'앱과 같은 모양으로 바뀐 확인창',
   lines:['취소하거나 삭제할 때 나오는 창이 앱과 같은 모양으로 바뀌었습니다.','버튼에 할 일이 그대로 적혀 있습니다.']},
- {tag:'신규',title:'폰 메뉴는 아래에 있어요',sub:'홈, 진단, 이력, 일정, 더보기',hl:'홈 (폰)',img:'updates/v103-more',alt:'더보기를 눌러 전체 메뉴가 나온 모습',
+ {tag:'신규',title:'폰 메뉴는 아래에 있어요',sub:'홈, 진단, 이력, 일정, 더보기',hl:'홈 (폰)',img:'updates/v104-more',alt:'더보기를 눌러 전체 메뉴가 나온 모습',
   lines:['왼쪽 메뉴에 있던 것은 “더보기”에 모두 있습니다.','홈의 오늘 숫자를 누르면 목록이 아래에서 올라옵니다.','“무엇이든 물어보세요”에 적으면 이력 등록과 질문, 검색을 할 수 있습니다.']},
- {tag:'신규',title:'이력 등록, 이제 누르기만 하세요',sub:'결과를 누르면 바로 저장',hl:'설비 이력 › 등록',img:'updates/v103-click',alt:'설비와 부위를 고른 뒤 현상을 고르는 화면',
+ {tag:'신규',title:'이력 등록, 이제 누르기만 하세요',sub:'결과를 누르면 바로 저장',hl:'설비 이력 › 등록',img:'updates/v104-click',alt:'설비와 부위를 고른 뒤 현상을 고르는 화면',
   lines:['설비, 부위, 현상, 조치를 차례로 누르고 마지막에 결과를 누르면 저장됩니다.','같은 설비의 지난 고장이 또 나면 지난 고장 카드를 누르고 결과만 고르세요.','저장 직후 “되돌리기”를 누르면 취소됩니다.']},
- {tag:'개선',title:'설정을 한곳에 모았어요',sub:'빠른 버튼, 글자 크기, 계정',hl:'설정',img:'updates/v103-set',alt:'설정에서 홈 빠른 버튼을 고르는 화면',
+ {tag:'개선',title:'설정을 한곳에 모았어요',sub:'빠른 버튼, 글자 크기, 계정',hl:'설정',img:'updates/v104-set',alt:'설정에서 홈 빠른 버튼을 고르는 화면',
   lines:['설정 › 홈에서 빠른 버튼 4개를, 설정 › 화면에서 글자 크기를 바꿀 수 있습니다.','내 계정은 설정 › 계정으로 옮겼습니다. PIN을 바꾸면 다른 기기는 모두 로그아웃됩니다.']}
 ]};
 const CL_SKIP='emq-cl-skip',CL2={i:0};
@@ -14540,7 +14544,7 @@ async function chSubmit(text){
 })();
 
 /* ===== v80: 화면 코드와 서비스워커 버전이 다르면 캐시를 정리하고 한 번만 새로고침 ===== */
-const APP_VER='v103';
+const APP_VER='v104';
 (function(){
   const KEY='emq-vfix-'+APP_VER;
   function swVer(){return new Promise(res=>{try{
