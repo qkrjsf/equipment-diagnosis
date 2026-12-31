@@ -129,13 +129,14 @@ body[data-team="other"] .tab.oth{display:grid}
 .tb-brand{display:flex;flex:none}
 .tb-brand>.logo-mark,.tb-brand>.tb-txt{display:none}
 .tb-menu{display:none}
-.dr-item:focus-visible,.dr-x:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.dr-item:focus-visible,.dr-x:focus-visible,.dr-logo:focus-visible{outline:2px solid var(--main);outline-offset:2px}
 .udot{display:none;width:8px;height:8px;border-radius:50%;background:var(--main);flex:0 0 auto}
 body.update-ready .dr-item[data-p="settings"] .udot{display:inline-block}
 .dr-scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .2s;z-index:200}
 .dr{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);background:var(--surface);z-index:210;display:flex;flex-direction:column;color:var(--ink);transform:translateX(-104%);transition:transform .22s ease,box-shadow .22s;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body.dr-open .dr-scrim{opacity:1;pointer-events:auto}
 .dr-head{display:flex;align-items:center;gap:10px;padding:18px 14px 8px 20px;flex:none}
+.dr-logo{display:flex;align-items:center;gap:10px;margin:-6px -10px;padding:6px 10px;border:0;border-radius:var(--radius);background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .dr-head b{font-size:16px;letter-spacing:.02em;display:block;line-height:1.1}
 .dr-x{margin-left:auto;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .dr-body{flex:1;overflow-y:auto;padding:4px 4px 24px 10px;-webkit-mask-image:linear-gradient(to top,transparent,var(--ink) 24px);mask-image:linear-gradient(to top,transparent,var(--ink) 24px)}
@@ -145,7 +146,7 @@ body.dr-open .dr-scrim{opacity:1;pointer-events:auto}
 .dr-item{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 10px;border:0;background:transparent;border-radius:12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
 .dr-item>svg{flex:none;color:var(--muted)}
 .dr-item .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr-item:hover{background:var(--fill)}
+.dr-item:hover,.dr-logo:hover{background:var(--fill)}
 .dr-item[aria-current="page"]{background:var(--surface);color:var(--main);font-weight:600}
 .dr-item[aria-current="page"]>svg{color:var(--main)}
 .dr-item.soon{color:var(--muted);cursor:default}
@@ -2534,7 +2535,7 @@ start();
     <div class="tab nv" data-tab="hist" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>이력</span></div>
     <div class="tab nv main" data-tab="sched" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>일정</span></div>
     <div class="tab nv" data-tab="more" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span data-i18n="tabMore">더보기</span><i class="dot"></i></div>
-    <div class="sb-foot"><span id="verLabel">v104</span></div>
+    <div class="sb-foot"><span id="verLabel">v105</span></div>
   </nav>
 
   <div class="content">
@@ -2778,7 +2779,7 @@ start();
       <section class="card wide">
         <h3 data-i18n="setAppH">앱 정보</h3>
         <div class="set-row" style="align-items:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v104</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-muted)" id="verLabel2">v105</span>
           <button id="updateBtn" class="update-btn" disabled title="업데이트 확인 중...">↻ 확인 중</button>
         </div>
       </section>
@@ -9974,12 +9975,12 @@ init();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js?v=v104', { updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('service-worker.js?v=v105', { updateViaCache: 'none' }).catch(() => {});
   });
 }
 
 const updateBtn = document.getElementById('updateBtn');
-const PAGE_CACHE = 'sulbi-jindan-v104';
+const PAGE_CACHE = 'sulbi-jindan-v105';
 
 function getActiveVersion(){
   return new Promise((resolve) => {
@@ -10945,10 +10946,11 @@ window.hcOnPanel=function(name){
 function init(){
   const tb=document.querySelector('.topbar .tb-brand')||document.querySelector('.topbar');
   if(tb&&!$('hcMenuBtn'))tb.insertAdjacentHTML('afterbegin','<button type="button" class="tb-menu" id="hcMenuBtn" aria-label="'+PP('메뉴 열기','Open menu')+'" aria-expanded="false" aria-controls="hcDrawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="udot"></span></button>');
-  document.body.insertAdjacentHTML('beforeend','<div class="dr-scrim" id="hcScrim"></div><nav class="dr" id="hcDrawer" aria-label="'+PP('주 메뉴','Main menu')+'"><div class="dr-head"><img class="logo-mark" src="icon-192.png" alt="" width="34" height="34"><div><b>EMQ</b><small>EQUIPMENT MASTER QUERY</small></div><button type="button" class="dr-x" aria-label="'+PP('메뉴 닫기','Close menu')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dr-body" id="drBody"></div><div class="dr-foot">'+(($('verLabel')||{}).textContent||'')+'</div></nav>');
+  document.body.insertAdjacentHTML('beforeend','<div class="dr-scrim" id="hcScrim"></div><nav class="dr" id="hcDrawer" aria-label="'+PP('주 메뉴','Main menu')+'"><div class="dr-head"><button type="button" class="dr-logo" title="'+PP('홈으로','Home')+'" aria-label="'+PP('EMQ 홈으로 이동','EMQ, go to home')+'"><img class="logo-mark" src="icon-192.png" alt="" width="34" height="34"><span><b>EMQ</b><small>EQUIPMENT MASTER QUERY</small></span></button><button type="button" class="dr-x" aria-label="'+PP('메뉴 닫기','Close menu')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dr-body" id="drBody"></div><div class="dr-foot">'+(($('verLabel')||{}).textContent||'')+'</div></nav>');
   $('hcMenuBtn').addEventListener('click',()=>setDrawer(true));
   $('hcScrim').addEventListener('click',()=>setDrawer(false));
   document.querySelector('.dr-x').addEventListener('click',()=>setDrawer(false));
+  document.querySelector('.dr-logo').addEventListener('click',()=>{const gs=$('gsearch');if(gs)gs.value='';if(curPanel==='home'){setDrawer(false);window.scrollTo(0,0);}else showPanel('home');});
   $('drBody').addEventListener('click',e=>{
     const c=e.target.closest('[data-dr]');
     if(c){if(c.dataset.dr==='edit'){DR.edit=!DR.edit;buildDrawer();markCur();}
@@ -13105,6 +13107,7 @@ function hxEqCard(no){
 }
 /* ===== v79 (1): 업데이트 내용 · 표기 보정 · 부위 자동 인식 ===== */
 const CHANGELOG=[
+ {v:'v105',d:'2027-01-06',items:['어시스턴트가 당직, 일정, 할 일, 연차, 점검 여부, 재고, 공휴일 질문에 앱에 등록된 자료로 바로 답함. 등록되지 않은 날은 등록되지 않았다고 알려 줌','PC 왼쪽 위 로고를 누르면 홈으로 이동. 이미 홈이면 화면 맨 위로']},
  {v:'v104',d:'2026-12-31',items:['PC 왼쪽 메뉴를 본문과 이어지게 바꿈: 구분선을 없애고 고른 메뉴만 흰색으로 표시. 메뉴 항목과 순서는 그대로','메뉴 스크롤바는 마우스를 올렸을 때만 보임','즐겨찾기한 메뉴는 묶음 안에서 작은 별로 표시. 별은 지금처럼 즐겨찾기 옆 편집에서 고름']},
  {v:'v103',d:'2026-12-31',items:['PC 화면을 폰과 같은 모양으로 바꿈: 회색 바탕에 둥근 흰 카드. 배치와 정보는 그대로','폰 일정: 날짜를 누르면 달력은 그대로 있고 그날 일정이 아래에서 올라옴. 제목을 맨 위에 크게 표시','주간 점검 이행률을 이번 주·이번 달·올해 실적으로 표시. 두 달에 걸친 주는 목요일이 든 달로 셈. 1월에는 지난해 실적도 함께 표시','홈의 미점검 숫자를 주간 점검 기준으로 맞춤. 쉬는 설비(2F-4)는 빼고 세며, 주간 점검을 등록하면 자동으로 다시 넣음. 월간·연간 점검 입력은 그대로','확인창과 안내창, 입력창을 앱과 같은 모양으로 바꿈','해가 바뀌면 지난해 12월 점검 기록과 B·C 판정이 홈에서 빠지던 문제 수정','점검을 저장한 뒤 홈으로 갈 때 입력한 내용이 사라진다고 묻던 문제 수정']},
  {v:'v102',d:'2026-12-31',items:['폰 홈 화면을 새로 만듦: 확인할 것, 빠른 버튼 4개, 입력창, 오늘 할 일·일정·미점검, 최근 이력을 한 화면에. 숫자를 누르면 목록이 아래에서 올라옴','폰 화면 아래에 메뉴 5개(홈, 진단, 이력, 일정, 더보기) 추가. 왼쪽 메뉴는 "더보기"로 옮김. 글을 입력하는 동안과 점검 저장 화면에서는 숨김','폰의 다른 화면도 같은 바탕색과 카드·버튼 모양으로 맞춤. PC 모양은 그대로','EMQ 어시스턴트: 질문의 답을 규칙으로 못 찾으면 AI가 우리 이력을 근거로 답함. 근거 이력을 함께 보여 줌(서버 v32 필요)','설정을 한곳에 모음: 계정, 홈, 화면, 문장 다듬기, 정보. 내 계정 메뉴는 설정 > 계정으로 옮김','설정 > 홈에서 빠른 버튼 4개를 고를 수 있음. 메뉴의 즐겨찾기와 따로 저장됨','설정 > 화면에서 글자 크기를 보통과 크게 중에서 고름. 예전에 바꿔 둔 글자 크기와 언어는 기본값으로 돌아감','PIN을 바꾸면 다른 기기는 모두 로그아웃. "다른 기기 모두 로그아웃" 버튼 추가(서버 v32 필요)','로그인 유지: PC 24시간, 폰 90일','홈의 미점검 수가 점검 화면을 한 번도 열지 않은 기기에서 다르게 나오던 문제 수정','다시 로그인한 뒤 이전 요청이 늦게 실패하면 로그인이 풀리던 문제 수정']},
@@ -13446,23 +13449,11 @@ document.addEventListener('change',e=>{
 });
 
 /* ===== v90: 새 버전 첫 접속 시 '이번 업데이트' 팝업 (이미지 + 설명). 매 업데이트마다 UPDATE_POP 을 새 버전 내용으로 교체한다 ===== */
-const UPDATE_POP={v:'v104',must:false,items:[
- {tag:'개선',title:'PC 왼쪽 메뉴가 깔끔해졌어요',sub:'고른 메뉴만 흰색으로',hl:'왼쪽 메뉴 (PC)',img:'updates/v104-menu',alt:'본문과 이어진 PC 왼쪽 메뉴',
-  lines:['구분선을 없애고, 지금 보는 메뉴만 흰색으로 표시합니다.','즐겨찾기한 메뉴에는 작은 별이 붙습니다. 별은 즐겨찾기 옆 “편집”을 눌러 고릅니다.','메뉴 항목과 순서는 그대로입니다.']},
- {tag:'개선',title:'PC 화면이 깔끔해졌어요',sub:'폰과 같은 모양',hl:'모든 화면 (PC)',img:'updates/v104-pc',alt:'둥근 흰 카드로 바뀐 PC 홈 화면',
-  lines:['PC 화면도 폰처럼 회색 바탕에 둥근 흰 카드로 바뀌었습니다.','메뉴와 숫자, 버튼 위치는 그대로입니다.']},
- {tag:'개선',title:'날짜를 누르면 일정이 바로 보여요',sub:'달력은 그대로, 일정은 아래에서',hl:'일정 (폰)',img:'updates/v104-sched',alt:'폰 달력에서 날짜를 눌러 그날 일정이 올라온 모습',
-  lines:['날짜를 누르면 달력은 그대로 있고 그날 일정이 아래에서 올라옵니다.','제목이 맨 위에 크게 보입니다. 여러 건이면 누른 것만 펼쳐집니다.','PC 일정은 쓰던 방식 그대로입니다.']},
- {tag:'개선',title:'주간 점검 실적을 한눈에',sub:'이번 주, 이번 달, 올해',hl:'홈 › 주간 점검 이행률',img:'updates/v104-rate',alt:'이번 주와 이번 달, 올해의 주간 점검 이행률',
-  lines:['설비마다 매주 한 번, 항목을 모두 점검하면 완료로 셉니다.','폰은 홈의 미점검 숫자를 누르면 볼 수 있습니다.','쉬는 설비는 빼고 셉니다. 주간 점검을 등록하면 다시 들어갑니다.']},
- {tag:'개선',title:'확인창도 앱 모양으로',sub:'옛날 경고창 대신',hl:'모든 화면',img:'updates/v104-dlg',alt:'앱과 같은 모양으로 바뀐 확인창',
-  lines:['취소하거나 삭제할 때 나오는 창이 앱과 같은 모양으로 바뀌었습니다.','버튼에 할 일이 그대로 적혀 있습니다.']},
- {tag:'신규',title:'폰 메뉴는 아래에 있어요',sub:'홈, 진단, 이력, 일정, 더보기',hl:'홈 (폰)',img:'updates/v104-more',alt:'더보기를 눌러 전체 메뉴가 나온 모습',
-  lines:['왼쪽 메뉴에 있던 것은 “더보기”에 모두 있습니다.','홈의 오늘 숫자를 누르면 목록이 아래에서 올라옵니다.','“무엇이든 물어보세요”에 적으면 이력 등록과 질문, 검색을 할 수 있습니다.']},
- {tag:'신규',title:'이력 등록, 이제 누르기만 하세요',sub:'결과를 누르면 바로 저장',hl:'설비 이력 › 등록',img:'updates/v104-click',alt:'설비와 부위를 고른 뒤 현상을 고르는 화면',
-  lines:['설비, 부위, 현상, 조치를 차례로 누르고 마지막에 결과를 누르면 저장됩니다.','같은 설비의 지난 고장이 또 나면 지난 고장 카드를 누르고 결과만 고르세요.','저장 직후 “되돌리기”를 누르면 취소됩니다.']},
- {tag:'개선',title:'설정을 한곳에 모았어요',sub:'빠른 버튼, 글자 크기, 계정',hl:'설정',img:'updates/v104-set',alt:'설정에서 홈 빠른 버튼을 고르는 화면',
-  lines:['설정 › 홈에서 빠른 버튼 4개를, 설정 › 화면에서 글자 크기를 바꿀 수 있습니다.','내 계정은 설정 › 계정으로 옮겼습니다. PIN을 바꾸면 다른 기기는 모두 로그아웃됩니다.']}
+const UPDATE_POP={v:'v105',must:false,items:[
+ {tag:'신규',title:'당직도 어시스턴트에 물어보세요',sub:'당직, 일정, 연차, 점검, 재고',hl:'어시스턴트',img:'updates/v105-ask',alt:'어시스턴트에 당직을 물어 답을 받은 화면',
+  lines:['당직, 일정, 할 일, 연차, 점검 여부, 재고를 물으면 앱에 등록된 자료로 바로 답합니다.','예) “이번 주말 당직 누구야?”, “설날 당직”, “DSG-01 재고 몇 개야?”','아직 등록되지 않은 날은 등록되지 않았다고 알려 줍니다.']},
+ {tag:'개선',title:'로고를 누르면 홈으로',sub:'어느 화면에서든 한 번에',hl:'왼쪽 위 로고 (PC)',img:'updates/v105-logo',alt:'PC 왼쪽 위 로고에 마우스를 올린 모습',
+  lines:['PC 왼쪽 위 로고를 누르면 홈으로 갑니다. 홈에서 누르면 화면 맨 위로 올라갑니다.','작성 중이던 내용이 있으면 나가기 전에 먼저 묻습니다.']}
 ]};
 const CL_SKIP='emq-cl-skip',CL2={i:0};
 const clSkipGet=()=>{try{return localStorage.getItem(CL_SKIP)||'';}catch(e){return '';}};
@@ -14391,7 +14382,7 @@ const aiNote=t=>'<div class="hc-muted" style="font-size:12px;margin-top:4px">'+E
 /* 답이 있으면 {h}, 기록이 없으면 {none}, 한도·오류면 {note}, 꺼져 있으면 null */
 async function aiAsk(text){
   const q=String(text||'').trim();
-  if(q.length<4||q.length>300||AI_HELLO.test(q)||(q.match(/[가-힣]/g)||[]).length<3||!(await aiReady()))return null;
+  if(q.length<4||q.length>300||LC_PRIV.test(q)||AI_HELLO.test(q)||(q.match(/[가-힣]/g)||[]).length<3||!(await aiReady()))return null;
   const m=CH97.msgs[CH97.msgs.length-1];if(m&&/ch-dots/.test(m.h)&&!/hc-muted/.test(m.h)){m.h+=aiNote('AI가 이력을 찾아보고 있습니다.');chRender();}
   let r=null;try{r=await Promise.race([hcPost({type:'ai_ask',q:q},true),new Promise(z=>setTimeout(()=>z(null),45000))]);}catch(e){}
   if(r&&r.ok&&r.found===false)return {none:true};
@@ -14404,6 +14395,150 @@ async function aiAsk(text){
   const er=r&&r.error;if(er==='ai_off'){AI97.on=false;AI97.at=Date.now();return null;}
   return {note:aiNote(er==='ai_quota'?'오늘 AI 답변을 다 썼습니다. 규칙으로 찾은 결과만 보여 드립니다.':er==='rate_limited'||er==='ai_busy'?'AI 질문이 잠시 몰렸습니다. 규칙으로 찾은 결과만 보여 드립니다.':'AI 답변을 받지 못해 규칙으로 찾은 결과만 보여 드립니다.')};
 }
+/* ===== 어시스턴트: 당직·일정·할 일·근태·점검·재고는 앱이 불러온 자료로 바로 답한다. 이름이 들어 있어 AI(외부)로는 보내지 않는다 ===== */
+const LC_PRIV=/당직|연차|반차|휴가|근태|대체\s?휴무|할\s?일/;
+const LC_HOL=[[/설날|설\s?연휴|설\s?명절|구정|(^|\s)설에/,'설날'],[/추석|한가위/,'추석'],[/신정|새해/,'신정'],[/성탄|크리스마스/,'성탄절'],[/삼일절|3\s?[.·]\s?1절/,'삼일절'],[/노동절|근로자의?\s?날/,'노동절'],[/어린이날/,'어린이날'],[/부처님|석가탄신/,'부처님오신날'],[/현충일/,'현충일'],[/제헌절/,'제헌절'],[/광복절/,'광복절'],[/개천절/,'개천절'],[/한글날/,'한글날']];
+/* 문장에서 날짜를 찾는다: {a,b(시작·끝),t(부르는 이름),raw} / {no:이유} / 날짜가 없으면 null */
+function lcDate(q,now){
+  now=now||new Date();const D=n=>ymd(addD(now,n)),k0=ymd(now),past=/였|했|었|갔|지난|어제/.test(q),y0=now.getFullYear();let m;
+  const one=(k,raw,t)=>({a:k,b:k,t:t||mdw(k),raw:raw}),mk=(y,mo,d)=>{const x=new Date(y,mo-1,d);return x.getMonth()===mo-1&&x.getDate()===d?ymd(x):'';};
+  /* 해를 안 쓰면 가까운 쪽: 지난 일을 묻는 말이면 지난 날, 아니면 다가올 날 */
+  const near=(mo,d)=>{let k=mk(y0,mo,d);const yy=/내년/.test(q)?y0+1:/올해/.test(q)?y0:/작년/.test(q)?y0-1:0;if(yy)return mk(yy,mo,d);if(k&&k<k0&&!past)k=mk(y0+1,mo,d);else if(k&&k>k0&&past)k=mk(y0-1,mo,d);return k||mk(y0+1,mo,d);};
+  if((m=q.match(/(20\d{2})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})\s*일?/))){const k=mk(+m[1],+m[2],+m[3]);return k?one(k,m[0]):{no:m[0]+'은 없는 날짜입니다.'};}
+  if((m=q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일?/)||q.match(/(?:^|[^\d\/.\-F])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d\/])/))){const k=near(+m[1],+m[2]);return k?one(k,m[0]):{no:+m[1]+'월 '+ +m[2]+'일은 없는 날짜입니다.'};}
+  const h=LC_HOL.find(x=>x[0].test(q))||(/명절/.test(q)?[/명절/,'설날|추석']:/대체\s?(공)?휴일/.test(q)?[/대체\s?(공)?휴일/,'대체공휴일']:null);
+  if(h){
+    const nm=new RegExp(h[1]),yy=/내년/.test(q)?y0+1:/올해/.test(q)?y0:/작년/.test(q)?y0-1:0,ks=Object.keys(HOL).filter(k=>nm.test(HOL[k])&&(!yy||+k.slice(0,4)===yy)).sort();
+    const g=[];ks.forEach(k=>{const l=g[g.length-1];if(l&&(pd(k)-pd(l[l.length-1]))/864e5<=4)l.push(k);else g.push([k]);});
+    const s=yy?g[0]:past?g.filter(x=>x[0]<=k0).pop():g.find(x=>x[x.length-1]>=k0),raw=q.match(h[0])[0];
+    if(!s)return {no:(yy?yy+'년 ':'')+(h[1]==='설날|추석'?'명절':h[1])+' 날짜가 앱의 공휴일 자료에 없습니다. 날짜로 물어봐 주세요. 예) 1월 2일 당직'};
+    /* '당일', '대체공휴일'을 짚어 물으면 그날만 */
+    const nar=/당일/.test(q)?s.filter(k=>HOL[k]===h[1]):/대체\s?(공)?휴일/.test(q)?s.filter(k=>/^대체/.test(HOL[k])):[];if(nar.length)return one(nar[0],raw,mdw(nar[0]));
+    return {a:s[0],b:s[s.length-1],t:h[1]==='설날|추석'?(/설/.test(s.map(k=>HOL[k]).join())?'설날':'추석'):h[1],raw:raw,hol:true};
+  }
+  if((m=q.match(/그저께|그제|어제|오늘|내일\s?모레|내일|모레|글피/))){const k=D(/모레/.test(m[0])?2:{'그저께':-2,'그제':-2,'어제':-1,'오늘':0,'내일':1,'글피':3}[m[0]]);return one(k,m[0],m[0]+' '+mdw(k));}
+  if((m=q.match(/연휴/))){   /* 다가오는 연휴: 주말·공휴일이 3일 넘게 이어진 때 */
+    const red=k=>HOL[k]||pd(k).getDay()%6===0;for(let i=0;i<400;i++){const k=D(i);if(!red(k)||i&&red(D(i-1)))continue;let n=1;while(red(D(i+n)))n++;let j=0;while(red(D(i-j-1)))j++;const L=[];for(let x=-j;x<n;x++)L.push(D(i+x));if(L.length>=3&&L.some(x=>HOL[x]))return {a:L[0],b:L[L.length-1],t:'다가오는 연휴',raw:m[0],hol:true};}
+    return {no:'다가오는 연휴가 앱의 공휴일 자료에 없습니다.'};}
+  const w0=addD(now,-((now.getDay()+6)%7)),wk=(n,t,raw)=>({a:ymd(addD(w0,n*7)),b:ymd(addD(w0,n*7+6)),t:t,raw:raw}),WN={'지난':-1,'저번':-1,'이번':0,'금':0,'다음':1,'담':1,'다다음':2};
+  const wd=q.match(/([월화수목금토일])요일|주말/),wp=q.match(/(다다음|다음|담|이번|지난|저번|금)\s?주(?!말)/)||q.match(/(다다음|다음|담|이번|지난|저번)\s?(?=주말|[월화수목금토일]요일)/);
+  if(wd){
+    const i=wd[1]?'월화수목금토일'.indexOf(wd[1]):5;let n=wp?WN[wp[1]]:0,k=ymd(addD(w0,n*7+i)),raw=(wp?wp[0]:'')+'|'+wd[0];
+    if(!wp&&wd[1]&&k<k0&&!past)k=ymd(addD(w0,7+i));if(!wp&&wd[1]&&k>k0&&past)k=ymd(addD(w0,i-7));
+    return wd[1]?one(k,raw):{a:k,b:ymd(addD(pd(k),1)),t:(wp?wp[1]:'이번')+' 주말',raw:raw};
+  }
+  if(wp)return wk(WN[wp[1]],wp[1]+' 주',wp[0]);
+  if((m=q.match(/(다음|이번|지난|저번)\s?달/))){const n=WN[m[1]];return {a:ymd(new Date(y0,now.getMonth()+n,1)),b:ymd(new Date(y0,now.getMonth()+n+1,0)),t:m[0],raw:m[0]};}
+  if((m=q.match(/(?:^|\D)(\d{1,2})\s*월/))&&+m[1]>=1&&+m[1]<=12){let y=/내년/.test(q)?y0+1:/작년/.test(q)?y0-1:y0;const c=now.getMonth()+1;if(y===y0&&!/올해/.test(q)){if(+m[1]<c&&!past)y++;else if(+m[1]>c&&past)y--;}
+    return {a:ymd(new Date(y,+m[1]-1,1)),b:ymd(new Date(y,+m[1],0)),t:(y!==y0?y+'년 ':'')+ +m[1]+'월',raw:m[0]};}
+  if((m=q.match(/(?:^|\D)(\d{1,2})\s*일(?!\s?(동안|간|째|마다|주|정))/))){let k=mk(y0,now.getMonth()+1,+m[1]);if(!k||k<k0&&!past){const x=new Date(y0,now.getMonth()+1,1);k=mk(x.getFullYear(),x.getMonth()+1,+m[1]);}return k?one(k,m[0]):{no:'이번 달과 다음 달에 '+m[1]+'일이 없습니다.'};}
+  return null;
+}
+/* 무엇을 묻는지: 분명히 이 자료를 묻는 말일 때만 받는다. 이력 등록 문장과 고장 질문은 원래 길로 보낸다 */
+function lcTopic(q){
+  if(/(고장\s*현상|원인|조치|대책)\s*[:：]/.test(q)||/^공무/.test(q))return '';
+  const ask=/[?？]\s*$|누구|누가|언제|몇|뭐|무엇|알려|보여|있(어|나|니|는지|습니까)|남았|야$|했(어|나|니|는지)$/.test(q),e=eqOf97(q);
+  const sym=SYM_DICT.some(b=>b[1].test(q))||PHEN_KW.some(b=>b[0].test(q));
+  const only=t=>!String(q).replace(e.raw||'\u0000',' ').replace(t,' ').replace(((lcDate(q)||{}).raw||'\u0000').split('|')[0],' ').replace(new RegExp('(^|\\s)(나|내|저|제)(?=\\s)'+TD.users.map(u=>'|'+u.name.replace(/[^가-힣A-Za-z ]/g,'')).filter(x=>x.length>2).join('')),' ').replace(/올해|내년|작년|당일|대체\s?(공)?휴일|주말|[월화수목금토일]요일|연휴|부품|목록|현황|명단|표|좀|전체|요?$|[은는이가을를의에]/g,' ').replace(/[^가-힣A-Za-z0-9]/g,'');
+  const T=[['duty',/당직(자|표)?/],['att',/연차|반차|휴가|대체\s?휴무|휴무|근태|출장(자)?|쉬는\s?사람|출근|근무(자)?/],['todo',/할\s?일/],['sched',/일정(표)?|스케줄/],['stock',/재고|(부족한?|모자란?)\s?부품|부품\s?부족/]];
+  for(const t of T)if(t[1].test(q)){
+    if(sym&&t[0]!=='stock'||e.eq&&!/[?？]\s*$/.test(q)&&!only(t[1]))return '';
+    return ask||only(t[1])?t[0]:'';
+  }
+  if(/미점검|이행률|점검.{0,8}(했|안\s?(했|한|된)|언제|남|완료|현황|됐|대상|상태|여부)/.test(q)&&!sym){
+    if(e.eq&&(partGuess(String(q).replace(e.raw,' ').replace(/점검/g,' '),e.eq)||ACT_KW.some(a=>a[0].test(String(q).replace(/점검/g,' ')))))return '';
+    return ask||/미점검|이행률|현황/.test(q)?'chk':'';
+  }
+  return /공휴일|휴일|명절|연휴/.test(q)&&ask||LC_HOL.some(x=>x[0].test(q))&&/언제|며칠|날짜|무슨\s?요일/.test(q)?'hol':'';
+}
+const lcGo=(id,t)=>'<div style="margin-top:6px"><button type="button" class="hc-btn ghost sm" data-goto="'+id+'">'+t+'</button></div>';
+const lcRow=(b,t,s)=>'<div class="ch-r"><span><b>'+E(b)+'</b> '+E(t)+(s?' <span class="hc-muted">'+E(s)+'</span>':'')+'</span></div>';
+async function lcWait(ok,load,busy){for(let i=0;i<25&&!ok();i++){if(!busy())load();await new Promise(r=>setTimeout(r,300));}return ok();}
+/* 근태·당직·일정·할 일. 앱이 불러온 기간(앞뒤) 밖을 물으면 그 기간만 더 받는다 */
+async function lcTD(d){
+  if(!(await lcWait(()=>TD.ok&&!TD.loading,()=>{loadTD();},()=>TD.loading)))if(!TD.ok)return null;
+  const n=new Date(),o={att:TD.att,duty:TD.duty,sched:TD.sched,old:!!TD.stale};
+  if(d&&(d.a<ymd(addD(n,-40))||d.b>ymd(addD(n,120)))){
+    const x='&from='+d.a+'&to='+d.b,r=await Promise.all(['att','duty','sched'].map(t=>hcGet(t,x)));if(r.some(j=>!j||!j.ok))return null;
+    o.att=r[0].rows;o.duty=r[1].rows;o.sched=r[2].rows;
+  }
+  return o;
+}
+async function lcAnswer(q,topic){
+  const d=lcDate(q),nl=aiNote,k0=todayK(),head=(t,x)=>'<b>'+E(t)+'</b>'+(x?' '+E(x):'');
+  if(d&&d.no&&topic!=='stock')return E(d.no);
+  const span=d?(d.a===d.b?d.t:d.t+' ('+mdw(d.a)+' ~ '+mdw(d.b)+')'):'',In=(a,b)=>!d||a<=d.b&&(b||a)>=d.a,days=[];
+  if(d)for(let k=d.a;k<=d.b&&days.length<62;k=ymd(addD(pd(k),1)))days.push(k);
+  if(topic==='hol'){
+    const L=d?days.filter(k=>HOL[k]):Object.keys(HOL).sort().filter(k=>k>=k0).slice(0,5);
+    return head(d?span:'다가오는 공휴일')+(L.length?L.map(k=>lcRow(mdw(k),HOL[k],k.slice(0,4)!==k0.slice(0,4)?k.slice(0,4)+'년':'')).join(''):'<br>공휴일이 없습니다.');
+  }
+  if(topic==='stock'){
+    const nm=x=>String(x||'').replace(/[\s·.,()\/_-]/g,'').toLowerCase(),n=v=>Number(v)||0;
+    if(!partsData.length)try{await loadPartsFromSheet();}catch(e){}
+    if(!partsData.length)return '재고 자료를 불러오지 못했습니다. 연결을 확인하고 다시 물어봐 주세요.';
+    const w=q.replace(/재고|부족한?|모자란?|부품|현재|지금|최소|수량|얼마나?|몇\s?(개|종)|남았(어|나|니)?|남은|있(어|나|니|는지)|알려\s?(줘|주세요)?|보여\s?(줘|주세요)?|뭐(야|가)?|무엇|목록|현황|전체|확인|(?:이|가|은|는|의|을|를)(?=\s|$)|[?？!]|(^|\s)좀(?=\s|$)/g,' ').trim().split(/\s+/).filter(x=>nm(x).length>=2);
+    const row=p=>lcRow(p['제품규격']||'','재고 '+n(p['현재고'])+'개, 최소 '+n(p['최소보유수량'])+'개',[p['제품구분'],p['제품형태'],n(p['수리중수량'])?'수리 중 '+n(p['수리중수량']):'',n(p['현재고'])<n(p['최소보유수량'])?'부족':''].filter(Boolean).join(', '));
+    if(!w.length||/부족|모자/.test(q)&&!w.length){const L=partsData.filter(p=>n(p['현재고'])<n(p['최소보유수량']));return head('재고 부족 부품',L.length+'종')+(L.length?L.slice(0,8).map(row).join(''):'<br>최소 수량보다 적은 부품이 없습니다.')+nl((L.length>8?'8종만 표시했습니다. ':'')+'등록된 부품 '+partsData.length+'종에서 찾았습니다.')+lcGo('parts','부품 조회 열기');}
+    const T=partsData.map(p=>[p,nm([p['제품규격'],p['제품구분'],p['제품형태'],p['설명']].join('|'))]);let L=T.filter(x=>w.every(k=>x[1].indexOf(nm(k))>=0)).map(x=>x[0]);
+    if(/부족|모자/.test(q))L=L.filter(p=>n(p['현재고'])<n(p['최소보유수량']));
+    return L.length?head('“'+w.join(' ')+'” 재고',L.length+'종')+L.slice(0,8).map(row).join('')+(L.length>8?nl('8종만 표시했습니다. 나머지는 부품 조회에서 볼 수 있습니다.'):'')+lcGo('parts','부품 조회 열기')
+      :'등록된 부품 '+partsData.length+'종에서 “'+E(w.join(' '))+'”에 맞는 '+(/부족|모자/.test(q)?'부족한 ':'')+'부품을 찾지 못했습니다. 규격이나 모델명으로 물어봐 주세요.'+lcGo('parts','부품 조회 열기');
+  }
+  if(topic==='chk'){
+    if(!(await lcWait(chkReady,()=>{if(!HC.chkOk)loadChk();if(!HC.itemsOk)loadItems();},()=>HC.chkLoading)))return '점검 기록을 불러오지 못했습니다. 연결을 확인하고 다시 물어봐 주세요.';
+    const K=/월간/.test(q)?'월간':/연간/.test(q)?'연간':'주간',per=ratePer(K),e=eqOf97(q).eq,go=lcGo('check','점검 열기');
+    if(e){
+      if(EQ.indexOf(e)<0)return '<b>'+E(e)+'</b>는 점검 대상 설비가 아닙니다.';
+      const s=eqState(e,K),L=HC.chk.filter(r=>r['설비']===e&&r['종류']===K).map(r=>String(r['일시']).slice(0,10)).sort(),l=L[L.length-1];
+      return head(e+' '+K+' 점검')+'<br>'+per+': '+(!s.total?'해당 항목이 없습니다.':s.cls==='ok'?'완료했습니다.':s.n?'일부만 했습니다 ('+s.n+'/'+s.total+'항목).':'아직 하지 않았습니다.')+(eqRest(e)?'<br>쉬는 설비라 미점검에서 뺍니다.':'')+'<br>마지막 점검: '+(l?mdw(l):'불러온 기록('+mdw(chkSince())+' 이후)에 없습니다')+go;
+    }
+    if(d&&!(d.a<=k0&&d.b>=k0))return '점검 여부는 '+per+' 것만 바로 답할 수 있습니다. 지난 점검은 점검 화면에서 확인해 주세요.'+go;
+    const r=chkRate(K),un=EQ.filter(x=>!eqRest(x)&&(K!=='연간'||HC_QUARTERS[x]===curQ())&&(s=>s.total>0&&s.cls!=='ok')(eqState(x,K)));
+    return head(per+' '+K+' 점검',r.n+'대 중 '+r.d+'대 완료 ('+r.p+'%)')+(un.length?'<br>미점검 '+un.length+'대: '+E(un.join(', ')):'<br>미점검 설비가 없습니다.')+go;
+  }
+  /* 여기부터는 생산기술팀 자료 */
+  if(!isMain())return '당직·일정·할 일·근태는 생산기술팀 계정에서만 볼 수 있습니다.';
+  let o=null;try{o=await lcTD(d);}catch(e){}
+  const go=lcGo('sched','일정 · 할 일 열기');
+  if(!o)return '일정 자료를 불러오지 못했습니다. 연결을 확인하고 다시 물어봐 주세요.'+go;
+  const names=[...new Set(TD.users.map(u=>u.name).concat(TD.dnames))].filter(Boolean),me=myName(),mine=/(^|\s)(나|내|저|제)(는|가|의|\s|$)|내\s?(당직|연차|일정|할\s?일)/.test(q);
+  const who=mine?me:names.find(n=>q.indexOf(n)>=0)||names.find(n=>n.length===3&&q.indexOf(n.slice(1))>=0)||'',P=n=>!who||n===who,wt=who?who+' ':'',old=o.old?nl('연결이 안 되어 마지막에 받아 둔 자료로 답했습니다.'):'',end=old+go;
+  const hol=k=>HOL[k]?HOL[k]:'',L=[];
+  if(topic==='duty'){
+    const all=o.duty.slice().sort((a,b)=>a.date<b.date?-1:1),up=all.filter(r=>r.date>=k0&&P(r.name)),reg=async()=>{let L=TD.duty.concat(o.duty);try{const j=await hcGet('duty','&from='+k0+'&to='+ymd(addD(new Date(),1100)));if(j&&j.ok)L=L.concat(j.rows);else return '';}catch(e){return '';}
+      const l=L.map(r=>r.date).sort().pop();return l?' 당직표는 '+l.slice(0,4)+'년 '+mdw(l)+'까지 등록되어 있습니다.':'';};   /* 불러온 기간이 아니라 당직표 전체에서 확인 */
+    const rl='당직은 토요일과 공휴일(일요일 제외)에 섭니다.';
+    if(!d){const n=/다음|이번|누구/.test(q)&&!/목록|표|순서|전체/.test(q)&&!who?2:5;return head(wt+'다가오는 당직')+(up.length?up.slice(0,n).map(r=>lcRow(mdw(r.date),r.name,[hol(r.date),r.date===k0?'오늘':'',r.changed?'변경됨':''].filter(Boolean).join(', '))).join(''):'<br>앞으로 등록된 당직이 없습니다.')+(up.length?'':nl(rl+await reg()))+end;}
+    let why=false,un=false;
+    days.forEach(k=>{const r=all.find(x=>x.date===k),w=pd(k).getDay(),due=w!==0&&(w===6||HOL[k]);
+      if(r){if(P(r.name))L.push(lcRow(mdw(k),r.name,[hol(k),r.changed?'변경됨':''].filter(Boolean).join(', ')));}
+      else if(who)return;
+      else if(due){why=un=true;L.push(lcRow(mdw(k),k<k0?'당직 기록이 없습니다':'아직 등록되지 않았습니다',hol(k)));}
+      else if(days.length===1||HOL[k]){why=true;L.push(lcRow(mdw(k),(w===0?'일요일':'평일')+'은 당직이 없습니다',hol(k)));}});
+    if(!L.length)L.push('<br>'+(who?E(who)+' 당직이 없습니다.':'당직이 있는 날이 없습니다.'));
+    const nx=days.length===1&&!all.some(r=>r.date===d.a)&&d.a>=k0?TD.duty.filter(r=>r.date>d.a).sort((a,b)=>a.date<b.date?-1:1)[0]:null;
+    return head(wt+span+' 당직')+L.join('')+(why?nl(rl+(d.b>=k0?(nx?' 다음 당직은 '+mdw(nx.date)+' '+nx.name+'입니다.':'')+(un?await reg():''):'')):'')+end;
+  }
+  const kd=/반차/.test(q)?/반차/:/연차|휴가/.test(q)?/연차|반차/:/대체\s?휴무/.test(q)?/대체휴무/:/출장/.test(q)?/출장/:/./;
+  const attL=()=>{   /* 이어진 날은 한 줄로 */
+    const g=[];o.att.filter(r=>P(r.name)&&kd.test(r.kind)&&(d?In(r.date):r.date>=k0)).sort((a,b)=>a.name===b.name?(a.date<b.date?-1:1):a.name<b.name?-1:1).forEach(r=>{const l=g[g.length-1];if(l&&l.n===r.name&&l.k===r.kind&&ymd(addD(pd(l.b),1))===r.date)l.b=r.date;else g.push({n:r.name,k:r.kind,a:r.date,b:r.date});});
+    return g.sort((a,b)=>a.a<b.a?-1:a.a>b.a?1:0);};
+  const attH=x=>lcRow(x.a===x.b?mdw(x.a):mdw(x.a)+' ~ '+mdw(x.b),x.n+' '+(KSH[x.k]||x.k));
+  const scL=()=>o.sched.filter(s=>(d?In(s.start,s.end):s.end>=k0)&&(!who||String(s.who).indexOf(who)>=0)).sort((a,b)=>a.start<b.start?-1:1),scH=s=>lcRow(s.start===s.end?mdw(s.start):mdw(s.start)+' ~ '+mdw(s.end),s.title,[s.cat,s.eq,s.who].filter(Boolean).join(', '));
+  if(topic==='att'){
+    const w=/근무|출근/.test(q)&&!/연차|반차|휴무|출장/.test(q),a=attL(),s=/출장/.test(q)?scL().filter(x=>x.cat==='출장'):[],all=a.map(attH).concat(s.map(scH));
+    if(w&&who&&d&&!all.length)return head(wt+span)+'<br>등록된 연차·휴무·출장이 없습니다.'+end;
+    return head(wt+(span?span+' ':'')+(w?'근무':/출장/.test(q)?'출장':/반차/.test(q)?'반차':/대체/.test(q)?'대체휴무':/연차|휴가/.test(q)?'연차':'근태'))+(all.length?(w?'<br>자리를 비우는 사람':'')+all.slice(0,10).join('')+(all.length>10?nl('10건만 표시했습니다.'):''):'<br>'+(w?'연차·휴무·출장으로 등록된 사람이 없습니다.':'등록된 것이 없습니다.'))+end;
+  }
+  const tdL=()=>TD.todo.filter(t=>t.status==='진행'&&(!who||(mine?!t.to||t.to===myId():t.toName===who))&&(!d||t.due&&In(t.due))).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),tdH=t=>lcRow(t.due?mdw(t.due)+'까지':'기한 없음',t.title,[t.toName||'공용',t.eq,overdue(t)?'기한 지남':''].filter(Boolean).join(', '));
+  if(topic==='todo'){const T=tdL();return head(wt+(span?span+' ':'')+'할 일',T.length+'건')+(T.length?T.slice(0,8).map(tdH).join('')+(T.length>8?nl('8건만 표시했습니다.'):''):'<br>'+(d?'기한이 이때인 할 일이 없습니다.':'진행 중인 할 일이 없습니다.'))+end;}
+  /* 일정: 그 기간의 일정·당직·근태·할 일을 함께 */
+  const S=scL().map(scH),U=d?o.duty.filter(r=>In(r.date)&&P(r.name)).map(r=>lcRow(mdw(r.date),'당직 '+r.name,hol(r.date))):[],B=d?attL().map(attH):[],T=d?tdL().map(tdH):[],all=S.concat(U,B,T);
+  return head(wt+(span||'다가오는')+' 일정')+(all.length?all.slice(0,12).join('')+(all.length>12?nl('12건만 표시했습니다.'):''):'<br>등록된 일정이 없습니다.')+end;
+}
+/* 찾아본 범위를 함께 알린다 */
+const aiNone=()=>'설비 이력 '+HC.hist.length+'건에서 찾아봤지만 맞는 기록이 없습니다.'+aiNote('설비 이력과 사양, 당직·일정·할 일·근태, 이번 주 점검, 부품 재고를 물어볼 수 있습니다. 예) 이번 주말 당직 누구야?');
 async function chQuestion(text){
   CH97.rule=null;const a=await chAnswer(text),u=CH97.rule;
   if(a&&(!u||(u.n&&!u.vague)))return a;
@@ -14415,7 +14550,7 @@ async function chQuestion(text){
   const r=await aiAsk(text);
   if(!r)return a||spec();
   if(r.h)return r.h;
-  if(r.none)return a?a+aiNote('AI로도 찾아봤지만 질문에 맞는 기록이 없습니다.'):'기록에 없습니다. 등록된 이력에서 맞는 내용을 찾지 못했습니다.';
+  if(r.none)return a?a+aiNote('AI로도 찾아봤지만 질문에 맞는 기록이 없습니다.'):aiNone();
   return (a||await spec())+r.note;
 }
 async function chSubmit(text){
@@ -14432,7 +14567,9 @@ async function chSubmit(text){
     /* SYM_DICT는 [이름, 정규식], PHEN_KW는 [정규식, 이름] 순서라 따로 검사한다 */
     const hasSym=SYM_DICT.some(b=>b[1].test(text))||PHEN_KW.some(b=>b[0].test(text));
     const reg=!isQ&&(stx||inst||/^공무/.test(text)||eqOf97(text).eq||(hasSym&&ACT_KW.some(a=>a[0].test(text))));
-    if(isQ)h=await chQuestion(text);
+    const lc=lcTopic(text);
+    if(lc)h=await lcAnswer(text,lc);
+    else if(isQ)h=await chQuestion(text);
     else if(reg){
       if(!lvOk(2))h='이력 등록 권한이 없는 계정입니다.';
       else{CH97.msgs.pop();CH97.busy=false;chPush('bot','이력 등록 화면에서 채웠습니다. 맞는지 확인해 주세요.');
@@ -14442,7 +14579,7 @@ async function chSubmit(text){
     }
     else{const n=await chSearch(text);h=n?'“'+E(text)+'” 검색 결과를 아래에 표시했습니다.':'“'+E(text)+'” 결과가 없습니다. 이력은 설비·증상·한 일을 함께 써 주세요. 예) 1F-9 인젝션 록킹 센서 교체';
       /* 검색 결과가 없는 문장(두 단어 이상)만 AI에 묻는다 */
-      const g=$('gsResults');if(g&&!g.querySelector('.gs-item')&&/\S\s+\S/.test(text)){const r=await aiAsk(text);if(r){if(r.h||r.none)g.innerHTML='';h=r.h||(r.none?'기록에 없습니다. 등록된 이력에서 맞는 내용을 찾지 못했습니다.':h+r.note);}}}
+      const g=$('gsResults');if(g&&!g.querySelector('.gs-item')&&/\S\s+\S/.test(text)){const r=await aiAsk(text);if(r){if(r.h||r.none)g.innerHTML='';h=r.h||(r.none?aiNone():h+r.note);}}}
   }catch(err){h='처리 중 오류가 났습니다. 다시 시도해 주세요.';}
   CH97.msgs.pop();CH97.busy=false;chPush('bot',h);
 }
@@ -14544,7 +14681,7 @@ async function chSubmit(text){
 })();
 
 /* ===== v80: 화면 코드와 서비스워커 버전이 다르면 캐시를 정리하고 한 번만 새로고침 ===== */
-const APP_VER='v104';
+const APP_VER='v105';
 (function(){
   const KEY='emq-vfix-'+APP_VER;
   function swVer(){return new Promise(res=>{try{

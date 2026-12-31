@@ -1,41 +1,13 @@
-const CACHE_NAME = 'sulbi-jindan-v104';
+const CACHE_NAME = 'sulbi-jindan-v105';
 const ASSETS = [
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './updates/v104-menu-pc.png',
-  './updates/v104-menu-mo.png',
-  './updates/v104-pc-pc.png',
-  './updates/v104-pc-mo.png',
-  './updates/v104-sched-pc.png',
-  './updates/v104-sched-mo.png',
-  './updates/v104-rate-pc.png',
-  './updates/v104-rate-mo.png',
-  './updates/v104-dlg-pc.png',
-  './updates/v104-dlg-mo.png',
-  './updates/v104-more-pc.png',
-  './updates/v104-more-mo.png',
-  './updates/v104-click-pc.png',
-  './updates/v104-click-mo.png',
-  './updates/v104-set-pc.png',
-  './updates/v104-set-mo.png',
-  './updates/v97-home-pc.png',
-  './updates/v97-home-mo.png',
-  './updates/v97-sent-pc.png',
-  './updates/v97-sent-mo.png',
-  './updates/v97-issue-pc.png',
-  './updates/v97-issue-mo.png',
-  './updates/v97-mtbf-pc.png',
-  './updates/v97-mtbf-mo.png',
-  './updates/v96-calbar-pc.png',
-  './updates/v96-calbar-mo.png',
-  './updates/v96-chip-pc.png',
-  './updates/v96-chip-mo.png',
-  './updates/v96-histpop-pc.png',
-  './updates/v96-histpop-mo.png',
-  './updates/v95-histedit-pc.png',
-  './updates/v95-histedit-mo.png'
+  './updates/v105-ask-pc.png',
+  './updates/v105-ask-mo.png',
+  './updates/v105-logo-pc.png',
+  './updates/v105-logo-mo.png'
 ];
 
 self.addEventListener('install', (event) => {
